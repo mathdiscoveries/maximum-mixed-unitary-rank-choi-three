@@ -175,7 +175,9 @@ theorem choi_rank_three_witness_rank_five :
 
 /-- Theorem 8 (Exact maximum mixed-unitary rank at Choi rank three, `N_max(3) = 5`):
 Across all finite dimensions `d : ℕ`, every mixed-unitary channel on `M_d(ℂ)` of Choi
-rank `3` has exact mixed-unitary rank `N` with `3 ≤ N ≤ 5`, and `5` is attained on `M_6(ℂ)`. -/
+rank `3` has exact mixed-unitary rank `N` with `3 ≤ N ≤ 5`, and `5` is attained in some
+finite dimension `d` (with explicit `M_6(ℂ)` attainment proved separately in
+`choi_rank_three_witness_rank_five`). -/
 theorem exact_maximum_mixed_unitary_rank_choi_three :
     (∀ (d : ℕ) (Φ : Matrix (Fin d) (Fin d) ℂ → Matrix (Fin d) (Fin d) ℂ),
       IsMixedUnitaryChannel Φ → choiRank Φ = 3 →

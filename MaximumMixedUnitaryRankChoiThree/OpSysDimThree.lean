@@ -29,7 +29,8 @@ has exact mixed-unitary rank `3`.
    evaluating on 3 linearly independent diagonal coordinates.
 5. Express `Φ''` through its `3 × 3` Hermitian positive semidefinite correlation matrix `G` with
    unit diagonal (`G k k = 1`), factor `G = B * Bᴴ` via `Matrix.IsHermitian.spectral_theorem`,
-   apply `exists_unitary_zero_diag_of_trace_zero` to equalize column norms of `C = B * Z`, and
+   apply `exists_unitary_zero_diag_of_trace_zero` to equalize entrywise moduli within each column
+   of `C = B * Z` (`Complex.normSq (C k m) = Complex.normSq (C 0 m)` for all `k, m`), and
    read off a mixed-unitary decomposition of length `K ≤ 3`, hence `K = 3` by `choiRank_le_length`.
 -/
 
@@ -660,7 +661,7 @@ private lemma isUnitary_sum_smul_projections {d : ℕ}
           · intro hj; exact absurd (Finset.mem_univ j) hj
     _ = 1 := hEsum
 
-/-! ### Section 3: Correlation Matrix Factorization and Equal-Norm Column Rotation -/
+/-! ### Section 3: Correlation Matrix Factorization and Equal Entrywise Column-Modulus Rotation -/
 
 /-- Any `3 × 3` Hermitian positive semidefinite matrix `G` with unit diagonal factors as
 `G = C * Cᴴ` where every column of `C` has constant entrywise modulus. -/

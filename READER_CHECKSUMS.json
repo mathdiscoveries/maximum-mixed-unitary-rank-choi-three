@@ -4,10 +4,10 @@
   "files": [
     {
       "path": "Challenge.lean",
-      "source_sha256": "179c9d932cefde2fd6f1fe1d286ae9013cbf779a23525dec6538137a49d434b7",
-      "source_lines": 187,
-      "reader_sha256": "179c9d932cefde2fd6f1fe1d286ae9013cbf779a23525dec6538137a49d434b7",
-      "reader_lines": 187,
+      "source_sha256": "8c974e1191dc03f44faafaca05523134267d65dfcdb3769bce01988bb29bfac4",
+      "source_lines": 189,
+      "reader_sha256": "8c974e1191dc03f44faafaca05523134267d65dfcdb3769bce01988bb29bfac4",
+      "reader_lines": 189,
       "summary": "Comments edited after the companion dossier was built; Lean code unchanged.",
       "dossier_sha256": "07ce74f65e881786af86fe5304c6ba02ddf713c761a2984f6734aab1cc051815",
       "dossier_code_sha256": "51ba02e0d4eb3eea405060c6f52b8e2f82e4993302aaae60c19589e06f78749a",
@@ -105,18 +105,127 @@
       ]
     },
     {
+      "path": "MaximumMixedUnitaryRankChoiThree/Main.lean",
+      "source_sha256": "cf13a88e02dafd5d5892876d528056b2199976bfecce74ee8a77729b9fdd448f",
+      "source_lines": 70,
+      "reader_sha256": "cf13a88e02dafd5d5892876d528056b2199976bfecce74ee8a77729b9fdd448f",
+      "reader_lines": 70,
+      "summary": "Comments edited after the companion dossier was built; Lean code unchanged.",
+      "dossier_sha256": "0bc955b136137c5688b1a7b94b16b85564cce40555684449c564ab5081b04015",
+      "dossier_code_sha256": "4e4b614057e8d53a1078b0d718f8d98765d976d68a76d04b5e10568ad7e018b3",
+      "dossier_doc_slots": [
+        [
+          5,
+          false,
+          "mod_doc"
+        ],
+        [
+          8,
+          false,
+          "decl_doc"
+        ],
+        [
+          29,
+          false,
+          "decl_doc"
+        ]
+      ]
+    },
+    {
+      "path": "MaximumMixedUnitaryRankChoiThree/OpSysDimThree.lean",
+      "source_sha256": "485832a5840743cc08c6dc958fee23c27ae49a3c6fbc1aab60a172f9667d8e58",
+      "source_lines": 1077,
+      "reader_sha256": "485832a5840743cc08c6dc958fee23c27ae49a3c6fbc1aab60a172f9667d8e58",
+      "reader_lines": 1077,
+      "summary": "Comments edited after the companion dossier was built; Lean code unchanged.",
+      "dossier_sha256": "74c31a735b20d34db1d7288d799908aaf645bc83dacdf8ae2eb535c5914f8058",
+      "dossier_code_sha256": "6941fadb698887131db24ed3647d770e4e20d47d3541e7bd08d40beba95b72d3",
+      "dossier_doc_slots": [
+        [
+          3,
+          false,
+          "mod_doc"
+        ],
+        [
+          7,
+          false,
+          "mod_doc"
+        ],
+        [
+          30,
+          false,
+          "decl_doc"
+        ],
+        [
+          203,
+          false,
+          "decl_doc"
+        ],
+        [
+          270,
+          false,
+          "decl_doc"
+        ],
+        [
+          327,
+          false,
+          "mod_doc"
+        ],
+        [
+          327,
+          false,
+          "decl_doc"
+        ],
+        [
+          506,
+          false,
+          "decl_doc"
+        ],
+        [
+          576,
+          false,
+          "decl_doc"
+        ],
+        [
+          600,
+          false,
+          "mod_doc"
+        ],
+        [
+          600,
+          false,
+          "decl_doc"
+        ],
+        [
+          698,
+          false,
+          "mod_doc"
+        ],
+        [
+          698,
+          false,
+          "decl_doc"
+        ],
+        [
+          899,
+          false,
+          "decl_doc"
+        ]
+      ]
+    },
+    {
       "path": "MaximumMixedUnitaryRankChoiThree/fidelity.json",
       "source_sha256": "a81909cd4f0c109ca60759f09d2a73df7eb906cf1483287fa0560a4c81c8a50a",
       "source_lines": 264,
-      "reader_sha256": "2b0a4a84fbd57001b84b302f3822e694fcb6f30408d52288b25869969d39c32f",
-      "reader_lines": 204,
-      "summary": "standalone reader metadata export"
+      "reader_sha256": "ed2b77d18a1a56191f4ffa79c3789a737d76150ad447b9e5e59b0bb4d163638b",
+      "reader_lines": 205,
+      "summary": "standalone reader metadata export; shipped source digests recomputed"
     },
     {
       "path": "MaximumMixedUnitaryRankChoiThree/receipt.json",
-      "source_sha256": "da551a5a663daef71c3963c6005a8e2f46302bc458eb0277220cc3d54dbf4113",
-      "source_lines": 1562,
-      "reader_sha256": "176ff593b5f750c46090bcf7473e96caf65ec2c66f6b9fe50c7cee931a9fcd13",
+      "source_sha256": "0a9aa0ab7769d997b19858ce400488e62f687ac3cbdd29d04fe19b08b7e77eb9",
+      "source_lines": 1565,
+      "reader_sha256": "63fbe1ded7f55d3770aff67089e908901d902c22483d457a146757ffaf24f1ee",
       "reader_lines": 1431,
       "summary": "standalone reader metadata export; shipped source digests recomputed"
     },

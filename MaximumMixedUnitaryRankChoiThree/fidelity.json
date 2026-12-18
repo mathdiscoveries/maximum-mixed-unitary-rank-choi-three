@@ -2,7 +2,7 @@
   "schema_version": 2,
   "target": "MaximumMixedUnitaryRankChoiThree",
   "spec_module": "Challenge",
-  "sources_sha256": "bffd7c8e71f91ec5e90a6fc8b9132f4952cb41b6ec355df68623e4fb6d3fe795",
+  "sources_sha256": "f4357e1748ab84fda97235c3aeb9772c01778c34f3ee1940301faf616294a9ce",
   "verdict": "PASS",
   "blocking_reds": 0,
   "discipline": "physics",
@@ -200,5 +200,6 @@
       "line": 99,
       "justification": "Line 98 asserts operatorSystemDim Φ ≤ (choiRank Φ) ^ 2 as the immediately preceding conjunct for the very same Φ. Thus line 99 takes the ordinary nonnegative difference before adding one. If s > r² the conjunction itself fails. Equality gives bound one, including r = s = 0."
     }
-  ]
+  ],
+  "shipped_source_files": 13
 }
