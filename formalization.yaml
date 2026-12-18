@@ -1,0 +1,202 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "Exact Maximum Mixed-Unitary Rank at Choi Rank Three"
+  description: >-
+    This Lean 4 + Mathlib formalization proves 8 of 8 tracked compared
+    theorems unconditionally in pure-kernel Lean 4 with zero external citation
+    hypotheses, establishing that the exact maximum mixed-unitary rank over all
+    finite-dimensional mixed-unitary quantum channels of Choi rank 3 is
+    N_max(3) = 5. The package formalizes Girard et al.'s general
+    operator-system bound N <= r^2 - s + 1 (arXiv:2003.14405, Theorem 3), the
+    exact rank N = 3 classification at Choi rank 3 and operator-system
+    dimension s = 3 (Theorem 5 at r = 3), the Fenchel-Bunt convex-reduction
+    theorem for at most n path-connected subsets in R^n, a 5-piece
+    path-connected covering of the torus modulus locus |a + b z + c w| = 1 on
+    T^2, the critical s = 4 upper bound N <= 5 across both noncommuting and
+    commuting Kraus subspaces, the universal bound 3 <= N <= 5 across all
+    finite dimensions d, a self-contained d = 6 Schur channel witness of Choi
+    rank 3 with exact mixed-unitary rank 5, and the combined sharp theorem
+    N_max(3) = 5.
+    https://mathdiscoveries.org/results/maximum-mixed-unitary-rank-choi-three
+  authors:
+    - "Tyler B. Hughes"
+  license: "Apache-2.0"
+  responsible_maintainers:
+    - "Tyler B. Hughes"
+
+classification:
+  arxiv: ["quant-ph", "math.OA", "math.MG"]
+  msc2020: ["81P45", "46L07", "52A20", "15B48"]
+
+sources:
+  - title: "Exact Maximum Mixed-Unitary Rank at Choi Rank Three"
+    authors:
+      - "Tyler B. Hughes"
+    id: "https://mathdiscoveries.org/results/maximum-mixed-unitary-rank-choi-three"
+    type: paper
+    location: "https://mathdiscoveries.org/results/maximum-mixed-unitary-rank-choi-three"
+    relationship: formalizes
+    author_endorsement: participated
+    note: "Companion catalog record (https://mathdiscoveries.org/results/maximum-mixed-unitary-rank-choi-three). Generated and checked by AI systems. No human mathematician has yet refereed the proof."
+  - title: "On the mixed-unitary rank of quantum channels"
+    authors:
+      - "Mark Girard"
+      - "Debbie Leung"
+      - "Jeremy Levick"
+      - "Chi-Kwong Li"
+      - "Vern Paulsen"
+      - "Yiu Tung Poon"
+      - "John Watrous"
+    id: "arXiv:2003.14405"
+    type: paper
+    location: "https://arxiv.org/abs/2003.14405"
+    relationship: background
+    author_endorsement: n/a
+    note: "Commun. Math. Phys. 394 (2022), 919-951, doi:10.1007/s00220-022-04412-y. Establishes N <= r^2 - s + 1 (Theorem 3, formalized unconditionally in C01), N = r for s <= 3 (Theorem 5, formalized unconditionally at r = 3, s = 3 in C02), N <= 6 at r = 3 (Corollary 7), and asks for the sharp rank-only upper bound as a function of Choi rank r. Full PDF checked."
+  - title: "Twirling channels have minimal mixed-unitary rank"
+    authors:
+      - "Mark Girard"
+      - "Jeremy Levick"
+    id: "arXiv:2005.07056"
+    type: paper
+    location: "https://arxiv.org/abs/2005.07056"
+    relationship: background
+    author_endorsement: n/a
+    note: "arXiv:2005.07056 (2020). Proves that group twirling channels attain minimal mixed-unitary rank N = r (arXiv metadata and abstract checked; full text unread)."
+  - title: "Nonsaturation of the mixed-unitary rank bound"
+    authors:
+      - "Zixuan He"
+    id: "doi:10.5281/zenodo.25145439"
+    type: paper
+    location: "https://doi.org/10.5281/zenodo.25145439"
+    relationship: background
+    author_endorsement: not-contacted
+    note: "Zenodo preprint (2026-12-13). Proves N <= r^2 - r for all Choi ranks r >= 2 (yielding N <= 6 at r = 3) and explicitly leaves the optimal rank-only bound open. Full PDF checked."
+  - title: "The complex cut body on four labels"
+    authors:
+      - "Jon McBee"
+    id: "doi:10.5281/zenodo.25158062"
+    type: paper
+    location: "https://doi.org/10.5281/zenodo.25158062"
+    relationship: background
+    author_endorsement: not-contacted
+    note: "Zenodo preprint (2026-12-13). Proves every 4 x 4 toroidal correlation matrix has toroidal rank <= 4 (Theorem 3), showing that dimension d = 4 Schur channels cannot attain N = 5 at Choi rank 3. Full PDF checked."
+  - title: "Geometrical description of quantal state determination"
+    authors:
+      - "I. D. Ivonovic" # Crossref/IOP 1981 metadata spelling for I. D. Ivanovic
+    id: "doi:10.1088/0305-4470/14/12/019"
+    type: paper
+    location: "https://doi.org/10.1088/0305-4470/14/12/019"
+    relationship: background
+    author_endorsement: n/a
+    note: "I. D. Ivanovic (indexed in Crossref as I. D. Ivonovic), J. Phys. A: Math. Gen. 14 (1981), 3241-3245. Prime-dimension mutually unbiased basis construction used in the self-contained d = 6 Schur-channel witness of C07 (cited via Girard et al.; Crossref metadata verified, original 1981 journal text unread)."
+  - title: "Uber Krummung und Windung geschlossener Raumkurven"
+    authors:
+      - "Werner Fenchel"
+    id: "doi:10.1007/BF01454836"
+    type: paper
+    location: "https://doi.org/10.1007/BF01454836"
+    relationship: background
+    author_endorsement: n/a
+    note: "Math. Ann. 101 (1929), 238-252. Classical connectedness refinement of Caratheodory's theorem (Fenchel-Bunt theorem, formalized in C03 for sets covered by at most n path-connected pieces in R^n; Crossref metadata verified, original 1929 text unread)."
+  - title: "Bijdrage tot de theorie der convexe puntverzamelingen"
+    authors:
+      - "Lucas Nicolaas Hendrik Bunt"
+    id: "bunt-1934-groningen-thesis"
+    type: other
+    location: "PhD thesis, University of Groningen (1934)"
+    relationship: background
+    author_endorsement: n/a
+    note: "Generalizes Fenchel's Caratheodory refinement to sets in R^n with at most n connected components; cited as historical antecedent for C03 (original 1934 Dutch thesis unread)."
+  - title: "Quadratic Mixed-Unitary Rank p^2 - 2p + 2 for Odd-Prime Schur Channels"
+    authors:
+      - "Tyler B. Hughes"
+    id: "companion-schur-mixed-unitary-rank-odd-prime"
+    type: other
+    location: "Companion manuscript and Lean 4 formalization (December 2026)"
+    relationship: background
+    author_endorsement: participated
+    note: "Prior companion construction (15 December 2026) establishing the odd-prime MUB Schur lower-bound family N = p^2 - 2p + 2 (conditional on Haagerup's cyclic p-root finiteness for p >= 5, unconditional at p = 3), including the d = 6, r = 3, N = 5 witness reproduced self-containedly in LowerBound.lean (C07)."
+
+related_formalizations:
+  - id: "https://github.com/facebookresearch/atlas-lean/pull/45897"
+    relationship: independent
+    note: "An independent open Lean 4 PR formalizing the Girard et al. Theorem 3 upper bound N <= r^2 - s + 1. This package neither imports nor references that code (lake-manifest.json lists only leanprover and leanprover-community dependencies) and proves all eight results from scratch."
+  - id: "companion-schur-mixed-unitary-rank-odd-prime"
+    relationship: adapts
+    note: "Companion Lean 4 package SchurMixedUnitaryRank (15 December 2026) proving the odd-prime MUB Schur family N = p^2 - 2p + 2 (conditional on Haagerup's cyclic p-root finiteness for p >= 5, unconditional at p = 3) and the p = 3, d = 6, r = 3, N = 5 witness. LowerBound.lean reproduces the p = 3 witness self-containedly with zero external Lean imports beyond Mathlib so this package stands alone."
+
+status:
+  scope: "Lean 4 + Mathlib formalization (zero sorry in Solution.lean and the MaximumMixedUnitaryRankChoiThree library, zero native_decide, standard axioms only; Challenge.lean intentionally holds the 8 Palomar Comparator specification sorry placeholders). Proves all 8 of 8 compared theorems unconditionally in pure-kernel Lean 4 with zero external citation hypotheses. Verify.lean runs 78 explicit axiom queries covering all 9 specification definitions, all 8 compared theorems, and all 61 public supporting declarations."
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext", "Quot.sound", "Classical.choice"]
+
+automation:
+  methods:
+    - method: agent
+      models: []
+      framework: "AI systems"
+      tool_setup: "Human-directed automated research and Lean 4 formalization workflow using AI systems paired with local Lean 4 kernel checking (lake build on Solution.lean and the implementation library, plus Verify.lean axiom checks on the implementation library, while Challenge.lean holds Palomar Comparator sorry placeholders; independent Palomar Comparator verification runs in the Palomar submission pipeline after submission); individual AI model versions and session logs are unrecorded in this archive."
+      cost:
+        wall_time: "not tracked"
+        spend_usd: "not tracked"
+        hardware: "cloud and local machines"
+      prompting_notes: "The human author selected the problem scope, built and operated the automated workflow, and curated the repository; automated AI systems carried out mathematical discovery, proof drafting, Lean 4 formalization, and statement-fidelity checks, while mechanical proof checking was performed by the Lean 4 kernel (lake build and Verify.lean axiom checks); independent Palomar Comparator verification and automated editorial review take place in the Palomar submission pipeline after submission."
+  spend_usd: "not tracked"
+  notes: "Generated and checked by AI systems. Role split: the human author defined the problem scope, operated the automated workflow, and curated the package without manually authoring or refereeing the proofs; automated AI systems handled mathematical discovery, Lean 4 formalization, and statement-fidelity checks, while the Lean 4 kernel (lake build and Verify.lean axiom checks on Solution.lean and the library) performed mechanical proof checking. All 8 of 8 compared theorems are proved unconditionally in pure-kernel Lean 4 with zero external citation hypotheses. No human mathematician has yet refereed the proof."
+
+fidelity:
+  divergences: "None. All eight compared theorems (C01-C08) are proved unconditionally in pure-kernel Lean 4 with zero external citation hypotheses and zero statement divergences."
+
+review:
+  status: agent-reviewed
+  reviewers:
+    - "AI systems (automated statement-fidelity assessment)"
+  notes: "Checked via MaximumMixedUnitaryRankChoiThree/Verify.lean and MaximumMixedUnitaryRankChoiThree/Sanity.lean (78 explicit axiom queries in Verify.lean covering all 9 specification definitions, all 8 compared theorems, and all 61 public supporting declarations; 24 public Sanity theorems covering affirmative and negative tests for all 9 specification definitions in Challenge.lean and explicit hypothesis-satisfiability witnesses for all 6 binder-bearing compared theorems; zero sorry, zero native_decide, and standard axioms only in Solution.lean and the audited library; Challenge.lean intentionally holds the 8 Palomar Comparator specification sorry placeholders). Independent Palomar Comparator verification and automated editorial review take place in the Palomar submission pipeline after submission. An automated statement-fidelity assessment recorded in MaximumMixedUnitaryRankChoiThree/fidelity.json maps all 8 formal Lean theorem statements against their informal mathematical statements, together with hypothesis-satisfiability witness references, domain-model checks for all 9 definitions, and footgun signoffs. No human mathematician has yet refereed the proof."
+
+alignment:
+  namespace: "MaximumMixedUnitaryRankChoiThree"
+  statements:
+    - source: "C01 (Challenge.lean)"
+      lean: "MaximumMixedUnitaryRankChoiThree.mixed_unitary_rank_le_sq_sub_opSys_add_one"
+      module: "Challenge"
+      status: proved
+      note: "Unconditional proof of Girard et al. (arXiv:2003.14405) Theorem 3: every mixed-unitary channel of Choi rank r and operator-system dimension s satisfies r <= s <= r^2 and admits a mixed-unitary decomposition of length at most r^2 - s + 1."
+    - source: "C02 (Challenge.lean)"
+      lean: "MaximumMixedUnitaryRankChoiThree.choi_rank_three_opSys_dim_three"
+      module: "Challenge"
+      status: proved
+      note: "Unconditional proof of Girard et al. (arXiv:2003.14405) Theorem 5 at r = 3: every mixed-unitary channel of Choi rank 3 and operator-system dimension 3 has exact mixed-unitary rank 3."
+    - source: "C03 (Challenge.lean)"
+      lean: "MaximumMixedUnitaryRankChoiThree.fenchel_bunt_path_connected"
+      module: "Challenge"
+      status: proved
+      note: "Unconditional proof of the Fenchel-Bunt convex-reduction theorem: if A in R^n (n >= 1) is covered by at most n path-connected subsets of A, every finite strictly positive convex combination of points of A reduces to at most n points of A."
+    - source: "C04 (Challenge.lean)"
+      lean: "MaximumMixedUnitaryRankChoiThree.torus_modulus_locus_covered_by_five"
+      module: "Challenge"
+      status: proved
+      note: "Unconditional covering of the torus modulus locus {(z, w) in T^2 : |a + b z + c w| = 1} by at most 5 path-connected subsets for all a > 0, b > 0, c >= 0."
+    - source: "C05 (Challenge.lean)"
+      lean: "MaximumMixedUnitaryRankChoiThree.choi_rank_three_opSys_dim_four_le_five"
+      module: "Challenge"
+      status: proved
+      note: "Unconditional proof that every mixed-unitary channel of Choi rank 3 and operator-system dimension 4 admits a mixed-unitary decomposition of length at most 5."
+    - source: "C06 (Challenge.lean)"
+      lean: "MaximumMixedUnitaryRankChoiThree.choi_rank_three_mixed_unitary_rank_le_five"
+      module: "Challenge"
+      status: proved
+      note: "Unconditional universal bound: across all finite dimensions d, every mixed-unitary channel on M_d(C) of Choi rank 3 has exact mixed-unitary rank N with 3 <= N <= 5."
+    - source: "C07 (Challenge.lean)"
+      lean: "MaximumMixedUnitaryRankChoiThree.choi_rank_three_witness_rank_five"
+      module: "Challenge"
+      status: proved
+      note: "Self-contained unconditional witness on M_6(C): existence of a mixed-unitary channel of Choi rank 3 whose exact mixed-unitary rank is 5."
+    - source: "C08 (Challenge.lean)"
+      lean: "MaximumMixedUnitaryRankChoiThree.exact_maximum_mixed_unitary_rank_choi_three"
+      module: "Challenge"
+      status: proved
+      note: "Combined sharp theorem N_max(3) = 5: every finite-dimensional mixed-unitary channel of Choi rank 3 has exact mixed-unitary rank N in {3, 4, 5}, and 5 is attained."

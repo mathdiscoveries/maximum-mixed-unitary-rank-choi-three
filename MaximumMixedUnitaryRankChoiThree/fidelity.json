@@ -1,0 +1,204 @@
+{
+  "schema_version": 2,
+  "target": "MaximumMixedUnitaryRankChoiThree",
+  "spec_module": "Challenge",
+  "sources_sha256": "bffd7c8e71f91ec5e90a6fc8b9132f4952cb41b6ec355df68623e4fb6d3fe795",
+  "verdict": "PASS",
+  "blocking_reds": 0,
+  "discipline": "physics",
+  "scope": {
+    "axiom_reports": 78,
+    "specification_definitions": 9,
+    "compared_theorems": 8,
+    "supporting": 61,
+    "note": "Static query inventory only. Verify.lean contains 78 distinct adjacent pairs. Kernel output and completeness against omitted library files require the full project."
+  },
+  "open_problems": [],
+  "external_hypotheses": [],
+  "claims": [
+    {
+      "claim_id": "C01",
+      "lean_theorem": "MaximumMixedUnitaryRankChoiThree.mixed_unitary_rank_le_sq_sub_opSys_add_one",
+      "informal_statement": "For every finite dimension `d : ℕ` and every mixed-unitary channel `Φ : M_d(ℂ) → M_d(ℂ)` with Choi rank `r = choiRank Φ` and operator-system dimension `s = operatorSystemDim Φ`, one has `r ≤ s ≤ r^2`, and `Φ` admits a mixed-unitary decomposition of length `M ≤ r^2 - s + 1`.",
+      "lean_statement_sha256": "0a7671d8a47821962d1941f6c710a441db6be648839f76636c2f3c703e4e163d",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "is_main": true,
+      "nonvacuous_witness": "MaximumMixedUnitaryRankChoiThree.Sanity.mixed_unitary_rank_le_sq_sub_opSys_add_one_nonvacuous"
+    },
+    {
+      "claim_id": "C02",
+      "lean_theorem": "MaximumMixedUnitaryRankChoiThree.choi_rank_three_opSys_dim_three",
+      "informal_statement": "For every finite dimension `d : ℕ` and every mixed-unitary channel `Φ : M_d(ℂ) → M_d(ℂ)` with `choiRank Φ = 3` and `operatorSystemDim Φ = 3`, the exact mixed-unitary rank of `Φ` is `3` (`IsMixedUnitaryRank Φ 3`).",
+      "lean_statement_sha256": "49b304cb0b8f0b0afcea75425ac6c6b73cbb0772211923cd00f0bf9bfc06c763",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "is_main": true,
+      "nonvacuous_witness": "MaximumMixedUnitaryRankChoiThree.Sanity.choi_rank_three_opSys_dim_three_nonvacuous"
+    },
+    {
+      "claim_id": "C03",
+      "lean_theorem": "MaximumMixedUnitaryRankChoiThree.fenchel_bunt_path_connected",
+      "informal_statement": "For every `n ≥ 1`, every subset `A ⊆ (Fin n → ℝ)` covered by `m ≤ n` path-connected subsets `S j ⊆ A`, and every finite strictly positive convex combination `∑_{i : Fin M} w_i y_i` of points `y_i ∈ A`, there exist `K ≤ n`, strictly positive weights `w' : Fin K → ℝ` summing to `1`, and points `y' : Fin K → (Fin n → ℝ)` in `A` such that `∑ i, w'_i y'_i = ∑ i, w_i y_i`.",
+      "lean_statement_sha256": "ab0bf4908ca9b08882e62623df5051bf42d07acf294560c89db27f83015e1659",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "is_main": true,
+      "nonvacuous_witness": "MaximumMixedUnitaryRankChoiThree.Sanity.fenchel_bunt_path_connected_nonvacuous"
+    },
+    {
+      "claim_id": "C04",
+      "lean_theorem": "MaximumMixedUnitaryRankChoiThree.torus_modulus_locus_covered_by_five",
+      "informal_statement": "For all real parameters `a > 0`, `b > 0`, and `c ≥ 0`, the torus locus `L(a, b, c) = { (z, w) ∈ ℂ × ℂ : ‖z‖ = 1 ∧ ‖w‖ = 1 ∧ ‖a + b z + c w‖ = 1 }` is covered by `m ≤ 5` path-connected subsets `S j ⊆ L(a, b, c)`.",
+      "lean_statement_sha256": "68ef4f4480b7598f2eb299da372531111a229b13122deccc822183b53b1e8284",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "is_main": true,
+      "nonvacuous_witness": "MaximumMixedUnitaryRankChoiThree.Sanity.torus_modulus_locus_covered_by_five_nonvacuous"
+    },
+    {
+      "claim_id": "C05",
+      "lean_theorem": "MaximumMixedUnitaryRankChoiThree.choi_rank_three_opSys_dim_four_le_five",
+      "informal_statement": "For every finite dimension `d : ℕ` and every mixed-unitary channel `Φ : M_d(ℂ) → M_d(ℂ)` with `choiRank Φ = 3` and `operatorSystemDim Φ = 4`, `Φ` admits a mixed-unitary decomposition of length `M ≤ 5`.",
+      "lean_statement_sha256": "bdddc02212f4f450c40b4dc5d45dd9733c5a619ae1b59dbffa7979f9919b3bd2",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "is_main": true,
+      "nonvacuous_witness": "MaximumMixedUnitaryRankChoiThree.Sanity.choi_rank_three_opSys_dim_four_le_five_nonvacuous"
+    },
+    {
+      "claim_id": "C06",
+      "lean_theorem": "MaximumMixedUnitaryRankChoiThree.choi_rank_three_mixed_unitary_rank_le_five",
+      "informal_statement": "For every finite dimension `d : ℕ` and every mixed-unitary channel `Φ : M_d(ℂ) → M_d(ℂ)` with `choiRank Φ = 3`, there exists `N : ℕ` such that `IsMixedUnitaryRank Φ N`, `3 ≤ N`, and `N ≤ 5`.",
+      "lean_statement_sha256": "c2d9d95d454e8065ebe24d7181606088a8424080b119a93d0ff59481d536ac8d",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "is_main": true,
+      "nonvacuous_witness": "MaximumMixedUnitaryRankChoiThree.Sanity.choi_rank_three_mixed_unitary_rank_le_five_nonvacuous"
+    },
+    {
+      "claim_id": "C07",
+      "lean_theorem": "MaximumMixedUnitaryRankChoiThree.choi_rank_three_witness_rank_five",
+      "informal_statement": "There exists a mixed-unitary channel `Φ : M_6(ℂ) → M_6(ℂ)` with `choiRank Φ = 3` and exact mixed-unitary rank `5` (`IsMixedUnitaryRank Φ 5`).",
+      "lean_statement_sha256": "cea2bed17a445e81b638136494889028ba3ce042e60a5a0b03358ef202ae04bc",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "is_main": true,
+      "nonvacuous_witness": null
+    },
+    {
+      "claim_id": "C08",
+      "lean_theorem": "MaximumMixedUnitaryRankChoiThree.exact_maximum_mixed_unitary_rank_choi_three",
+      "informal_statement": "Across all finite dimensions `d : ℕ`, every mixed-unitary channel `Φ : M_d(ℂ) → M_d(ℂ)` of Choi rank `3` has exact mixed-unitary rank `N` satisfying `3 ≤ N ≤ 5`, and there exist a finite dimension `d : ℕ` and a mixed-unitary channel `Φ : M_d(ℂ) → M_d(ℂ)` of Choi rank `3` whose exact mixed-unitary rank is `5` (the explicit dimension `d = 6` is fixed in `C07`).",
+      "lean_statement_sha256": "e80dfe04d061caaf4c9237420cadb09a0abf98a4aa76f7940562f0c158c8bc3b",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "is_main": true,
+      "nonvacuous_witness": null
+    }
+  ],
+  "domain_model_checks": [
+    {
+      "decl": "MaximumMixedUnitaryRankChoiThree.IsUnitary",
+      "discipline": "physics",
+      "canonical_reference": "Two-sided unitary criterion in M_d(ℂ), U† = U⁻¹ (Girard et al., arXiv:2003.14405, Commun. Math. Phys. 394 (2022), 919–951)",
+      "restrictions": [],
+      "stated_in": [],
+      "restriction_excerpts": [],
+      "fidelity": "exact",
+      "notes": "Both products equal the matrix identity and † is conjugate transpose. For d = 0 the sole matrix satisfies both equations. Sanity.isUnitary_pos checks I is unitary. Sanity.isUnitary_neg checks 0 fails at d = 1."
+    },
+    {
+      "decl": "MaximumMixedUnitaryRankChoiThree.choiMatrix",
+      "discipline": "physics",
+      "canonical_reference": "Choi representation J(Φ) = ∑ Φ(Eⱼₗ) ⊗ Eⱼₗ, output factor first (Girard et al., arXiv:2003.14405, Commun. Math. Phys. 394 (2022), 919–951)",
+      "restrictions": [],
+      "stated_in": [],
+      "restriction_excerpts": [],
+      "fidelity": "exact",
+      "notes": "Entry ((i,j),(k,l)) reads Φ(Eⱼₗ)ᵢₖ exactly. This convention has no normalization or partial transpose. Sanity.choiMatrix_pos checks identity entry 1. Sanity.choiMatrix_neg checks zero map entry ≠ 1 at d = 1."
+    },
+    {
+      "decl": "MaximumMixedUnitaryRankChoiThree.choiRank",
+      "discipline": "physics",
+      "canonical_reference": "Choi rank as complex matrix rank of J(Φ) (Girard et al., arXiv:2003.14405, Commun. Math. Phys. 394 (2022), 919–951)",
+      "restrictions": [],
+      "stated_in": [],
+      "restriction_excerpts": [],
+      "fidelity": "exact",
+      "notes": "Matrix.rank counts the complex column dimension in [0,d²]. The positive outer-product expansion below identifies it with the Kraus span dimension here. Sanity.choiRank_pos checks identity rank 1. Sanity.choiRank_neg checks zero map rank ≠ 1 at d = 1."
+    },
+    {
+      "decl": "MaximumMixedUnitaryRankChoiThree.HasMixedUnitaryDecomp",
+      "discipline": "physics",
+      "canonical_reference": "Finite random unitary representation by convex combinations of conjugations (Girard et al., arXiv:2003.14405, Commun. Math. Phys. 394 (2022), 919–951)",
+      "restrictions": [],
+      "stated_in": [],
+      "restriction_excerpts": [],
+      "fidelity": "exact",
+      "notes": "One fixed family works for every input. Positive real weights sum to one and are embedded into ℂ only for scaling. Repeated unitaries are allowed. Dropping zero weights preserves the minimum under the nonnegative convention. Sanity.hasMixedUnitaryDecomp_pos checks identity at length 1. Sanity.hasMixedUnitaryDecomp_neg checks identity fails at length 0 at d = 1."
+    },
+    {
+      "decl": "MaximumMixedUnitaryRankChoiThree.IsMixedUnitaryChannel",
+      "discipline": "physics",
+      "canonical_reference": "Mixed-unitary channels as the convex hull of unitary conjugations (Girard et al., arXiv:2003.14405, Commun. Math. Phys. 394 (2022), 919–951)",
+      "restrictions": [],
+      "stated_in": [],
+      "restriction_excerpts": [],
+      "fidelity": "exact",
+      "notes": "Existence of a finite length suffices. Expansion forces complex linearity, complete positivity even after tensoring with any identity, trace preservation and unitality. The zero map fails for d = 1. Sanity.isMixedUnitaryChannel_pos checks identity qualifies. Sanity.isMixedUnitaryChannel_neg checks zero map fails at d = 1."
+    },
+    {
+      "decl": "MaximumMixedUnitaryRankChoiThree.IsMixedUnitaryRank",
+      "discipline": "physics",
+      "canonical_reference": "Mixed-unitary rank as minimum ensemble length (Girard et al., arXiv:2003.14405, Commun. Math. Phys. 394 (2022), 919–951)",
+      "restrictions": [],
+      "stated_in": [],
+      "restriction_excerpts": [],
+      "fidelity": "exact",
+      "notes": "Feasibility at N and N ≤ M for every feasible M give an attained unique minimum. A nonchannel gets no rank. The identity also has a length-two repeated ensemble but cannot have minimum two. Sanity.isMixedUnitaryRank_pos checks identity minimum 1. Sanity.isMixedUnitaryRank_neg checks identity minimum 0 excluded at d = 1."
+    },
+    {
+      "decl": "MaximumMixedUnitaryRankChoiThree.krausSubspace",
+      "discipline": "physics",
+      "canonical_reference": "Kraus space as inverse vectorization of ran J(Φ) (Girard et al., arXiv:2003.14405, Commun. Math. Phys. 394 (2022), 919–951)",
+      "restrictions": [],
+      "stated_in": [],
+      "restriction_excerpts": [],
+      "fidelity": "exact",
+      "notes": "One common vector v produces every entry via Jv. This range is already a complex subspace. The outer span changes nothing. Index order agrees with choiMatrix. Sanity.krausSubspace_pos checks I belongs for identity. Sanity.krausSubspace_neg checks I excluded for zero map at d = 1."
+    },
+    {
+      "decl": "MaximumMixedUnitaryRankChoiThree.operatorSystem",
+      "discipline": "physics",
+      "canonical_reference": "Channel operator system spanℂ{Aᵢ†Aⱼ} (Girard et al., arXiv:2003.14405, Commun. Math. Phys. 394 (2022), 919–951)",
+      "restrictions": [],
+      "stated_in": [],
+      "restriction_excerpts": [],
+      "fidelity": "exact",
+      "notes": "X,Y vary independently in the Kraus space. Sesquilinearity gives exactly the pairwise product span. Adjoints exchange factors and U†U supplies I on channels. There is no algebra closure imposed. Sanity.operatorSystem_pos checks I belongs for identity. Sanity.operatorSystem_neg checks I excluded for zero map at d = 1."
+    },
+    {
+      "decl": "MaximumMixedUnitaryRankChoiThree.operatorSystemDim",
+      "discipline": "physics",
+      "canonical_reference": "Complex dimension of the channel operator system (Girard et al., arXiv:2003.14405, Commun. Math. Phys. 394 (2022), 919–951)",
+      "restrictions": [],
+      "stated_in": [],
+      "restriction_excerpts": [],
+      "fidelity": "exact",
+      "notes": "Module.finrank uses ℂ and the carrier of the submodule. Ambient dimension d² bounds it. This counts neither the real dimension of the whole complex space nor the number of product generators. Sanity.operatorSystemDim_pos checks identity dimension 1. Sanity.operatorSystemDim_neg checks zero map dimension ≠ 1 at d = 1."
+    }
+  ],
+  "footgun_signoffs": [
+    {
+      "declaration": "MaximumMixedUnitaryRankChoiThree.mixed_unitary_rank_le_sq_sub_opSys_add_one",
+      "details": [
+        "HSub.hSub at Nat"
+      ],
+      "kind": "nat_truncating_sub",
+      "file": "Challenge.lean",
+      "line": 99,
+      "justification": "Line 98 asserts operatorSystemDim Φ ≤ (choiRank Φ) ^ 2 as the immediately preceding conjunct for the very same Φ. Thus line 99 takes the ordinary nonnegative difference before adding one. If s > r² the conjunction itself fails. Equality gives bound one, including r = s = 0."
+    }
+  ]
+}

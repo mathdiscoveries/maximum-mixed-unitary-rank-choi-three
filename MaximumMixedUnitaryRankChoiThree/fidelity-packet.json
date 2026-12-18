@@ -1,0 +1,115 @@
+{
+  "definitions": [
+    {
+      "kind": "def",
+      "name": "MaximumMixedUnitaryRankChoiThree.HasMixedUnitaryDecomp",
+      "type": "{d : ℕ} → (Matrix (Fin d) (Fin d) ℂ → Matrix (Fin d) (Fin d) ℂ) → ℕ → Prop",
+      "value": "fun {d : ℕ} (Φ : Matrix (Fin d) (Fin d) ℂ → Matrix (Fin d) (Fin d) ℂ) (N : ℕ) =>\n  ∃ (w : Fin N → ℝ) (U : Fin N → Matrix (Fin d) (Fin d) ℂ),\n    (∀ (a : Fin N), 0 < w a) ∧\n      ∑ a : Fin N, w a = 1 ∧\n        (∀ (a : Fin N), MaximumMixedUnitaryRankChoiThree.IsUnitary (U a)) ∧\n          ∀ (X : Matrix (Fin d) (Fin d) ℂ), Φ X = ∑ a : Fin N, ↑(w a) • (U a * X * (U a).conjTranspose)",
+      "value_typed": "fun {d : ℕ} (Φ : Matrix (Fin d) (Fin d) ℂ → Matrix (Fin d) (Fin d) ℂ) (N : ℕ) =>\n  ∃ (w : Fin N → ℝ) (U : Fin N → Matrix (Fin d) (Fin d) ℂ),\n    (∀ (a : Fin N), 0 < w a) ∧\n      ∑ a : Fin N, w a = 1 ∧\n        (∀ (a : Fin N), MaximumMixedUnitaryRankChoiThree.IsUnitary (U a)) ∧\n          ∀ (X : Matrix (Fin d) (Fin d) ℂ), Φ X = ∑ a : Fin N, (↑(w a) : ℂ) • (U a * X * (U a).conjTranspose)"
+    },
+    {
+      "kind": "def",
+      "name": "MaximumMixedUnitaryRankChoiThree.IsMixedUnitaryChannel",
+      "type": "{d : ℕ} → (Matrix (Fin d) (Fin d) ℂ → Matrix (Fin d) (Fin d) ℂ) → Prop",
+      "value": "fun {d : ℕ} (Φ : Matrix (Fin d) (Fin d) ℂ → Matrix (Fin d) (Fin d) ℂ) =>\n  ∃ (N : ℕ), MaximumMixedUnitaryRankChoiThree.HasMixedUnitaryDecomp Φ N"
+    },
+    {
+      "kind": "def",
+      "name": "MaximumMixedUnitaryRankChoiThree.IsMixedUnitaryRank",
+      "type": "{d : ℕ} → (Matrix (Fin d) (Fin d) ℂ → Matrix (Fin d) (Fin d) ℂ) → ℕ → Prop",
+      "value": "fun {d : ℕ} (Φ : Matrix (Fin d) (Fin d) ℂ → Matrix (Fin d) (Fin d) ℂ) (N : ℕ) =>\n  MaximumMixedUnitaryRankChoiThree.HasMixedUnitaryDecomp Φ N ∧\n    ∀ (M : ℕ), MaximumMixedUnitaryRankChoiThree.HasMixedUnitaryDecomp Φ M → N ≤ M"
+    },
+    {
+      "kind": "def",
+      "name": "MaximumMixedUnitaryRankChoiThree.IsUnitary",
+      "type": "{d : ℕ} → Matrix (Fin d) (Fin d) ℂ → Prop",
+      "value": "fun {d : ℕ} (U : Matrix (Fin d) (Fin d) ℂ) => U * U.conjTranspose = 1 ∧ U.conjTranspose * U = 1"
+    },
+    {
+      "kind": "def",
+      "name": "MaximumMixedUnitaryRankChoiThree.choiMatrix",
+      "type": "{d : ℕ} → (Matrix (Fin d) (Fin d) ℂ → Matrix (Fin d) (Fin d) ℂ) → Matrix (Fin d × Fin d) (Fin d × Fin d) ℂ",
+      "value": "fun {d : ℕ} (Φ : Matrix (Fin d) (Fin d) ℂ → Matrix (Fin d) (Fin d) ℂ) =>\n  Matrix.of fun (p q : Fin d × Fin d) => Φ (Matrix.single p.2 q.2 1) p.1 q.1",
+      "value_typed": "fun {d : ℕ} (Φ : Matrix (Fin d) (Fin d) ℂ → Matrix (Fin d) (Fin d) ℂ) =>\n  (Matrix.of : (Fin d × Fin d → Fin d × Fin d → ℂ) → Matrix (Fin d × Fin d) (Fin d × Fin d) ℂ)\n    fun (p q : Fin d × Fin d) => Φ (Matrix.single p.2 q.2 1) p.1 q.1"
+    },
+    {
+      "kind": "def",
+      "name": "MaximumMixedUnitaryRankChoiThree.choiRank",
+      "type": "{d : ℕ} → (Matrix (Fin d) (Fin d) ℂ → Matrix (Fin d) (Fin d) ℂ) → ℕ",
+      "value": "fun {d : ℕ} (Φ : Matrix (Fin d) (Fin d) ℂ → Matrix (Fin d) (Fin d) ℂ) =>\n  (MaximumMixedUnitaryRankChoiThree.choiMatrix Φ).rank"
+    },
+    {
+      "kind": "def",
+      "name": "MaximumMixedUnitaryRankChoiThree.krausSubspace",
+      "type": "{d : ℕ} → (Matrix (Fin d) (Fin d) ℂ → Matrix (Fin d) (Fin d) ℂ) → Submodule ℂ (Matrix (Fin d) (Fin d) ℂ)",
+      "value": "fun {d : ℕ} (Φ : Matrix (Fin d) (Fin d) ℂ → Matrix (Fin d) (Fin d) ℂ) =>\n  Submodule.span ℂ\n    {A : Matrix (Fin d) (Fin d) ℂ |\n      ∃ (v : Fin d × Fin d → ℂ),\n        (fun (p : Fin d × Fin d) => A p.1 p.2) = (MaximumMixedUnitaryRankChoiThree.choiMatrix Φ).mulVec v}"
+    },
+    {
+      "kind": "def",
+      "name": "MaximumMixedUnitaryRankChoiThree.operatorSystem",
+      "type": "{d : ℕ} → (Matrix (Fin d) (Fin d) ℂ → Matrix (Fin d) (Fin d) ℂ) → Submodule ℂ (Matrix (Fin d) (Fin d) ℂ)",
+      "value": "fun {d : ℕ} (Φ : Matrix (Fin d) (Fin d) ℂ → Matrix (Fin d) (Fin d) ℂ) =>\n  Submodule.span ℂ\n    {Z : Matrix (Fin d) (Fin d) ℂ |\n      ∃ X ∈ MaximumMixedUnitaryRankChoiThree.krausSubspace Φ,\n        ∃ Y ∈ MaximumMixedUnitaryRankChoiThree.krausSubspace Φ, Z = X.conjTranspose * Y}"
+    },
+    {
+      "kind": "def",
+      "name": "MaximumMixedUnitaryRankChoiThree.operatorSystemDim",
+      "type": "{d : ℕ} → (Matrix (Fin d) (Fin d) ℂ → Matrix (Fin d) (Fin d) ℂ) → ℕ",
+      "value": "fun {d : ℕ} (Φ : Matrix (Fin d) (Fin d) ℂ → Matrix (Fin d) (Fin d) ℂ) =>\n  Module.finrank ℂ ↥(MaximumMixedUnitaryRankChoiThree.operatorSystem Φ)"
+    }
+  ],
+  "footguns": [
+    {
+      "declaration": "MaximumMixedUnitaryRankChoiThree.mixed_unitary_rank_le_sq_sub_opSys_add_one",
+      "details": [
+        "HSub.hSub at Nat"
+      ],
+      "kind": "nat_truncating_sub"
+    }
+  ],
+  "kind": "fidelity-packet",
+  "schema_version": 1,
+  "spec_module": "Challenge",
+  "theorems": [
+    {
+      "name": "MaximumMixedUnitaryRankChoiThree.choi_rank_three_mixed_unitary_rank_le_five",
+      "statement": "∀ {d : ℕ} (Φ : Matrix (Fin d) (Fin d) ℂ → Matrix (Fin d) (Fin d) ℂ), MaximumMixedUnitaryRankChoiThree.IsMixedUnitaryChannel Φ → MaximumMixedUnitaryRankChoiThree.choiRank Φ = 3 → ∃ (N : ℕ), MaximumMixedUnitaryRankChoiThree.IsMixedUnitaryRank Φ N ∧ 3 ≤ N ∧ N ≤ 5",
+      "statement_sha256": "c2d9d95d454e8065ebe24d7181606088a8424080b119a93d0ff59481d536ac8d"
+    },
+    {
+      "name": "MaximumMixedUnitaryRankChoiThree.choi_rank_three_opSys_dim_four_le_five",
+      "statement": "∀ {d : ℕ} (Φ : Matrix (Fin d) (Fin d) ℂ → Matrix (Fin d) (Fin d) ℂ), MaximumMixedUnitaryRankChoiThree.IsMixedUnitaryChannel Φ → MaximumMixedUnitaryRankChoiThree.choiRank Φ = 3 → MaximumMixedUnitaryRankChoiThree.operatorSystemDim Φ = 4 → ∃ M ≤ 5, MaximumMixedUnitaryRankChoiThree.HasMixedUnitaryDecomp Φ M",
+      "statement_sha256": "bdddc02212f4f450c40b4dc5d45dd9733c5a619ae1b59dbffa7979f9919b3bd2"
+    },
+    {
+      "name": "MaximumMixedUnitaryRankChoiThree.choi_rank_three_opSys_dim_three",
+      "statement": "∀ {d : ℕ} (Φ : Matrix (Fin d) (Fin d) ℂ → Matrix (Fin d) (Fin d) ℂ), MaximumMixedUnitaryRankChoiThree.IsMixedUnitaryChannel Φ → MaximumMixedUnitaryRankChoiThree.choiRank Φ = 3 → MaximumMixedUnitaryRankChoiThree.operatorSystemDim Φ = 3 → MaximumMixedUnitaryRankChoiThree.IsMixedUnitaryRank Φ 3",
+      "statement_sha256": "49b304cb0b8f0b0afcea75425ac6c6b73cbb0772211923cd00f0bf9bfc06c763"
+    },
+    {
+      "name": "MaximumMixedUnitaryRankChoiThree.choi_rank_three_witness_rank_five",
+      "statement": "∃ (Φ : Matrix (Fin 6) (Fin 6) ℂ → Matrix (Fin 6) (Fin 6) ℂ), MaximumMixedUnitaryRankChoiThree.IsMixedUnitaryChannel Φ ∧ MaximumMixedUnitaryRankChoiThree.choiRank Φ = 3 ∧ MaximumMixedUnitaryRankChoiThree.IsMixedUnitaryRank Φ 5",
+      "statement_sha256": "cea2bed17a445e81b638136494889028ba3ce042e60a5a0b03358ef202ae04bc"
+    },
+    {
+      "name": "MaximumMixedUnitaryRankChoiThree.exact_maximum_mixed_unitary_rank_choi_three",
+      "statement": "(∀ (d : ℕ) (Φ : Matrix (Fin d) (Fin d) ℂ → Matrix (Fin d) (Fin d) ℂ), MaximumMixedUnitaryRankChoiThree.IsMixedUnitaryChannel Φ → MaximumMixedUnitaryRankChoiThree.choiRank Φ = 3 → ∃ (N : ℕ), MaximumMixedUnitaryRankChoiThree.IsMixedUnitaryRank Φ N ∧ 3 ≤ N ∧ N ≤ 5) ∧ ∃ (d : ℕ) (Φ : Matrix (Fin d) (Fin d) ℂ → Matrix (Fin d) (Fin d) ℂ), MaximumMixedUnitaryRankChoiThree.IsMixedUnitaryChannel Φ ∧ MaximumMixedUnitaryRankChoiThree.choiRank Φ = 3 ∧ MaximumMixedUnitaryRankChoiThree.IsMixedUnitaryRank Φ 5",
+      "statement_sha256": "e80dfe04d061caaf4c9237420cadb09a0abf98a4aa76f7940562f0c158c8bc3b"
+    },
+    {
+      "name": "MaximumMixedUnitaryRankChoiThree.fenchel_bunt_path_connected",
+      "statement": "∀ (n : ℕ), 1 ≤ n → ∀ (A : Set (Fin n → ℝ)), ∀ m ≤ n, ∀ (S : Fin m → Set (Fin n → ℝ)), (∀ (j : Fin m), S j ⊆ A) → (∀ (j : Fin m), IsPathConnected (S j)) → A ⊆ ⋃ (j : Fin m), S j → ∀ (M : ℕ) (w : Fin M → ℝ) (y : Fin M → Fin n → ℝ), (∀ (i : Fin M), 0 < w i) → ∑ i : Fin M, w i = 1 → (∀ (i : Fin M), y i ∈ A) → ∃ (K : ℕ) (w' : Fin K → ℝ) (y' : Fin K → Fin n → ℝ), K ≤ n ∧ (∀ (i : Fin K), 0 < w' i) ∧ ∑ i : Fin K, w' i = 1 ∧ (∀ (i : Fin K), y' i ∈ A) ∧ ∑ i : Fin K, w' i • y' i = ∑ i : Fin M, w i • y i",
+      "statement_sha256": "ab0bf4908ca9b08882e62623df5051bf42d07acf294560c89db27f83015e1659"
+    },
+    {
+      "name": "MaximumMixedUnitaryRankChoiThree.mixed_unitary_rank_le_sq_sub_opSys_add_one",
+      "statement": "∀ {d : ℕ} (Φ : Matrix (Fin d) (Fin d) ℂ → Matrix (Fin d) (Fin d) ℂ), MaximumMixedUnitaryRankChoiThree.IsMixedUnitaryChannel Φ → MaximumMixedUnitaryRankChoiThree.choiRank Φ ≤ MaximumMixedUnitaryRankChoiThree.operatorSystemDim Φ ∧ MaximumMixedUnitaryRankChoiThree.operatorSystemDim Φ ≤ MaximumMixedUnitaryRankChoiThree.choiRank Φ ^ 2 ∧ ∃ M ≤ MaximumMixedUnitaryRankChoiThree.choiRank Φ ^ 2 - MaximumMixedUnitaryRankChoiThree.operatorSystemDim Φ + 1, MaximumMixedUnitaryRankChoiThree.HasMixedUnitaryDecomp Φ M",
+      "statement_sha256": "0a7671d8a47821962d1941f6c710a441db6be648839f76636c2f3c703e4e163d"
+    },
+    {
+      "name": "MaximumMixedUnitaryRankChoiThree.torus_modulus_locus_covered_by_five",
+      "statement": "∀ (a b c : ℝ), 0 < a → 0 < b → 0 ≤ c → ∃ (m : ℕ) (S : Fin m → Set (ℂ × ℂ)), m ≤ 5 ∧ (∀ (j : Fin m), S j ⊆ {p : ℂ × ℂ | ‖p.1‖ = 1 ∧ ‖p.2‖ = 1 ∧ ‖↑a + ↑b * p.1 + ↑c * p.2‖ = 1}) ∧ (∀ (j : Fin m), IsPathConnected (S j)) ∧ {p : ℂ × ℂ | ‖p.1‖ = 1 ∧ ‖p.2‖ = 1 ∧ ‖↑a + ↑b * p.1 + ↑c * p.2‖ = 1} ⊆ ⋃ (j : Fin m), S j",
+      "statement_sha256": "68ef4f4480b7598f2eb299da372531111a229b13122deccc822183b53b1e8284",
+      "statement_typed": "∀ (a b c : ℝ), 0 < a → 0 < b → 0 ≤ c → ∃ (m : ℕ) (S : Fin m → Set (ℂ × ℂ)), m ≤ 5 ∧ (∀ (j : Fin m), S j ⊆ {p : ℂ × ℂ | ‖p.1‖ = 1 ∧ ‖p.2‖ = 1 ∧ ‖(↑a : ℂ) + (↑b : ℂ) * p.1 + (↑c : ℂ) * p.2‖ = 1}) ∧ (∀ (j : Fin m), IsPathConnected (S j)) ∧ {p : ℂ × ℂ | ‖p.1‖ = 1 ∧ ‖p.2‖ = 1 ∧ ‖(↑a : ℂ) + (↑b : ℂ) * p.1 + (↑c : ℂ) * p.2‖ = 1} ⊆ ⋃ (j : Fin m), S j"
+    }
+  ]
+}

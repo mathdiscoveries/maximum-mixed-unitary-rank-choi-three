@@ -1,0 +1,255 @@
+/-
+Copyright (c) 2026 Tyler B. Hughes. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Tyler B. Hughes
+-/
+module
+public import MaximumMixedUnitaryRankChoiThree
+
+/-!
+# Verification Entrypoint
+
+Runs `#check` and `#print axioms` on all 9 specification definitions, all 8 compared
+theorems, and all 61 public supporting declarations (78 public declarations total,
+100% public coverage, zero `sorry`, zero `native_decide`, standard axioms only).
+-/
+
+-- 9 specification definitions (Defs.lean / Challenge.lean)
+
+#check @MaximumMixedUnitaryRankChoiThree.IsUnitary
+#print axioms MaximumMixedUnitaryRankChoiThree.IsUnitary
+
+#check @MaximumMixedUnitaryRankChoiThree.choiMatrix
+#print axioms MaximumMixedUnitaryRankChoiThree.choiMatrix
+
+#check @MaximumMixedUnitaryRankChoiThree.choiRank
+#print axioms MaximumMixedUnitaryRankChoiThree.choiRank
+
+#check @MaximumMixedUnitaryRankChoiThree.HasMixedUnitaryDecomp
+#print axioms MaximumMixedUnitaryRankChoiThree.HasMixedUnitaryDecomp
+
+#check @MaximumMixedUnitaryRankChoiThree.IsMixedUnitaryChannel
+#print axioms MaximumMixedUnitaryRankChoiThree.IsMixedUnitaryChannel
+
+#check @MaximumMixedUnitaryRankChoiThree.IsMixedUnitaryRank
+#print axioms MaximumMixedUnitaryRankChoiThree.IsMixedUnitaryRank
+
+#check @MaximumMixedUnitaryRankChoiThree.krausSubspace
+#print axioms MaximumMixedUnitaryRankChoiThree.krausSubspace
+
+#check @MaximumMixedUnitaryRankChoiThree.operatorSystem
+#print axioms MaximumMixedUnitaryRankChoiThree.operatorSystem
+
+#check @MaximumMixedUnitaryRankChoiThree.operatorSystemDim
+#print axioms MaximumMixedUnitaryRankChoiThree.operatorSystemDim
+
+-- 8 compared theorems (Challenge.lean / Solution.lean / comparator.json)
+
+#check @MaximumMixedUnitaryRankChoiThree.mixed_unitary_rank_le_sq_sub_opSys_add_one
+#print axioms MaximumMixedUnitaryRankChoiThree.mixed_unitary_rank_le_sq_sub_opSys_add_one
+
+#check @MaximumMixedUnitaryRankChoiThree.choi_rank_three_opSys_dim_three
+#print axioms MaximumMixedUnitaryRankChoiThree.choi_rank_three_opSys_dim_three
+
+#check @MaximumMixedUnitaryRankChoiThree.fenchel_bunt_path_connected
+#print axioms MaximumMixedUnitaryRankChoiThree.fenchel_bunt_path_connected
+
+#check @MaximumMixedUnitaryRankChoiThree.torus_modulus_locus_covered_by_five
+#print axioms MaximumMixedUnitaryRankChoiThree.torus_modulus_locus_covered_by_five
+
+#check @MaximumMixedUnitaryRankChoiThree.choi_rank_three_opSys_dim_four_le_five
+#print axioms MaximumMixedUnitaryRankChoiThree.choi_rank_three_opSys_dim_four_le_five
+
+#check @MaximumMixedUnitaryRankChoiThree.choi_rank_three_mixed_unitary_rank_le_five
+#print axioms MaximumMixedUnitaryRankChoiThree.choi_rank_three_mixed_unitary_rank_le_five
+
+#check @MaximumMixedUnitaryRankChoiThree.choi_rank_three_witness_rank_five
+#print axioms MaximumMixedUnitaryRankChoiThree.choi_rank_three_witness_rank_five
+
+#check @MaximumMixedUnitaryRankChoiThree.exact_maximum_mixed_unitary_rank_choi_three
+#print axioms MaximumMixedUnitaryRankChoiThree.exact_maximum_mixed_unitary_rank_choi_three
+
+-- 61 public supporting declarations across ChannelBasics, SpectralTools, FenchelBunt, OpSysDimFourNoncomm
+
+#check @MaximumMixedUnitaryRankChoiThree.mul_star_self_eq_normSq
+#print axioms MaximumMixedUnitaryRankChoiThree.mul_star_self_eq_normSq
+
+#check @MaximumMixedUnitaryRankChoiThree.star_mul_self_eq_normSq
+#print axioms MaximumMixedUnitaryRankChoiThree.star_mul_self_eq_normSq
+
+#check @MaximumMixedUnitaryRankChoiThree.real_smul_matrix_eq_complex_smul
+#print axioms MaximumMixedUnitaryRankChoiThree.real_smul_matrix_eq_complex_smul
+
+#check @MaximumMixedUnitaryRankChoiThree.isUnitary_one
+#print axioms MaximumMixedUnitaryRankChoiThree.isUnitary_one
+
+#check @MaximumMixedUnitaryRankChoiThree.isUnitary_of_conjTranspose_mul_eq_one
+#print axioms MaximumMixedUnitaryRankChoiThree.isUnitary_of_conjTranspose_mul_eq_one
+
+#check @MaximumMixedUnitaryRankChoiThree.isUnitary_of_mul_conjTranspose_eq_one
+#print axioms MaximumMixedUnitaryRankChoiThree.isUnitary_of_mul_conjTranspose_eq_one
+
+#check @MaximumMixedUnitaryRankChoiThree.IsUnitary.conjTranspose
+#print axioms MaximumMixedUnitaryRankChoiThree.IsUnitary.conjTranspose
+
+#check @MaximumMixedUnitaryRankChoiThree.IsUnitary.mul
+#print axioms MaximumMixedUnitaryRankChoiThree.IsUnitary.mul
+
+#check @MaximumMixedUnitaryRankChoiThree.IsUnitary.smul_phase
+#print axioms MaximumMixedUnitaryRankChoiThree.IsUnitary.smul_phase
+
+#check @MaximumMixedUnitaryRankChoiThree.IsUnitary.left_mul_injective
+#print axioms MaximumMixedUnitaryRankChoiThree.IsUnitary.left_mul_injective
+
+#check @MaximumMixedUnitaryRankChoiThree.IsUnitary.conj_injective
+#print axioms MaximumMixedUnitaryRankChoiThree.IsUnitary.conj_injective
+
+#check @MaximumMixedUnitaryRankChoiThree.vecOfMatrix
+#print axioms MaximumMixedUnitaryRankChoiThree.vecOfMatrix
+
+#check @MaximumMixedUnitaryRankChoiThree.choiMatrix_unitary_conj
+#print axioms MaximumMixedUnitaryRankChoiThree.choiMatrix_unitary_conj
+
+#check @MaximumMixedUnitaryRankChoiThree.choiMatrix_eq_sum_vecMulVec
+#print axioms MaximumMixedUnitaryRankChoiThree.choiMatrix_eq_sum_vecMulVec
+
+#check @MaximumMixedUnitaryRankChoiThree.krausSubspace_eq_span_range
+#print axioms MaximumMixedUnitaryRankChoiThree.krausSubspace_eq_span_range
+
+#check @MaximumMixedUnitaryRankChoiThree.choiRank_eq_finrank_krausSubspace
+#print axioms MaximumMixedUnitaryRankChoiThree.choiRank_eq_finrank_krausSubspace
+
+#check @MaximumMixedUnitaryRankChoiThree.choiRank_le_length
+#print axioms MaximumMixedUnitaryRankChoiThree.choiRank_le_length
+
+#check @MaximumMixedUnitaryRankChoiThree.pos_length_of_hasMixedUnitaryDecomp
+#print axioms MaximumMixedUnitaryRankChoiThree.pos_length_of_hasMixedUnitaryDecomp
+
+#check @MaximumMixedUnitaryRankChoiThree.exists_isMixedUnitaryRank
+#print axioms MaximumMixedUnitaryRankChoiThree.exists_isMixedUnitaryRank
+
+#check @MaximumMixedUnitaryRankChoiThree.isMixedUnitaryRank_unique
+#print axioms MaximumMixedUnitaryRankChoiThree.isMixedUnitaryRank_unique
+
+#check @MaximumMixedUnitaryRankChoiThree.leftMulChannel
+#print axioms MaximumMixedUnitaryRankChoiThree.leftMulChannel
+
+#check @MaximumMixedUnitaryRankChoiThree.conjChannel
+#print axioms MaximumMixedUnitaryRankChoiThree.conjChannel
+
+#check @MaximumMixedUnitaryRankChoiThree.hasMixedUnitaryDecomp_leftMulChannel_iff
+#print axioms MaximumMixedUnitaryRankChoiThree.hasMixedUnitaryDecomp_leftMulChannel_iff
+
+#check @MaximumMixedUnitaryRankChoiThree.krausSubspace_leftMulChannel
+#print axioms MaximumMixedUnitaryRankChoiThree.krausSubspace_leftMulChannel
+
+#check @MaximumMixedUnitaryRankChoiThree.choiRank_leftMulChannel
+#print axioms MaximumMixedUnitaryRankChoiThree.choiRank_leftMulChannel
+
+#check @MaximumMixedUnitaryRankChoiThree.operatorSystem_leftMulChannel
+#print axioms MaximumMixedUnitaryRankChoiThree.operatorSystem_leftMulChannel
+
+#check @MaximumMixedUnitaryRankChoiThree.operatorSystemDim_leftMulChannel
+#print axioms MaximumMixedUnitaryRankChoiThree.operatorSystemDim_leftMulChannel
+
+#check @MaximumMixedUnitaryRankChoiThree.hasMixedUnitaryDecomp_conjChannel_iff
+#print axioms MaximumMixedUnitaryRankChoiThree.hasMixedUnitaryDecomp_conjChannel_iff
+
+#check @MaximumMixedUnitaryRankChoiThree.conjLinEquiv
+#print axioms MaximumMixedUnitaryRankChoiThree.conjLinEquiv
+
+#check @MaximumMixedUnitaryRankChoiThree.krausSubspace_conjChannel
+#print axioms MaximumMixedUnitaryRankChoiThree.krausSubspace_conjChannel
+
+#check @MaximumMixedUnitaryRankChoiThree.choiRank_conjChannel
+#print axioms MaximumMixedUnitaryRankChoiThree.choiRank_conjChannel
+
+#check @MaximumMixedUnitaryRankChoiThree.operatorSystem_conjChannel
+#print axioms MaximumMixedUnitaryRankChoiThree.operatorSystem_conjChannel
+
+#check @MaximumMixedUnitaryRankChoiThree.operatorSystemDim_conjChannel
+#print axioms MaximumMixedUnitaryRankChoiThree.operatorSystemDim_conjChannel
+
+#check @MaximumMixedUnitaryRankChoiThree.exists_normalized_decomp
+#print axioms MaximumMixedUnitaryRankChoiThree.exists_normalized_decomp
+
+#check @MaximumMixedUnitaryRankChoiThree.exists_unitary_basis_three
+#print axioms MaximumMixedUnitaryRankChoiThree.exists_unitary_basis_three
+
+#check @MaximumMixedUnitaryRankChoiThree.hermSubmodule
+#print axioms MaximumMixedUnitaryRankChoiThree.hermSubmodule
+
+#check @MaximumMixedUnitaryRankChoiThree.finrank_hermSubmodule
+#print axioms MaximumMixedUnitaryRankChoiThree.finrank_hermSubmodule
+
+#check @MaximumMixedUnitaryRankChoiThree.finrank_real_herm_image_eq_complex_range
+#print axioms MaximumMixedUnitaryRankChoiThree.finrank_real_herm_image_eq_complex_range
+
+#check @MaximumMixedUnitaryRankChoiThree.opSysMap
+#print axioms MaximumMixedUnitaryRankChoiThree.opSysMap
+
+#check @MaximumMixedUnitaryRankChoiThree.opSysMap_conjTranspose
+#print axioms MaximumMixedUnitaryRankChoiThree.opSysMap_conjTranspose
+
+#check @MaximumMixedUnitaryRankChoiThree.opSysMap_vecMulVec
+#print axioms MaximumMixedUnitaryRankChoiThree.opSysMap_vecMulVec
+
+#check @MaximumMixedUnitaryRankChoiThree.range_opSysMap_eq_operatorSystem
+#print axioms MaximumMixedUnitaryRankChoiThree.range_opSysMap_eq_operatorSystem
+
+#check @MaximumMixedUnitaryRankChoiThree.caratheodory_subspace_const_map
+#print axioms MaximumMixedUnitaryRankChoiThree.caratheodory_subspace_const_map
+
+#check @MaximumMixedUnitaryRankChoiThree.caratheodory_reduction_step
+#print axioms MaximumMixedUnitaryRankChoiThree.caratheodory_reduction_step
+
+#check @MaximumMixedUnitaryRankChoiThree.caratheodory_fin_real
+#print axioms MaximumMixedUnitaryRankChoiThree.caratheodory_fin_real
+
+#check @MaximumMixedUnitaryRankChoiThree.opSys_dim_four_noncomm_le_three
+#print axioms MaximumMixedUnitaryRankChoiThree.opSys_dim_four_noncomm_le_three
+
+#check @MaximumMixedUnitaryRankChoiThree.exists_unitary_first_col
+#print axioms MaximumMixedUnitaryRankChoiThree.exists_unitary_first_col
+
+#check @MaximumMixedUnitaryRankChoiThree.exists_unitary_zero_diag_of_trace_zero
+#print axioms MaximumMixedUnitaryRankChoiThree.exists_unitary_zero_diag_of_trace_zero
+
+#check @MaximumMixedUnitaryRankChoiThree.exists_unitary_simul_diag_two
+#print axioms MaximumMixedUnitaryRankChoiThree.exists_unitary_simul_diag_two
+
+#check @MaximumMixedUnitaryRankChoiThree.exists_unitary_diag_of_isUnitary
+#print axioms MaximumMixedUnitaryRankChoiThree.exists_unitary_diag_of_isUnitary
+
+#check @MaximumMixedUnitaryRankChoiThree.unitaryEigenproj
+#print axioms MaximumMixedUnitaryRankChoiThree.unitaryEigenproj
+
+#check @MaximumMixedUnitaryRankChoiThree.unitaryEigenproj_conjTranspose
+#print axioms MaximumMixedUnitaryRankChoiThree.unitaryEigenproj_conjTranspose
+
+#check @MaximumMixedUnitaryRankChoiThree.unitaryEigenproj_mul_self
+#print axioms MaximumMixedUnitaryRankChoiThree.unitaryEigenproj_mul_self
+
+#check @MaximumMixedUnitaryRankChoiThree.unitaryEigenproj_mul_of_ne
+#print axioms MaximumMixedUnitaryRankChoiThree.unitaryEigenproj_mul_of_ne
+
+#check @MaximumMixedUnitaryRankChoiThree.mul_unitaryEigenproj
+#print axioms MaximumMixedUnitaryRankChoiThree.mul_unitaryEigenproj
+
+#check @MaximumMixedUnitaryRankChoiThree.unitaryEigenproj_mul
+#print axioms MaximumMixedUnitaryRankChoiThree.unitaryEigenproj_mul
+
+#check @MaximumMixedUnitaryRankChoiThree.conjTranspose_mul_unitaryEigenproj
+#print axioms MaximumMixedUnitaryRankChoiThree.conjTranspose_mul_unitaryEigenproj
+
+#check @MaximumMixedUnitaryRankChoiThree.unitaryEigenproj_mul_conjTranspose
+#print axioms MaximumMixedUnitaryRankChoiThree.unitaryEigenproj_mul_conjTranspose
+
+#check @MaximumMixedUnitaryRankChoiThree.sum_unitaryEigenproj
+#print axioms MaximumMixedUnitaryRankChoiThree.sum_unitaryEigenproj
+
+#check @MaximumMixedUnitaryRankChoiThree.eq_sum_smul_unitaryEigenproj
+#print axioms MaximumMixedUnitaryRankChoiThree.eq_sum_smul_unitaryEigenproj
+
+#check @MaximumMixedUnitaryRankChoiThree.exists_unitary_eigenproj_decomp
+#print axioms MaximumMixedUnitaryRankChoiThree.exists_unitary_eigenproj_decomp

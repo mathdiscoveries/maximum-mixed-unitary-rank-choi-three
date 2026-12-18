@@ -1,0 +1,148 @@
+{
+  "schema": "reader-checksums-v1",
+  "note": "Digests printed in the paper or companion dossier identify the audited source files as of that document's build. Each entry maps a shipped file to its pre-export `source_sha256` and exact shipped `reader_sha256`; `dossier_sha256`, when present, is the digest the dossier printed for a Lean file whose comments changed afterwards with its code unchanged. `dossier_code_sha256` uses the same normalized Lean code SHA-256 as `receipt.json` `per_file_code_signatures[path].code_sha256`: strip `--` line comments and nested `/- ... -/` block comments (replacing same-line block comments with spaces to preserve column layout, while keeping strings, raw/interpolated strings, char literals, and guillemet identifiers verbatim), strip trailing ASCII spaces and `\\r` from each line, drop empty lines, join the remaining lines with `\\n`, and take UTF-8 SHA-256 (files containing `#guard_msgs` or isolated `\\r` are hashed byte-exact). `dossier_doc_slots`, when present, records the same doc-comment slot list (`[code_line_index, line_has_code, \"mod_doc\" | \"decl_doc\"]`) as `per_file_code_signatures[path].doc_slots`. When only comments changed, the dossier-era `dossier_code_sha256` equals the shipped `per_file_code_signatures[path].code_sha256`.",
+  "files": [
+    {
+      "path": "Challenge.lean",
+      "source_sha256": "179c9d932cefde2fd6f1fe1d286ae9013cbf779a23525dec6538137a49d434b7",
+      "source_lines": 187,
+      "reader_sha256": "179c9d932cefde2fd6f1fe1d286ae9013cbf779a23525dec6538137a49d434b7",
+      "reader_lines": 187,
+      "summary": "Comments edited after the companion dossier was built; Lean code unchanged.",
+      "dossier_sha256": "07ce74f65e881786af86fe5304c6ba02ddf713c761a2984f6734aab1cc051815",
+      "dossier_code_sha256": "51ba02e0d4eb3eea405060c6f52b8e2f82e4993302aaae60c19589e06f78749a",
+      "dossier_doc_slots": [
+        [
+          5,
+          false,
+          "mod_doc"
+        ],
+        [
+          8,
+          false,
+          "decl_doc"
+        ],
+        [
+          10,
+          false,
+          "decl_doc"
+        ],
+        [
+          13,
+          false,
+          "decl_doc"
+        ],
+        [
+          16,
+          false,
+          "decl_doc"
+        ],
+        [
+          24,
+          false,
+          "decl_doc"
+        ],
+        [
+          27,
+          false,
+          "decl_doc"
+        ],
+        [
+          30,
+          false,
+          "decl_doc"
+        ],
+        [
+          36,
+          false,
+          "decl_doc"
+        ],
+        [
+          42,
+          false,
+          "decl_doc"
+        ],
+        [
+          45,
+          false,
+          "decl_doc"
+        ],
+        [
+          53,
+          false,
+          "decl_doc"
+        ],
+        [
+          60,
+          false,
+          "decl_doc"
+        ],
+        [
+          76,
+          false,
+          "decl_doc"
+        ],
+        [
+          84,
+          false,
+          "decl_doc"
+        ],
+        [
+          91,
+          false,
+          "decl_doc"
+        ],
+        [
+          97,
+          false,
+          "decl_doc"
+        ],
+        [
+          101,
+          false,
+          "decl_doc"
+        ]
+      ]
+    },
+    {
+      "path": "MaximumMixedUnitaryRankChoiThree/fidelity.json",
+      "source_sha256": "a81909cd4f0c109ca60759f09d2a73df7eb906cf1483287fa0560a4c81c8a50a",
+      "source_lines": 264,
+      "reader_sha256": "2b0a4a84fbd57001b84b302f3822e694fcb6f30408d52288b25869969d39c32f",
+      "reader_lines": 204,
+      "summary": "standalone reader metadata export"
+    },
+    {
+      "path": "MaximumMixedUnitaryRankChoiThree/receipt.json",
+      "source_sha256": "da551a5a663daef71c3963c6005a8e2f46302bc458eb0277220cc3d54dbf4113",
+      "source_lines": 1562,
+      "reader_sha256": "176ff593b5f750c46090bcf7473e96caf65ec2c66f6b9fe50c7cee931a9fcd13",
+      "reader_lines": 1431,
+      "summary": "standalone reader metadata export; shipped source digests recomputed"
+    },
+    {
+      "path": "README.md",
+      "source_sha256": "2920e93d282d3fb86b5717bc14a7f69e395a0f5abb2de6f93605c42b0f73d8ef",
+      "source_lines": 56,
+      "reader_sha256": "0631ec408635c1d29d794d90efeb65fdef55a1ce19833d6f6061476d02a67fd2",
+      "reader_lines": 58,
+      "summary": "reader checksum note added"
+    },
+    {
+      "path": "formalization.yaml",
+      "source_sha256": "020e538ff5789eb9c3ccb4ff854543c1cc6eaf26a356e1eafd95d34a5d09a405",
+      "source_lines": 202,
+      "reader_sha256": "e9741a5db62472e3d6215020365ec37e198ec2cb03346bef01fcce3f54fc6eba",
+      "reader_lines": 202,
+      "summary": "standalone reader metadata export"
+    },
+    {
+      "path": "lake-manifest.json",
+      "source_sha256": "132aae51f967c878edccc61716c0089a3dbbdf8e573777e57c615f7a9b9b2de8",
+      "source_lines": 96,
+      "reader_sha256": "6cf5689a019b16b783c8d0ddbb1adac84fa4e8a2a3f7b622e30f47f2487861e9",
+      "reader_lines": 117,
+      "summary": "standalone reader metadata export"
+    }
+  ]
+}

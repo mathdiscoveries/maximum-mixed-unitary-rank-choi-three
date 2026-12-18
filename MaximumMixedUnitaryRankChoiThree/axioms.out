@@ -1,0 +1,526 @@
+@MaximumMixedUnitaryRankChoiThree.IsUnitary : {d : ℕ} → Matrix (Fin d) (Fin d) ℂ → Prop
+'MaximumMixedUnitaryRankChoiThree.IsUnitary' depends on axioms: [propext, Classical.choice, Quot.sound]
+@MaximumMixedUnitaryRankChoiThree.choiMatrix : {d : ℕ} →
+  (Matrix (Fin d) (Fin d) ℂ → Matrix (Fin d) (Fin d) ℂ) → Matrix (Fin d × Fin d) (Fin d × Fin d) ℂ
+'MaximumMixedUnitaryRankChoiThree.choiMatrix' depends on axioms: [propext, Classical.choice, Quot.sound]
+@MaximumMixedUnitaryRankChoiThree.choiRank : {d : ℕ} → (Matrix (Fin d) (Fin d) ℂ → Matrix (Fin d) (Fin d) ℂ) → ℕ
+'MaximumMixedUnitaryRankChoiThree.choiRank' depends on axioms: [propext, Classical.choice, Quot.sound]
+@MaximumMixedUnitaryRankChoiThree.HasMixedUnitaryDecomp : {d : ℕ} →
+  (Matrix (Fin d) (Fin d) ℂ → Matrix (Fin d) (Fin d) ℂ) → ℕ → Prop
+'MaximumMixedUnitaryRankChoiThree.HasMixedUnitaryDecomp' depends on axioms: [propext, Classical.choice, Quot.sound]
+@MaximumMixedUnitaryRankChoiThree.IsMixedUnitaryChannel : {d : ℕ} →
+  (Matrix (Fin d) (Fin d) ℂ → Matrix (Fin d) (Fin d) ℂ) → Prop
+'MaximumMixedUnitaryRankChoiThree.IsMixedUnitaryChannel' depends on axioms: [propext, Classical.choice, Quot.sound]
+@MaximumMixedUnitaryRankChoiThree.IsMixedUnitaryRank : {d : ℕ} →
+  (Matrix (Fin d) (Fin d) ℂ → Matrix (Fin d) (Fin d) ℂ) → ℕ → Prop
+'MaximumMixedUnitaryRankChoiThree.IsMixedUnitaryRank' depends on axioms: [propext, Classical.choice, Quot.sound]
+@MaximumMixedUnitaryRankChoiThree.krausSubspace : {d : ℕ} →
+  (Matrix (Fin d) (Fin d) ℂ → Matrix (Fin d) (Fin d) ℂ) → Submodule ℂ (Matrix (Fin d) (Fin d) ℂ)
+'MaximumMixedUnitaryRankChoiThree.krausSubspace' depends on axioms: [propext, Classical.choice, Quot.sound]
+@MaximumMixedUnitaryRankChoiThree.operatorSystem : {d : ℕ} →
+  (Matrix (Fin d) (Fin d) ℂ → Matrix (Fin d) (Fin d) ℂ) → Submodule ℂ (Matrix (Fin d) (Fin d) ℂ)
+'MaximumMixedUnitaryRankChoiThree.operatorSystem' depends on axioms: [propext, Classical.choice, Quot.sound]
+@MaximumMixedUnitaryRankChoiThree.operatorSystemDim : {d : ℕ} →
+  (Matrix (Fin d) (Fin d) ℂ → Matrix (Fin d) (Fin d) ℂ) → ℕ
+'MaximumMixedUnitaryRankChoiThree.operatorSystemDim' depends on axioms: [propext, Classical.choice, Quot.sound]
+@MaximumMixedUnitaryRankChoiThree.mixed_unitary_rank_le_sq_sub_opSys_add_one : ∀ {d : ℕ}
+  (Φ : Matrix (Fin d) (Fin d) ℂ → Matrix (Fin d) (Fin d) ℂ),
+  MaximumMixedUnitaryRankChoiThree.IsMixedUnitaryChannel Φ →
+    MaximumMixedUnitaryRankChoiThree.choiRank Φ ≤ MaximumMixedUnitaryRankChoiThree.operatorSystemDim Φ ∧
+      MaximumMixedUnitaryRankChoiThree.operatorSystemDim Φ ≤ MaximumMixedUnitaryRankChoiThree.choiRank Φ ^ 2 ∧
+        ∃
+          M ≤
+            MaximumMixedUnitaryRankChoiThree.choiRank Φ ^ 2 - MaximumMixedUnitaryRankChoiThree.operatorSystemDim Φ + 1,
+          MaximumMixedUnitaryRankChoiThree.HasMixedUnitaryDecomp Φ M
+'MaximumMixedUnitaryRankChoiThree.mixed_unitary_rank_le_sq_sub_opSys_add_one' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@MaximumMixedUnitaryRankChoiThree.choi_rank_three_opSys_dim_three : ∀ {d : ℕ}
+  (Φ : Matrix (Fin d) (Fin d) ℂ → Matrix (Fin d) (Fin d) ℂ),
+  MaximumMixedUnitaryRankChoiThree.IsMixedUnitaryChannel Φ →
+    MaximumMixedUnitaryRankChoiThree.choiRank Φ = 3 →
+      MaximumMixedUnitaryRankChoiThree.operatorSystemDim Φ = 3 → MaximumMixedUnitaryRankChoiThree.IsMixedUnitaryRank Φ 3
+'MaximumMixedUnitaryRankChoiThree.choi_rank_three_opSys_dim_three' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+MaximumMixedUnitaryRankChoiThree.fenchel_bunt_path_connected : ∀ (n : ℕ),
+  1 ≤ n →
+    ∀ (A : Set (Fin n → ℝ)),
+      ∀ m ≤ n,
+        ∀ (S : Fin m → Set (Fin n → ℝ)),
+          (∀ (j : Fin m), S j ⊆ A) →
+            (∀ (j : Fin m), IsPathConnected (S j)) →
+              A ⊆ ⋃ j, S j →
+                ∀ (M : ℕ) (w : Fin M → ℝ) (y : Fin M → Fin n → ℝ),
+                  (∀ (i : Fin M), 0 < w i) →
+                    ∑ i, w i = 1 →
+                      (∀ (i : Fin M), y i ∈ A) →
+                        ∃ K w' y',
+                          K ≤ n ∧
+                            (∀ (i : Fin K), 0 < w' i) ∧
+                              ∑ i, w' i = 1 ∧ (∀ (i : Fin K), y' i ∈ A) ∧ ∑ i, w' i • y' i = ∑ i, w i • y i
+'MaximumMixedUnitaryRankChoiThree.fenchel_bunt_path_connected' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+MaximumMixedUnitaryRankChoiThree.torus_modulus_locus_covered_by_five : ∀ (a b c : ℝ),
+  0 < a →
+    0 < b →
+      0 ≤ c →
+        ∃ m S,
+          m ≤ 5 ∧
+            (∀ (j : Fin m), S j ⊆ {p | ‖p.1‖ = 1 ∧ ‖p.2‖ = 1 ∧ ‖↑a + ↑b * p.1 + ↑c * p.2‖ = 1}) ∧
+              (∀ (j : Fin m), IsPathConnected (S j)) ∧
+                {p | ‖p.1‖ = 1 ∧ ‖p.2‖ = 1 ∧ ‖↑a + ↑b * p.1 + ↑c * p.2‖ = 1} ⊆ ⋃ j, S j
+'MaximumMixedUnitaryRankChoiThree.torus_modulus_locus_covered_by_five' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@MaximumMixedUnitaryRankChoiThree.choi_rank_three_opSys_dim_four_le_five : ∀ {d : ℕ}
+  (Φ : Matrix (Fin d) (Fin d) ℂ → Matrix (Fin d) (Fin d) ℂ),
+  MaximumMixedUnitaryRankChoiThree.IsMixedUnitaryChannel Φ →
+    MaximumMixedUnitaryRankChoiThree.choiRank Φ = 3 →
+      MaximumMixedUnitaryRankChoiThree.operatorSystemDim Φ = 4 →
+        ∃ M ≤ 5, MaximumMixedUnitaryRankChoiThree.HasMixedUnitaryDecomp Φ M
+'MaximumMixedUnitaryRankChoiThree.choi_rank_three_opSys_dim_four_le_five' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@MaximumMixedUnitaryRankChoiThree.choi_rank_three_mixed_unitary_rank_le_five : ∀ {d : ℕ}
+  (Φ : Matrix (Fin d) (Fin d) ℂ → Matrix (Fin d) (Fin d) ℂ),
+  MaximumMixedUnitaryRankChoiThree.IsMixedUnitaryChannel Φ →
+    MaximumMixedUnitaryRankChoiThree.choiRank Φ = 3 →
+      ∃ N, MaximumMixedUnitaryRankChoiThree.IsMixedUnitaryRank Φ N ∧ 3 ≤ N ∧ N ≤ 5
+'MaximumMixedUnitaryRankChoiThree.choi_rank_three_mixed_unitary_rank_le_five' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+MaximumMixedUnitaryRankChoiThree.choi_rank_three_witness_rank_five : ∃ Φ,
+  MaximumMixedUnitaryRankChoiThree.IsMixedUnitaryChannel Φ ∧
+    MaximumMixedUnitaryRankChoiThree.choiRank Φ = 3 ∧ MaximumMixedUnitaryRankChoiThree.IsMixedUnitaryRank Φ 5
+'MaximumMixedUnitaryRankChoiThree.choi_rank_three_witness_rank_five' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+MaximumMixedUnitaryRankChoiThree.exact_maximum_mixed_unitary_rank_choi_three : (∀ (d : ℕ)
+    (Φ : Matrix (Fin d) (Fin d) ℂ → Matrix (Fin d) (Fin d) ℂ),
+    MaximumMixedUnitaryRankChoiThree.IsMixedUnitaryChannel Φ →
+      MaximumMixedUnitaryRankChoiThree.choiRank Φ = 3 →
+        ∃ N, MaximumMixedUnitaryRankChoiThree.IsMixedUnitaryRank Φ N ∧ 3 ≤ N ∧ N ≤ 5) ∧
+  ∃ d Φ,
+    MaximumMixedUnitaryRankChoiThree.IsMixedUnitaryChannel Φ ∧
+      MaximumMixedUnitaryRankChoiThree.choiRank Φ = 3 ∧ MaximumMixedUnitaryRankChoiThree.IsMixedUnitaryRank Φ 5
+'MaximumMixedUnitaryRankChoiThree.exact_maximum_mixed_unitary_rank_choi_three' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+MaximumMixedUnitaryRankChoiThree.mul_star_self_eq_normSq : ∀ (z : ℂ), z * star z = ↑(Complex.normSq z)
+'MaximumMixedUnitaryRankChoiThree.mul_star_self_eq_normSq' depends on axioms: [propext, Classical.choice, Quot.sound]
+MaximumMixedUnitaryRankChoiThree.star_mul_self_eq_normSq : ∀ (z : ℂ), star z * z = ↑(Complex.normSq z)
+'MaximumMixedUnitaryRankChoiThree.star_mul_self_eq_normSq' depends on axioms: [propext, Classical.choice, Quot.sound]
+@MaximumMixedUnitaryRankChoiThree.real_smul_matrix_eq_complex_smul : ∀ {m n : ℕ} (r : ℝ) (M : Matrix (Fin m) (Fin n) ℂ),
+  r • M = ↑r • M
+'MaximumMixedUnitaryRankChoiThree.real_smul_matrix_eq_complex_smul' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@MaximumMixedUnitaryRankChoiThree.isUnitary_one : ∀ {d : ℕ}, MaximumMixedUnitaryRankChoiThree.IsUnitary 1
+'MaximumMixedUnitaryRankChoiThree.isUnitary_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+@MaximumMixedUnitaryRankChoiThree.isUnitary_of_conjTranspose_mul_eq_one : ∀ {d : ℕ} {U : Matrix (Fin d) (Fin d) ℂ},
+  U.conjTranspose * U = 1 → MaximumMixedUnitaryRankChoiThree.IsUnitary U
+'MaximumMixedUnitaryRankChoiThree.isUnitary_of_conjTranspose_mul_eq_one' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@MaximumMixedUnitaryRankChoiThree.isUnitary_of_mul_conjTranspose_eq_one : ∀ {d : ℕ} {U : Matrix (Fin d) (Fin d) ℂ},
+  U * U.conjTranspose = 1 → MaximumMixedUnitaryRankChoiThree.IsUnitary U
+'MaximumMixedUnitaryRankChoiThree.isUnitary_of_mul_conjTranspose_eq_one' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@MaximumMixedUnitaryRankChoiThree.IsUnitary.conjTranspose : ∀ {d : ℕ} {U : Matrix (Fin d) (Fin d) ℂ},
+  MaximumMixedUnitaryRankChoiThree.IsUnitary U → MaximumMixedUnitaryRankChoiThree.IsUnitary U.conjTranspose
+'MaximumMixedUnitaryRankChoiThree.IsUnitary.conjTranspose' depends on axioms: [propext, Classical.choice, Quot.sound]
+@MaximumMixedUnitaryRankChoiThree.IsUnitary.mul : ∀ {d : ℕ} {U V : Matrix (Fin d) (Fin d) ℂ},
+  MaximumMixedUnitaryRankChoiThree.IsUnitary U →
+    MaximumMixedUnitaryRankChoiThree.IsUnitary V → MaximumMixedUnitaryRankChoiThree.IsUnitary (U * V)
+'MaximumMixedUnitaryRankChoiThree.IsUnitary.mul' depends on axioms: [propext, Classical.choice, Quot.sound]
+@MaximumMixedUnitaryRankChoiThree.IsUnitary.smul_phase : ∀ {d : ℕ} {α : ℂ} {U : Matrix (Fin d) (Fin d) ℂ},
+  ‖α‖ = 1 → MaximumMixedUnitaryRankChoiThree.IsUnitary U → MaximumMixedUnitaryRankChoiThree.IsUnitary (α • U)
+'MaximumMixedUnitaryRankChoiThree.IsUnitary.smul_phase' depends on axioms: [propext, Classical.choice, Quot.sound]
+@MaximumMixedUnitaryRankChoiThree.IsUnitary.left_mul_injective : ∀ {d : ℕ} {U : Matrix (Fin d) (Fin d) ℂ},
+  MaximumMixedUnitaryRankChoiThree.IsUnitary U → Function.Injective fun X => U * X
+'MaximumMixedUnitaryRankChoiThree.IsUnitary.left_mul_injective' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@MaximumMixedUnitaryRankChoiThree.IsUnitary.conj_injective : ∀ {d : ℕ} {W : Matrix (Fin d) (Fin d) ℂ},
+  MaximumMixedUnitaryRankChoiThree.IsUnitary W → Function.Injective fun X => W.conjTranspose * X * W
+'MaximumMixedUnitaryRankChoiThree.IsUnitary.conj_injective' depends on axioms: [propext, Classical.choice, Quot.sound]
+@MaximumMixedUnitaryRankChoiThree.vecOfMatrix : {d : ℕ} → Matrix (Fin d) (Fin d) ℂ ≃ₗ[ℂ] Fin d × Fin d → ℂ
+'MaximumMixedUnitaryRankChoiThree.vecOfMatrix' depends on axioms: [propext, Classical.choice, Quot.sound]
+@MaximumMixedUnitaryRankChoiThree.choiMatrix_unitary_conj : ∀ {d : ℕ} (U : Matrix (Fin d) (Fin d) ℂ),
+  (MaximumMixedUnitaryRankChoiThree.choiMatrix fun X => U * X * U.conjTranspose) =
+    Matrix.vecMulVec (MaximumMixedUnitaryRankChoiThree.vecOfMatrix U)
+      (star (MaximumMixedUnitaryRankChoiThree.vecOfMatrix U))
+'MaximumMixedUnitaryRankChoiThree.choiMatrix_unitary_conj' depends on axioms: [propext, Classical.choice, Quot.sound]
+@MaximumMixedUnitaryRankChoiThree.choiMatrix_eq_sum_vecMulVec : ∀ {d N : ℕ}
+  {Φ : Matrix (Fin d) (Fin d) ℂ → Matrix (Fin d) (Fin d) ℂ} {w : Fin N → ℝ} {U : Fin N → Matrix (Fin d) (Fin d) ℂ},
+  (∀ (X : Matrix (Fin d) (Fin d) ℂ), Φ X = ∑ a, ↑(w a) • (U a * X * (U a).conjTranspose)) →
+    MaximumMixedUnitaryRankChoiThree.choiMatrix Φ =
+      ∑ a,
+        ↑(w a) •
+          Matrix.vecMulVec (MaximumMixedUnitaryRankChoiThree.vecOfMatrix (U a))
+            (star (MaximumMixedUnitaryRankChoiThree.vecOfMatrix (U a)))
+'MaximumMixedUnitaryRankChoiThree.choiMatrix_eq_sum_vecMulVec' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@MaximumMixedUnitaryRankChoiThree.krausSubspace_eq_span_range : ∀ {d N : ℕ}
+  {Φ : Matrix (Fin d) (Fin d) ℂ → Matrix (Fin d) (Fin d) ℂ} {w : Fin N → ℝ} {U : Fin N → Matrix (Fin d) (Fin d) ℂ},
+  (∀ (a : Fin N), 0 < w a) →
+    (∀ (X : Matrix (Fin d) (Fin d) ℂ), Φ X = ∑ a, ↑(w a) • (U a * X * (U a).conjTranspose)) →
+      MaximumMixedUnitaryRankChoiThree.krausSubspace Φ = Submodule.span ℂ (Set.range U)
+'MaximumMixedUnitaryRankChoiThree.krausSubspace_eq_span_range' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@MaximumMixedUnitaryRankChoiThree.choiRank_eq_finrank_krausSubspace : ∀ {d N : ℕ}
+  {Φ : Matrix (Fin d) (Fin d) ℂ → Matrix (Fin d) (Fin d) ℂ},
+  MaximumMixedUnitaryRankChoiThree.HasMixedUnitaryDecomp Φ N →
+    MaximumMixedUnitaryRankChoiThree.choiRank Φ = Module.finrank ℂ ↥(MaximumMixedUnitaryRankChoiThree.krausSubspace Φ)
+'MaximumMixedUnitaryRankChoiThree.choiRank_eq_finrank_krausSubspace' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@MaximumMixedUnitaryRankChoiThree.choiRank_le_length : ∀ {d N : ℕ}
+  {Φ : Matrix (Fin d) (Fin d) ℂ → Matrix (Fin d) (Fin d) ℂ},
+  MaximumMixedUnitaryRankChoiThree.HasMixedUnitaryDecomp Φ N → MaximumMixedUnitaryRankChoiThree.choiRank Φ ≤ N
+'MaximumMixedUnitaryRankChoiThree.choiRank_le_length' depends on axioms: [propext, Classical.choice, Quot.sound]
+@MaximumMixedUnitaryRankChoiThree.pos_length_of_hasMixedUnitaryDecomp : ∀ {d N : ℕ}
+  {Φ : Matrix (Fin d) (Fin d) ℂ → Matrix (Fin d) (Fin d) ℂ},
+  MaximumMixedUnitaryRankChoiThree.HasMixedUnitaryDecomp Φ N → 0 < N
+'MaximumMixedUnitaryRankChoiThree.pos_length_of_hasMixedUnitaryDecomp' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@MaximumMixedUnitaryRankChoiThree.exists_isMixedUnitaryRank : ∀ {d : ℕ}
+  {Φ : Matrix (Fin d) (Fin d) ℂ → Matrix (Fin d) (Fin d) ℂ},
+  MaximumMixedUnitaryRankChoiThree.IsMixedUnitaryChannel Φ →
+    ∃ N, MaximumMixedUnitaryRankChoiThree.IsMixedUnitaryRank Φ N
+'MaximumMixedUnitaryRankChoiThree.exists_isMixedUnitaryRank' depends on axioms: [propext, Classical.choice, Quot.sound]
+@MaximumMixedUnitaryRankChoiThree.isMixedUnitaryRank_unique : ∀ {d N₁ N₂ : ℕ}
+  {Φ : Matrix (Fin d) (Fin d) ℂ → Matrix (Fin d) (Fin d) ℂ},
+  MaximumMixedUnitaryRankChoiThree.IsMixedUnitaryRank Φ N₁ →
+    MaximumMixedUnitaryRankChoiThree.IsMixedUnitaryRank Φ N₂ → N₁ = N₂
+'MaximumMixedUnitaryRankChoiThree.isMixedUnitaryRank_unique' depends on axioms: [propext, Classical.choice, Quot.sound]
+@MaximumMixedUnitaryRankChoiThree.leftMulChannel : {d : ℕ} →
+  Matrix (Fin d) (Fin d) ℂ →
+    (Matrix (Fin d) (Fin d) ℂ → Matrix (Fin d) (Fin d) ℂ) → Matrix (Fin d) (Fin d) ℂ → Matrix (Fin d) (Fin d) ℂ
+'MaximumMixedUnitaryRankChoiThree.leftMulChannel' depends on axioms: [propext, Classical.choice, Quot.sound]
+@MaximumMixedUnitaryRankChoiThree.conjChannel : {d : ℕ} →
+  Matrix (Fin d) (Fin d) ℂ →
+    (Matrix (Fin d) (Fin d) ℂ → Matrix (Fin d) (Fin d) ℂ) → Matrix (Fin d) (Fin d) ℂ → Matrix (Fin d) (Fin d) ℂ
+'MaximumMixedUnitaryRankChoiThree.conjChannel' depends on axioms: [propext, Classical.choice, Quot.sound]
+@MaximumMixedUnitaryRankChoiThree.hasMixedUnitaryDecomp_leftMulChannel_iff : ∀ {d N : ℕ}
+  {U₀ : Matrix (Fin d) (Fin d) ℂ},
+  MaximumMixedUnitaryRankChoiThree.IsUnitary U₀ →
+    ∀ {Φ : Matrix (Fin d) (Fin d) ℂ → Matrix (Fin d) (Fin d) ℂ},
+      MaximumMixedUnitaryRankChoiThree.HasMixedUnitaryDecomp (MaximumMixedUnitaryRankChoiThree.leftMulChannel U₀ Φ) N ↔
+        MaximumMixedUnitaryRankChoiThree.HasMixedUnitaryDecomp Φ N
+'MaximumMixedUnitaryRankChoiThree.hasMixedUnitaryDecomp_leftMulChannel_iff' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@MaximumMixedUnitaryRankChoiThree.krausSubspace_leftMulChannel : ∀ {d N : ℕ} {U₀ : Matrix (Fin d) (Fin d) ℂ},
+  MaximumMixedUnitaryRankChoiThree.IsUnitary U₀ →
+    ∀ {Φ : Matrix (Fin d) (Fin d) ℂ → Matrix (Fin d) (Fin d) ℂ},
+      MaximumMixedUnitaryRankChoiThree.HasMixedUnitaryDecomp Φ N →
+        MaximumMixedUnitaryRankChoiThree.krausSubspace (MaximumMixedUnitaryRankChoiThree.leftMulChannel U₀ Φ) =
+          Submodule.map (LinearMap.mulLeft ℂ U₀) (MaximumMixedUnitaryRankChoiThree.krausSubspace Φ)
+'MaximumMixedUnitaryRankChoiThree.krausSubspace_leftMulChannel' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@MaximumMixedUnitaryRankChoiThree.choiRank_leftMulChannel : ∀ {d : ℕ} {U₀ : Matrix (Fin d) (Fin d) ℂ},
+  MaximumMixedUnitaryRankChoiThree.IsUnitary U₀ →
+    ∀ {Φ : Matrix (Fin d) (Fin d) ℂ → Matrix (Fin d) (Fin d) ℂ},
+      MaximumMixedUnitaryRankChoiThree.IsMixedUnitaryChannel Φ →
+        MaximumMixedUnitaryRankChoiThree.choiRank (MaximumMixedUnitaryRankChoiThree.leftMulChannel U₀ Φ) =
+          MaximumMixedUnitaryRankChoiThree.choiRank Φ
+'MaximumMixedUnitaryRankChoiThree.choiRank_leftMulChannel' depends on axioms: [propext, Classical.choice, Quot.sound]
+@MaximumMixedUnitaryRankChoiThree.operatorSystem_leftMulChannel : ∀ {d : ℕ} {U₀ : Matrix (Fin d) (Fin d) ℂ},
+  MaximumMixedUnitaryRankChoiThree.IsUnitary U₀ →
+    ∀ {Φ : Matrix (Fin d) (Fin d) ℂ → Matrix (Fin d) (Fin d) ℂ},
+      MaximumMixedUnitaryRankChoiThree.IsMixedUnitaryChannel Φ →
+        MaximumMixedUnitaryRankChoiThree.operatorSystem (MaximumMixedUnitaryRankChoiThree.leftMulChannel U₀ Φ) =
+          MaximumMixedUnitaryRankChoiThree.operatorSystem Φ
+'MaximumMixedUnitaryRankChoiThree.operatorSystem_leftMulChannel' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@MaximumMixedUnitaryRankChoiThree.operatorSystemDim_leftMulChannel : ∀ {d : ℕ} {U₀ : Matrix (Fin d) (Fin d) ℂ},
+  MaximumMixedUnitaryRankChoiThree.IsUnitary U₀ →
+    ∀ {Φ : Matrix (Fin d) (Fin d) ℂ → Matrix (Fin d) (Fin d) ℂ},
+      MaximumMixedUnitaryRankChoiThree.IsMixedUnitaryChannel Φ →
+        MaximumMixedUnitaryRankChoiThree.operatorSystemDim (MaximumMixedUnitaryRankChoiThree.leftMulChannel U₀ Φ) =
+          MaximumMixedUnitaryRankChoiThree.operatorSystemDim Φ
+'MaximumMixedUnitaryRankChoiThree.operatorSystemDim_leftMulChannel' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@MaximumMixedUnitaryRankChoiThree.hasMixedUnitaryDecomp_conjChannel_iff : ∀ {d N : ℕ} {W : Matrix (Fin d) (Fin d) ℂ},
+  MaximumMixedUnitaryRankChoiThree.IsUnitary W →
+    ∀ {Φ : Matrix (Fin d) (Fin d) ℂ → Matrix (Fin d) (Fin d) ℂ},
+      MaximumMixedUnitaryRankChoiThree.HasMixedUnitaryDecomp (MaximumMixedUnitaryRankChoiThree.conjChannel W Φ) N ↔
+        MaximumMixedUnitaryRankChoiThree.HasMixedUnitaryDecomp Φ N
+'MaximumMixedUnitaryRankChoiThree.hasMixedUnitaryDecomp_conjChannel_iff' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@MaximumMixedUnitaryRankChoiThree.conjLinEquiv : {d : ℕ} →
+  (W : Matrix (Fin d) (Fin d) ℂ) →
+    MaximumMixedUnitaryRankChoiThree.IsUnitary W → Matrix (Fin d) (Fin d) ℂ ≃ₗ[ℂ] Matrix (Fin d) (Fin d) ℂ
+'MaximumMixedUnitaryRankChoiThree.conjLinEquiv' depends on axioms: [propext, Classical.choice, Quot.sound]
+@MaximumMixedUnitaryRankChoiThree.krausSubspace_conjChannel : ∀ {d N : ℕ} {W : Matrix (Fin d) (Fin d) ℂ}
+  (hW : MaximumMixedUnitaryRankChoiThree.IsUnitary W) {Φ : Matrix (Fin d) (Fin d) ℂ → Matrix (Fin d) (Fin d) ℂ},
+  MaximumMixedUnitaryRankChoiThree.HasMixedUnitaryDecomp Φ N →
+    MaximumMixedUnitaryRankChoiThree.krausSubspace (MaximumMixedUnitaryRankChoiThree.conjChannel W Φ) =
+      Submodule.map (↑(MaximumMixedUnitaryRankChoiThree.conjLinEquiv W hW))
+        (MaximumMixedUnitaryRankChoiThree.krausSubspace Φ)
+'MaximumMixedUnitaryRankChoiThree.krausSubspace_conjChannel' depends on axioms: [propext, Classical.choice, Quot.sound]
+@MaximumMixedUnitaryRankChoiThree.choiRank_conjChannel : ∀ {d : ℕ} {W : Matrix (Fin d) (Fin d) ℂ},
+  MaximumMixedUnitaryRankChoiThree.IsUnitary W →
+    ∀ {Φ : Matrix (Fin d) (Fin d) ℂ → Matrix (Fin d) (Fin d) ℂ},
+      MaximumMixedUnitaryRankChoiThree.IsMixedUnitaryChannel Φ →
+        MaximumMixedUnitaryRankChoiThree.choiRank (MaximumMixedUnitaryRankChoiThree.conjChannel W Φ) =
+          MaximumMixedUnitaryRankChoiThree.choiRank Φ
+'MaximumMixedUnitaryRankChoiThree.choiRank_conjChannel' depends on axioms: [propext, Classical.choice, Quot.sound]
+@MaximumMixedUnitaryRankChoiThree.operatorSystem_conjChannel : ∀ {d : ℕ} {W : Matrix (Fin d) (Fin d) ℂ}
+  (hW : MaximumMixedUnitaryRankChoiThree.IsUnitary W) {Φ : Matrix (Fin d) (Fin d) ℂ → Matrix (Fin d) (Fin d) ℂ},
+  MaximumMixedUnitaryRankChoiThree.IsMixedUnitaryChannel Φ →
+    MaximumMixedUnitaryRankChoiThree.operatorSystem (MaximumMixedUnitaryRankChoiThree.conjChannel W Φ) =
+      Submodule.map (↑(MaximumMixedUnitaryRankChoiThree.conjLinEquiv W hW))
+        (MaximumMixedUnitaryRankChoiThree.operatorSystem Φ)
+'MaximumMixedUnitaryRankChoiThree.operatorSystem_conjChannel' depends on axioms: [propext, Classical.choice, Quot.sound]
+@MaximumMixedUnitaryRankChoiThree.operatorSystemDim_conjChannel : ∀ {d : ℕ} {W : Matrix (Fin d) (Fin d) ℂ},
+  MaximumMixedUnitaryRankChoiThree.IsUnitary W →
+    ∀ {Φ : Matrix (Fin d) (Fin d) ℂ → Matrix (Fin d) (Fin d) ℂ},
+      MaximumMixedUnitaryRankChoiThree.IsMixedUnitaryChannel Φ →
+        MaximumMixedUnitaryRankChoiThree.operatorSystemDim (MaximumMixedUnitaryRankChoiThree.conjChannel W Φ) =
+          MaximumMixedUnitaryRankChoiThree.operatorSystemDim Φ
+'MaximumMixedUnitaryRankChoiThree.operatorSystemDim_conjChannel' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@MaximumMixedUnitaryRankChoiThree.exists_normalized_decomp : ∀ {d : ℕ}
+  {Φ : Matrix (Fin d) (Fin d) ℂ → Matrix (Fin d) (Fin d) ℂ},
+  MaximumMixedUnitaryRankChoiThree.IsMixedUnitaryChannel Φ →
+    ∃ U₀,
+      MaximumMixedUnitaryRankChoiThree.IsUnitary U₀ ∧
+        have Φ' := MaximumMixedUnitaryRankChoiThree.leftMulChannel U₀ Φ;
+        1 ∈ MaximumMixedUnitaryRankChoiThree.krausSubspace Φ' ∧
+          MaximumMixedUnitaryRankChoiThree.choiRank Φ' = MaximumMixedUnitaryRankChoiThree.choiRank Φ ∧
+            MaximumMixedUnitaryRankChoiThree.operatorSystemDim Φ' =
+                MaximumMixedUnitaryRankChoiThree.operatorSystemDim Φ ∧
+              (∀ (N : ℕ),
+                  MaximumMixedUnitaryRankChoiThree.HasMixedUnitaryDecomp Φ' N ↔
+                    MaximumMixedUnitaryRankChoiThree.HasMixedUnitaryDecomp Φ N) ∧
+                ∃ M w U,
+                  (∀ (a : Fin M), 0 < w a) ∧
+                    ∑ a, w a = 1 ∧
+                      (∀ (a : Fin M), MaximumMixedUnitaryRankChoiThree.IsUnitary (U a)) ∧
+                        (∃ a₀, U a₀ = 1) ∧
+                          ∀ (X : Matrix (Fin d) (Fin d) ℂ), Φ' X = ∑ a, ↑(w a) • (U a * X * (U a).conjTranspose)
+'MaximumMixedUnitaryRankChoiThree.exists_normalized_decomp' depends on axioms: [propext, Classical.choice, Quot.sound]
+@MaximumMixedUnitaryRankChoiThree.exists_unitary_basis_three : ∀ {d M : ℕ} {U : Fin M → Matrix (Fin d) (Fin d) ℂ},
+  (∀ (a : Fin M), MaximumMixedUnitaryRankChoiThree.IsUnitary (U a)) →
+    (∃ a₀, U a₀ = 1) →
+      Module.finrank ℂ ↥(Submodule.span ℂ (Set.range U)) = 3 →
+        ∃ U₁ U₂,
+          MaximumMixedUnitaryRankChoiThree.IsUnitary U₁ ∧
+            MaximumMixedUnitaryRankChoiThree.IsUnitary U₂ ∧
+              LinearIndependent ℂ ![1, U₁, U₂] ∧ Submodule.span ℂ {1, U₁, U₂} = Submodule.span ℂ (Set.range U)
+'MaximumMixedUnitaryRankChoiThree.exists_unitary_basis_three' depends on axioms: [propext, Classical.choice, Quot.sound]
+MaximumMixedUnitaryRankChoiThree.hermSubmodule : (r : ℕ) → Submodule ℝ (Matrix (Fin r) (Fin r) ℂ)
+'MaximumMixedUnitaryRankChoiThree.hermSubmodule' depends on axioms: [propext, Classical.choice, Quot.sound]
+MaximumMixedUnitaryRankChoiThree.finrank_hermSubmodule : ∀ (r : ℕ),
+  Module.finrank ℝ ↥(MaximumMixedUnitaryRankChoiThree.hermSubmodule r) = r ^ 2
+'MaximumMixedUnitaryRankChoiThree.finrank_hermSubmodule' depends on axioms: [propext, Classical.choice, Quot.sound]
+@MaximumMixedUnitaryRankChoiThree.finrank_real_herm_image_eq_complex_range : ∀ {r d : ℕ}
+  (T : Matrix (Fin r) (Fin r) ℂ →ₗ[ℂ] Matrix (Fin d) (Fin d) ℂ),
+  (∀ (H : Matrix (Fin r) (Fin r) ℂ), (T H).conjTranspose = T H.conjTranspose) →
+    Module.finrank ℝ ↥(Submodule.map (↑ℝ T) (MaximumMixedUnitaryRankChoiThree.hermSubmodule r)) =
+      Module.finrank ℂ ↥T.range
+'MaximumMixedUnitaryRankChoiThree.finrank_real_herm_image_eq_complex_range' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@MaximumMixedUnitaryRankChoiThree.opSysMap : {d r : ℕ} →
+  (Fin r → Matrix (Fin d) (Fin d) ℂ) → Matrix (Fin r) (Fin r) ℂ →ₗ[ℂ] Matrix (Fin d) (Fin d) ℂ
+'MaximumMixedUnitaryRankChoiThree.opSysMap' depends on axioms: [propext, Classical.choice, Quot.sound]
+@MaximumMixedUnitaryRankChoiThree.opSysMap_conjTranspose : ∀ {d r : ℕ} (E : Fin r → Matrix (Fin d) (Fin d) ℂ)
+  (H : Matrix (Fin r) (Fin r) ℂ),
+  ((MaximumMixedUnitaryRankChoiThree.opSysMap E) H).conjTranspose =
+    (MaximumMixedUnitaryRankChoiThree.opSysMap E) H.conjTranspose
+'MaximumMixedUnitaryRankChoiThree.opSysMap_conjTranspose' depends on axioms: [propext, Classical.choice, Quot.sound]
+@MaximumMixedUnitaryRankChoiThree.opSysMap_vecMulVec : ∀ {d r : ℕ} (E : Fin r → Matrix (Fin d) (Fin d) ℂ)
+  (c : Fin r → ℂ),
+  (MaximumMixedUnitaryRankChoiThree.opSysMap E) (Matrix.vecMulVec c (star c)) =
+    (∑ i, c i • E i).conjTranspose * ∑ j, c j • E j
+'MaximumMixedUnitaryRankChoiThree.opSysMap_vecMulVec' depends on axioms: [propext, Classical.choice, Quot.sound]
+@MaximumMixedUnitaryRankChoiThree.range_opSysMap_eq_operatorSystem : ∀ {d r : ℕ}
+  {Φ : Matrix (Fin d) (Fin d) ℂ → Matrix (Fin d) (Fin d) ℂ} {E : Fin r → Matrix (Fin d) (Fin d) ℂ},
+  Submodule.span ℂ (Set.range E) = MaximumMixedUnitaryRankChoiThree.krausSubspace Φ →
+    (MaximumMixedUnitaryRankChoiThree.opSysMap E).range = MaximumMixedUnitaryRankChoiThree.operatorSystem Φ
+'MaximumMixedUnitaryRankChoiThree.range_opSysMap_eq_operatorSystem' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@MaximumMixedUnitaryRankChoiThree.caratheodory_subspace_const_map : ∀ {V : Type u_1} {W : Type u_2}
+  [inst : AddCommGroup V] [inst_1 : Module ℝ V] [inst_2 : AddCommGroup W] [inst_3 : Module ℝ W] {K : ℕ}
+  (S : Submodule ℝ V) [Module.Finite ℝ ↥S],
+  Module.finrank ℝ ↥S ≤ K →
+    ∀ (L : V →ₗ[ℝ] W) (y₀ : W),
+      y₀ ≠ 0 →
+        ∀ {M : ℕ} (w : Fin M → ℝ) (v : Fin M → V),
+          (∀ (a : Fin M), 0 < w a) →
+            ∑ a, w a = 1 →
+              (∀ (a : Fin M), v a ∈ S) →
+                (∀ (a : Fin M), L (v a) = y₀) →
+                  ∃ N w' f, N ≤ K ∧ (∀ (b : Fin N), 0 < w' b) ∧ ∑ b, w' b = 1 ∧ ∑ b, w' b • v (f b) = ∑ a, w a • v a
+'MaximumMixedUnitaryRankChoiThree.caratheodory_subspace_const_map' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@MaximumMixedUnitaryRankChoiThree.caratheodory_reduction_step : ∀ {n K : ℕ} (A : Set (Fin n → ℝ)) (w : Fin K → ℝ)
+  (y : Fin K → Fin n → ℝ),
+  (∀ (i : Fin K), 0 ≤ w i) →
+    ∑ i, w i = 1 →
+      (∀ (i : Fin K), y i ∈ A) →
+        ∀ (γ : Fin K → ℝ),
+          ∑ i, γ i = 0 →
+            ∑ i, γ i • y i = 0 →
+              (∃ i, γ i ≠ 0) →
+                ∃ K' w' y',
+                  K' < K ∧
+                    (∀ (i : Fin K'), 0 < w' i) ∧
+                      ∑ i, w' i = 1 ∧ (∀ (i : Fin K'), y' i ∈ A) ∧ ∑ i, w' i • y' i = ∑ i, w i • y i
+'MaximumMixedUnitaryRankChoiThree.caratheodory_reduction_step' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@MaximumMixedUnitaryRankChoiThree.caratheodory_fin_real : ∀ {n : ℕ} (A : Set (Fin n → ℝ)) (M : ℕ) (w : Fin M → ℝ)
+  (y : Fin M → Fin n → ℝ),
+  (∀ (i : Fin M), 0 < w i) →
+    ∑ i, w i = 1 →
+      (∀ (i : Fin M), y i ∈ A) →
+        ∃ K w' y',
+          K ≤ n + 1 ∧
+            (∀ (i : Fin K), 0 < w' i) ∧ ∑ i, w' i = 1 ∧ (∀ (i : Fin K), y' i ∈ A) ∧ ∑ i, w' i • y' i = ∑ i, w i • y i
+'MaximumMixedUnitaryRankChoiThree.caratheodory_fin_real' depends on axioms: [propext, Classical.choice, Quot.sound]
+@MaximumMixedUnitaryRankChoiThree.opSys_dim_four_noncomm_le_three : ∀ {d : ℕ}
+  {Φ : Matrix (Fin d) (Fin d) ℂ → Matrix (Fin d) (Fin d) ℂ} {P Q : Matrix (Fin d) (Fin d) ℂ},
+  MaximumMixedUnitaryRankChoiThree.IsMixedUnitaryChannel Φ →
+    P.conjTranspose = P →
+      P * P = P →
+        Q.conjTranspose = Q →
+          Q * Q = Q →
+            P * Q ≠ Q * P →
+              LinearIndependent ℂ ![1, P, Q] →
+                Submodule.span ℂ {1, P, Q} = MaximumMixedUnitaryRankChoiThree.krausSubspace Φ →
+                  MaximumMixedUnitaryRankChoiThree.operatorSystemDim Φ = 4 →
+                    ∃ M ≤ 3, MaximumMixedUnitaryRankChoiThree.HasMixedUnitaryDecomp Φ M
+'MaximumMixedUnitaryRankChoiThree.opSys_dim_four_noncomm_le_three' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@MaximumMixedUnitaryRankChoiThree.exists_unitary_first_col : ∀ {n : ℕ} (v : Fin (n + 1) → ℂ),
+  ∑ i, star (v i) * v i = 1 → ∃ V, MaximumMixedUnitaryRankChoiThree.IsUnitary V ∧ ∀ (i : Fin (n + 1)), V i 0 = v i
+'MaximumMixedUnitaryRankChoiThree.exists_unitary_first_col' depends on axioms: [propext, Classical.choice, Quot.sound]
+@MaximumMixedUnitaryRankChoiThree.exists_unitary_zero_diag_of_trace_zero : ∀ {n : ℕ} (X : Matrix (Fin n) (Fin n) ℂ),
+  X.trace = 0 → ∃ W, MaximumMixedUnitaryRankChoiThree.IsUnitary W ∧ ∀ (k : Fin n), (W.conjTranspose * X * W) k k = 0
+'MaximumMixedUnitaryRankChoiThree.exists_unitary_zero_diag_of_trace_zero' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@MaximumMixedUnitaryRankChoiThree.exists_unitary_simul_diag_two : ∀ {d : ℕ} (U V : Matrix (Fin d) (Fin d) ℂ),
+  MaximumMixedUnitaryRankChoiThree.IsUnitary U →
+    MaximumMixedUnitaryRankChoiThree.IsUnitary V →
+      U * V = V * U →
+        ∃ W μ ν,
+          MaximumMixedUnitaryRankChoiThree.IsUnitary W ∧
+            (∀ (i : Fin d), ‖μ i‖ = 1) ∧
+              (∀ (i : Fin d), ‖ν i‖ = 1) ∧
+                W.conjTranspose * U * W = Matrix.diagonal μ ∧ W.conjTranspose * V * W = Matrix.diagonal ν
+'MaximumMixedUnitaryRankChoiThree.exists_unitary_simul_diag_two' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@MaximumMixedUnitaryRankChoiThree.exists_unitary_diag_of_isUnitary : ∀ {d : ℕ} (U : Matrix (Fin d) (Fin d) ℂ),
+  MaximumMixedUnitaryRankChoiThree.IsUnitary U →
+    ∃ W μ,
+      MaximumMixedUnitaryRankChoiThree.IsUnitary W ∧
+        (∀ (i : Fin d), ‖μ i‖ = 1) ∧ W.conjTranspose * U * W = Matrix.diagonal μ
+'MaximumMixedUnitaryRankChoiThree.exists_unitary_diag_of_isUnitary' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@MaximumMixedUnitaryRankChoiThree.unitaryEigenproj : {d : ℕ} →
+  Matrix (Fin d) (Fin d) ℂ → (Fin d → ℂ) → ℂ → Matrix (Fin d) (Fin d) ℂ
+'MaximumMixedUnitaryRankChoiThree.unitaryEigenproj' depends on axioms: [propext, Classical.choice, Quot.sound]
+@MaximumMixedUnitaryRankChoiThree.unitaryEigenproj_conjTranspose : ∀ {d : ℕ} (W : Matrix (Fin d) (Fin d) ℂ)
+  (μ : Fin d → ℂ) (α : ℂ),
+  (MaximumMixedUnitaryRankChoiThree.unitaryEigenproj W μ α).conjTranspose =
+    MaximumMixedUnitaryRankChoiThree.unitaryEigenproj W μ α
+'MaximumMixedUnitaryRankChoiThree.unitaryEigenproj_conjTranspose' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@MaximumMixedUnitaryRankChoiThree.unitaryEigenproj_mul_self : ∀ {d : ℕ} {W : Matrix (Fin d) (Fin d) ℂ},
+  MaximumMixedUnitaryRankChoiThree.IsUnitary W →
+    ∀ (μ : Fin d → ℂ) (α : ℂ),
+      MaximumMixedUnitaryRankChoiThree.unitaryEigenproj W μ α *
+          MaximumMixedUnitaryRankChoiThree.unitaryEigenproj W μ α =
+        MaximumMixedUnitaryRankChoiThree.unitaryEigenproj W μ α
+'MaximumMixedUnitaryRankChoiThree.unitaryEigenproj_mul_self' depends on axioms: [propext, Classical.choice, Quot.sound]
+@MaximumMixedUnitaryRankChoiThree.unitaryEigenproj_mul_of_ne : ∀ {d : ℕ} {W : Matrix (Fin d) (Fin d) ℂ},
+  MaximumMixedUnitaryRankChoiThree.IsUnitary W →
+    ∀ (μ : Fin d → ℂ) {α β : ℂ},
+      α ≠ β →
+        MaximumMixedUnitaryRankChoiThree.unitaryEigenproj W μ α *
+            MaximumMixedUnitaryRankChoiThree.unitaryEigenproj W μ β =
+          0
+'MaximumMixedUnitaryRankChoiThree.unitaryEigenproj_mul_of_ne' depends on axioms: [propext, Classical.choice, Quot.sound]
+@MaximumMixedUnitaryRankChoiThree.mul_unitaryEigenproj : ∀ {d : ℕ} {U W : Matrix (Fin d) (Fin d) ℂ} {μ : Fin d → ℂ},
+  MaximumMixedUnitaryRankChoiThree.IsUnitary W →
+    W.conjTranspose * U * W = Matrix.diagonal μ →
+      ∀ (α : ℂ),
+        U * MaximumMixedUnitaryRankChoiThree.unitaryEigenproj W μ α =
+          α • MaximumMixedUnitaryRankChoiThree.unitaryEigenproj W μ α
+'MaximumMixedUnitaryRankChoiThree.mul_unitaryEigenproj' depends on axioms: [propext, Classical.choice, Quot.sound]
+@MaximumMixedUnitaryRankChoiThree.unitaryEigenproj_mul : ∀ {d : ℕ} {U W : Matrix (Fin d) (Fin d) ℂ} {μ : Fin d → ℂ},
+  MaximumMixedUnitaryRankChoiThree.IsUnitary W →
+    W.conjTranspose * U * W = Matrix.diagonal μ →
+      ∀ (α : ℂ),
+        MaximumMixedUnitaryRankChoiThree.unitaryEigenproj W μ α * U =
+          α • MaximumMixedUnitaryRankChoiThree.unitaryEigenproj W μ α
+'MaximumMixedUnitaryRankChoiThree.unitaryEigenproj_mul' depends on axioms: [propext, Classical.choice, Quot.sound]
+@MaximumMixedUnitaryRankChoiThree.conjTranspose_mul_unitaryEigenproj : ∀ {d : ℕ} {U W : Matrix (Fin d) (Fin d) ℂ}
+  {μ : Fin d → ℂ},
+  MaximumMixedUnitaryRankChoiThree.IsUnitary W →
+    W.conjTranspose * U * W = Matrix.diagonal μ →
+      ∀ (α : ℂ),
+        U.conjTranspose * MaximumMixedUnitaryRankChoiThree.unitaryEigenproj W μ α =
+          star α • MaximumMixedUnitaryRankChoiThree.unitaryEigenproj W μ α
+'MaximumMixedUnitaryRankChoiThree.conjTranspose_mul_unitaryEigenproj' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@MaximumMixedUnitaryRankChoiThree.unitaryEigenproj_mul_conjTranspose : ∀ {d : ℕ} {U W : Matrix (Fin d) (Fin d) ℂ}
+  {μ : Fin d → ℂ},
+  MaximumMixedUnitaryRankChoiThree.IsUnitary W →
+    W.conjTranspose * U * W = Matrix.diagonal μ →
+      ∀ (α : ℂ),
+        MaximumMixedUnitaryRankChoiThree.unitaryEigenproj W μ α * U.conjTranspose =
+          star α • MaximumMixedUnitaryRankChoiThree.unitaryEigenproj W μ α
+'MaximumMixedUnitaryRankChoiThree.unitaryEigenproj_mul_conjTranspose' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@MaximumMixedUnitaryRankChoiThree.sum_unitaryEigenproj : ∀ {d : ℕ} [inst : DecidableEq ℂ]
+  {W : Matrix (Fin d) (Fin d) ℂ},
+  MaximumMixedUnitaryRankChoiThree.IsUnitary W →
+    ∀ (μ : Fin d → ℂ), ∑ α ∈ Finset.image μ Finset.univ, MaximumMixedUnitaryRankChoiThree.unitaryEigenproj W μ α = 1
+'MaximumMixedUnitaryRankChoiThree.sum_unitaryEigenproj' depends on axioms: [propext, Classical.choice, Quot.sound]
+@MaximumMixedUnitaryRankChoiThree.eq_sum_smul_unitaryEigenproj : ∀ {d : ℕ} [inst : DecidableEq ℂ]
+  {U W : Matrix (Fin d) (Fin d) ℂ} {μ : Fin d → ℂ},
+  MaximumMixedUnitaryRankChoiThree.IsUnitary W →
+    W.conjTranspose * U * W = Matrix.diagonal μ →
+      U = ∑ α ∈ Finset.image μ Finset.univ, α • MaximumMixedUnitaryRankChoiThree.unitaryEigenproj W μ α
+'MaximumMixedUnitaryRankChoiThree.eq_sum_smul_unitaryEigenproj' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@MaximumMixedUnitaryRankChoiThree.exists_unitary_eigenproj_decomp : ∀ {d : ℕ} (U : Matrix (Fin d) (Fin d) ℂ),
+  MaximumMixedUnitaryRankChoiThree.IsUnitary U →
+    ∃ S P,
+      (∀ α ∈ S, ‖α‖ = 1) ∧
+        (∀ (α : ℂ), (P α).conjTranspose = P α) ∧
+          (∀ (α : ℂ), P α * P α = P α) ∧
+            (∀ (α β : ℂ), α ≠ β → P α * P β = 0) ∧
+              (∀ (α : ℂ), U * P α = α • P α) ∧
+                (∀ (α : ℂ), P α * U = α • P α) ∧
+                  (∀ (α : ℂ), U.conjTranspose * P α = star α • P α) ∧
+                    (∀ (α : ℂ), P α * U.conjTranspose = star α • P α) ∧ ∑ α ∈ S, P α = 1 ∧ U = ∑ α ∈ S, α • P α
+'MaximumMixedUnitaryRankChoiThree.exists_unitary_eigenproj_decomp' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

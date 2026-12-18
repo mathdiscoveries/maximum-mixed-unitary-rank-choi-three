@@ -1,0 +1,1431 @@
+{
+  "status": "PASS",
+  "verify_file": "MaximumMixedUnitaryRankChoiThree/Verify.lean",
+  "print_axioms_statements": 78,
+  "kernel_bound": true,
+  "spec_footguns": [
+    {
+      "file": "Challenge.lean",
+      "line": 99,
+      "kind": "nat_truncating_sub",
+      "declaration": "MaximumMixedUnitaryRankChoiThree.mixed_unitary_rank_le_sq_sub_opSys_add_one",
+      "snippet": "∃ M : ℕ, M ≤ (choiRank Φ) ^ 2 - operatorSystemDim Φ + 1 ∧",
+      "details": [
+        "HSub.hSub at Nat"
+      ],
+      "sources": [
+        "static",
+        "kernel"
+      ]
+    }
+  ],
+  "fidelity": {
+    "ok": true,
+    "file": "fidelity.json",
+    "schema_version": 2,
+    "strict": true,
+    "kernel_bound": true,
+    "total_claims": 8,
+    "exact_lean_claims": 8,
+    "lean_coverage_pct": 100.0,
+    "counts_by_fidelity": {
+      "exact": 8,
+      "weaker": 0,
+      "different": 0,
+      "unformalized": 0
+    },
+    "errors": []
+  },
+  "target": "MaximumMixedUnitaryRankChoiThree",
+  "spec_file": "Challenge.lean",
+  "sanity_file": "MaximumMixedUnitaryRankChoiThree/Sanity.lean",
+  "source_files": 13,
+  "sources_sha256": "bffd7c8e71f91ec5e90a6fc8b9132f4952cb41b6ec355df68623e4fb6d3fe795",
+  "per_file_sha256": {
+    "MaximumMixedUnitaryRankChoiThree.lean": "21e43b107709aaf67ab15fa6225e4cbac1d4f26ddc8902d855a15d8fde2bd41a",
+    "MaximumMixedUnitaryRankChoiThree/ChannelBasics.lean": "71b1fc492b43d20b2ab7e7f5e143373b52918e4f2b0d32f9331858c1b4b336d6",
+    "MaximumMixedUnitaryRankChoiThree/Defs.lean": "b24b2d398326c10fc3683cec0160b3247eea91601a109c3da5432d1f9491648c",
+    "MaximumMixedUnitaryRankChoiThree/FenchelBunt.lean": "fee8df6ed0ad4c46c732e855328797c18f7c8d3293b265ace988971343a67df7",
+    "MaximumMixedUnitaryRankChoiThree/LowerBound.lean": "a1ec6d20dd2fc31589200a18db0d1aacf4d2ed9f4f5c17da0e437d36868d72f2",
+    "MaximumMixedUnitaryRankChoiThree/Main.lean": "0bc955b136137c5688b1a7b94b16b85564cce40555684449c564ab5081b04015",
+    "MaximumMixedUnitaryRankChoiThree/OpSysDimFour.lean": "07f6fb01cd1d1513d335d19caf46959dd0f491809de8db0706042ecfa1941c83",
+    "MaximumMixedUnitaryRankChoiThree/OpSysDimFourNoncomm.lean": "d22210c3ec7e50b4ab337fb286411db260791772a68ccca6c07063d61cf9a872",
+    "MaximumMixedUnitaryRankChoiThree/OpSysDimThree.lean": "74c31a735b20d34db1d7288d799908aaf645bc83dacdf8ae2eb535c5914f8058",
+    "MaximumMixedUnitaryRankChoiThree/Sanity.lean": "cc0e60cee28bed649d6b931e4436fc4d3f146678a1f09de37d2e52e3c928a41f",
+    "MaximumMixedUnitaryRankChoiThree/SpectralTools.lean": "f8e12791072d8fb1b5f00c538a9d5b2bc2d4cd21524007af635da3bc0a5f5d60",
+    "MaximumMixedUnitaryRankChoiThree/TorusLocus.lean": "0844505afa1f9967316c65ad779513ba45820ec48684b46a473e22486ed9a4a2",
+    "MaximumMixedUnitaryRankChoiThree/Verify.lean": "ae41490e7cd6c1649134abccc52e0dcfccb7ca75c15d0cd1f794ebaf3ba985c8"
+  },
+  "inputs_sha256": {
+    "MaximumMixedUnitaryRankChoiThree/Verify.lean": "ae41490e7cd6c1649134abccc52e0dcfccb7ca75c15d0cd1f794ebaf3ba985c8",
+    "MaximumMixedUnitaryRankChoiThree.lean": "21e43b107709aaf67ab15fa6225e4cbac1d4f26ddc8902d855a15d8fde2bd41a",
+    "MaximumMixedUnitaryRankChoiThree/ChannelBasics.lean": "71b1fc492b43d20b2ab7e7f5e143373b52918e4f2b0d32f9331858c1b4b336d6",
+    "MaximumMixedUnitaryRankChoiThree/Defs.lean": "b24b2d398326c10fc3683cec0160b3247eea91601a109c3da5432d1f9491648c",
+    "MaximumMixedUnitaryRankChoiThree/FenchelBunt.lean": "fee8df6ed0ad4c46c732e855328797c18f7c8d3293b265ace988971343a67df7",
+    "MaximumMixedUnitaryRankChoiThree/LowerBound.lean": "a1ec6d20dd2fc31589200a18db0d1aacf4d2ed9f4f5c17da0e437d36868d72f2",
+    "MaximumMixedUnitaryRankChoiThree/Main.lean": "0bc955b136137c5688b1a7b94b16b85564cce40555684449c564ab5081b04015",
+    "MaximumMixedUnitaryRankChoiThree/OpSysDimFour.lean": "07f6fb01cd1d1513d335d19caf46959dd0f491809de8db0706042ecfa1941c83",
+    "MaximumMixedUnitaryRankChoiThree/OpSysDimFourNoncomm.lean": "d22210c3ec7e50b4ab337fb286411db260791772a68ccca6c07063d61cf9a872",
+    "MaximumMixedUnitaryRankChoiThree/OpSysDimThree.lean": "74c31a735b20d34db1d7288d799908aaf645bc83dacdf8ae2eb535c5914f8058",
+    "MaximumMixedUnitaryRankChoiThree/SpectralTools.lean": "f8e12791072d8fb1b5f00c538a9d5b2bc2d4cd21524007af635da3bc0a5f5d60",
+    "MaximumMixedUnitaryRankChoiThree/TorusLocus.lean": "0844505afa1f9967316c65ad779513ba45820ec48684b46a473e22486ed9a4a2",
+    "lean-toolchain": "ca5f1f601d34c49079e38d7e7041eb0f2a9c227fbc1df0f404820069a052330c",
+    "lake-manifest.json": "6cf5689a019b16b783c8d0ddbb1adac84fa4e8a2a3f7b622e30f47f2487861e9"
+  },
+  "per_file_code_signatures": {
+    "MaximumMixedUnitaryRankChoiThree.lean": {
+      "code_sha256": "5a5454b823ae8066cbaa7472ef0191d94f9c2d5d78ed7b67252e4d6500fd6bbc",
+      "code_lines": 11,
+      "doc_slots": [],
+      "has_guard_msgs": false,
+      "unclosed_comment": false,
+      "unclosed_string": false
+    },
+    "MaximumMixedUnitaryRankChoiThree/ChannelBasics.lean": {
+      "code_sha256": "088bb8f10cef5e30948b235a3d03d0c717dfb876c01fb02ff25ddb820dab5280",
+      "code_lines": 1150,
+      "doc_slots": [
+        [
+          22,
+          false,
+          "mod_doc"
+        ],
+        [
+          26,
+          false,
+          "mod_doc"
+        ],
+        [
+          83,
+          false,
+          "mod_doc"
+        ],
+        [
+          83,
+          false,
+          "decl_doc"
+        ],
+        [
+          125,
+          false,
+          "decl_doc"
+        ],
+        [
+          339,
+          false,
+          "mod_doc"
+        ],
+        [
+          339,
+          false,
+          "decl_doc"
+        ],
+        [
+          343,
+          false,
+          "decl_doc"
+        ],
+        [
+          452,
+          false,
+          "decl_doc"
+        ],
+        [
+          519,
+          false,
+          "decl_doc"
+        ],
+        [
+          555,
+          false,
+          "decl_doc"
+        ],
+        [
+          668,
+          false,
+          "mod_doc"
+        ],
+        [
+          668,
+          false,
+          "decl_doc"
+        ],
+        [
+          678,
+          false,
+          "decl_doc"
+        ],
+        [
+          756,
+          false,
+          "decl_doc"
+        ],
+        [
+          840,
+          false,
+          "decl_doc"
+        ],
+        [
+          886,
+          false,
+          "mod_doc"
+        ],
+        [
+          886,
+          false,
+          "decl_doc"
+        ],
+        [
+          988,
+          false,
+          "decl_doc"
+        ]
+      ],
+      "has_guard_msgs": false,
+      "unclosed_comment": false,
+      "unclosed_string": false
+    },
+    "MaximumMixedUnitaryRankChoiThree/Defs.lean": {
+      "code_sha256": "31cb5b5ea8bd1d653480d5a05b051ce3721a82b6dab90b0cea0570f52594cc75",
+      "code_lines": 45,
+      "doc_slots": [
+        [
+          4,
+          false,
+          "mod_doc"
+        ],
+        [
+          7,
+          false,
+          "decl_doc"
+        ],
+        [
+          9,
+          false,
+          "decl_doc"
+        ],
+        [
+          12,
+          false,
+          "decl_doc"
+        ],
+        [
+          15,
+          false,
+          "decl_doc"
+        ],
+        [
+          23,
+          false,
+          "decl_doc"
+        ],
+        [
+          26,
+          false,
+          "decl_doc"
+        ],
+        [
+          29,
+          false,
+          "decl_doc"
+        ],
+        [
+          35,
+          false,
+          "decl_doc"
+        ],
+        [
+          41,
+          false,
+          "decl_doc"
+        ]
+      ],
+      "has_guard_msgs": false,
+      "unclosed_comment": false,
+      "unclosed_string": false
+    },
+    "MaximumMixedUnitaryRankChoiThree/FenchelBunt.lean": {
+      "code_sha256": "f31be62b7f7e6617d4ceefc3d8a027b0bf16503c68f655c63532c3d3c49016d5",
+      "code_lines": 523,
+      "doc_slots": [
+        [
+          13,
+          false,
+          "mod_doc"
+        ],
+        [
+          16,
+          false,
+          "decl_doc"
+        ],
+        [
+          65,
+          false,
+          "decl_doc"
+        ],
+        [
+          129,
+          false,
+          "decl_doc"
+        ],
+        [
+          131,
+          false,
+          "decl_doc"
+        ],
+        [
+          190,
+          false,
+          "decl_doc"
+        ],
+        [
+          210,
+          false,
+          "decl_doc"
+        ],
+        [
+          251,
+          false,
+          "decl_doc"
+        ],
+        [
+          266,
+          false,
+          "decl_doc"
+        ],
+        [
+          274,
+          false,
+          "decl_doc"
+        ],
+        [
+          290,
+          false,
+          "decl_doc"
+        ]
+      ],
+      "has_guard_msgs": false,
+      "unclosed_comment": false,
+      "unclosed_string": false
+    },
+    "MaximumMixedUnitaryRankChoiThree/LowerBound.lean": {
+      "code_sha256": "aa1ab415a593845cf773e5e108ebc349f869cf70f789249eb3b636d603151f75",
+      "code_lines": 1349,
+      "doc_slots": [
+        [
+          15,
+          false,
+          "mod_doc"
+        ],
+        [
+          19,
+          false,
+          "mod_doc"
+        ],
+        [
+          41,
+          false,
+          "decl_doc"
+        ],
+        [
+          115,
+          false,
+          "mod_doc"
+        ],
+        [
+          115,
+          false,
+          "decl_doc"
+        ],
+        [
+          137,
+          false,
+          "decl_doc"
+        ],
+        [
+          190,
+          false,
+          "mod_doc"
+        ],
+        [
+          361,
+          false,
+          "mod_doc"
+        ],
+        [
+          749,
+          false,
+          "mod_doc"
+        ],
+        [
+          1170,
+          false,
+          "mod_doc"
+        ],
+        [
+          1340,
+          false,
+          "mod_doc"
+        ],
+        [
+          1340,
+          false,
+          "decl_doc"
+        ]
+      ],
+      "has_guard_msgs": false,
+      "unclosed_comment": false,
+      "unclosed_string": false
+    },
+    "MaximumMixedUnitaryRankChoiThree/Main.lean": {
+      "code_sha256": "4e4b614057e8d53a1078b0d718f8d98765d976d68a76d04b5e10568ad7e018b3",
+      "code_lines": 38,
+      "doc_slots": [
+        [
+          5,
+          false,
+          "mod_doc"
+        ],
+        [
+          8,
+          false,
+          "decl_doc"
+        ],
+        [
+          29,
+          false,
+          "decl_doc"
+        ]
+      ],
+      "has_guard_msgs": false,
+      "unclosed_comment": false,
+      "unclosed_string": false
+    },
+    "MaximumMixedUnitaryRankChoiThree/OpSysDimFour.lean": {
+      "code_sha256": "234e519b24d6f33c5952030de2b5ffc407cca097976550dd7c7dbfa7038a70b8",
+      "code_lines": 1481,
+      "doc_slots": [
+        [
+          6,
+          false,
+          "mod_doc"
+        ],
+        [
+          10,
+          false,
+          "mod_doc"
+        ],
+        [
+          10,
+          false,
+          "decl_doc"
+        ],
+        [
+          64,
+          false,
+          "decl_doc"
+        ],
+        [
+          229,
+          false,
+          "decl_doc"
+        ],
+        [
+          287,
+          false,
+          "mod_doc"
+        ],
+        [
+          287,
+          false,
+          "decl_doc"
+        ],
+        [
+          332,
+          false,
+          "decl_doc"
+        ],
+        [
+          557,
+          false,
+          "decl_doc"
+        ],
+        [
+          1237,
+          false,
+          "decl_doc"
+        ],
+        [
+          1331,
+          false,
+          "mod_doc"
+        ],
+        [
+          1331,
+          false,
+          "decl_doc"
+        ]
+      ],
+      "has_guard_msgs": false,
+      "unclosed_comment": false,
+      "unclosed_string": false
+    },
+    "MaximumMixedUnitaryRankChoiThree/OpSysDimFourNoncomm.lean": {
+      "code_sha256": "28f0a739f7e93ac161019ebd0eb78860c4b28f0edd421f1157d29143e48c4db6",
+      "code_lines": 835,
+      "doc_slots": [
+        [
+          2,
+          false,
+          "mod_doc"
+        ],
+        [
+          6,
+          false,
+          "mod_doc"
+        ],
+        [
+          79,
+          false,
+          "decl_doc"
+        ],
+        [
+          237,
+          false,
+          "mod_doc"
+        ],
+        [
+          237,
+          false,
+          "decl_doc"
+        ]
+      ],
+      "has_guard_msgs": false,
+      "unclosed_comment": false,
+      "unclosed_string": false
+    },
+    "MaximumMixedUnitaryRankChoiThree/OpSysDimThree.lean": {
+      "code_sha256": "6941fadb698887131db24ed3647d770e4e20d47d3541e7bd08d40beba95b72d3",
+      "code_lines": 995,
+      "doc_slots": [
+        [
+          3,
+          false,
+          "mod_doc"
+        ],
+        [
+          7,
+          false,
+          "mod_doc"
+        ],
+        [
+          30,
+          false,
+          "decl_doc"
+        ],
+        [
+          203,
+          false,
+          "decl_doc"
+        ],
+        [
+          270,
+          false,
+          "decl_doc"
+        ],
+        [
+          327,
+          false,
+          "mod_doc"
+        ],
+        [
+          327,
+          false,
+          "decl_doc"
+        ],
+        [
+          506,
+          false,
+          "decl_doc"
+        ],
+        [
+          576,
+          false,
+          "decl_doc"
+        ],
+        [
+          600,
+          false,
+          "mod_doc"
+        ],
+        [
+          600,
+          false,
+          "decl_doc"
+        ],
+        [
+          698,
+          false,
+          "mod_doc"
+        ],
+        [
+          698,
+          false,
+          "decl_doc"
+        ],
+        [
+          899,
+          false,
+          "decl_doc"
+        ]
+      ],
+      "has_guard_msgs": false,
+      "unclosed_comment": false,
+      "unclosed_string": false
+    },
+    "MaximumMixedUnitaryRankChoiThree/Sanity.lean": {
+      "code_sha256": "c328de25f97f7cfb9ef03f8274f23236ccf4fb02190e08b3fa274c322587db6d",
+      "code_lines": 492,
+      "doc_slots": [
+        [
+          8,
+          false,
+          "mod_doc"
+        ],
+        [
+          12,
+          false,
+          "mod_doc"
+        ],
+        [
+          145,
+          false,
+          "mod_doc"
+        ],
+        [
+          157,
+          false,
+          "decl_doc"
+        ],
+        [
+          161,
+          false,
+          "decl_doc"
+        ],
+        [
+          200,
+          false,
+          "decl_doc"
+        ],
+        [
+          366,
+          false,
+          "decl_doc"
+        ],
+        [
+          375,
+          false,
+          "decl_doc"
+        ],
+        [
+          378,
+          false,
+          "decl_doc"
+        ],
+        [
+          398,
+          false,
+          "decl_doc"
+        ],
+        [
+          486,
+          false,
+          "decl_doc"
+        ]
+      ],
+      "has_guard_msgs": false,
+      "unclosed_comment": false,
+      "unclosed_string": false
+    },
+    "MaximumMixedUnitaryRankChoiThree/SpectralTools.lean": {
+      "code_sha256": "47b9d3c71b32b5e50c77f5ea63320148e773aa86271813816dd61de27921ecfd",
+      "code_lines": 1082,
+      "doc_slots": [
+        [
+          17,
+          false,
+          "mod_doc"
+        ],
+        [
+          20,
+          false,
+          "mod_doc"
+        ],
+        [
+          119,
+          false,
+          "decl_doc"
+        ],
+        [
+          223,
+          false,
+          "mod_doc"
+        ],
+        [
+          223,
+          false,
+          "decl_doc"
+        ],
+        [
+          332,
+          false,
+          "mod_doc"
+        ],
+        [
+          505,
+          false,
+          "mod_doc"
+        ],
+        [
+          750,
+          false,
+          "decl_doc"
+        ],
+        [
+          794,
+          false,
+          "mod_doc"
+        ],
+        [
+          794,
+          false,
+          "decl_doc"
+        ],
+        [
+          852,
+          false,
+          "decl_doc"
+        ],
+        [
+          859,
+          false,
+          "mod_doc"
+        ],
+        [
+          859,
+          false,
+          "decl_doc"
+        ],
+        [
+          1053,
+          false,
+          "decl_doc"
+        ]
+      ],
+      "has_guard_msgs": false,
+      "unclosed_comment": false,
+      "unclosed_string": false
+    },
+    "MaximumMixedUnitaryRankChoiThree/TorusLocus.lean": {
+      "code_sha256": "b4d8d17141834a1e4a1815e686d127a7fe53b2cfe74b44640068ad4b6225265f",
+      "code_lines": 565,
+      "doc_slots": [
+        [
+          16,
+          false,
+          "mod_doc"
+        ],
+        [
+          21,
+          false,
+          "decl_doc"
+        ],
+        [
+          49,
+          false,
+          "decl_doc"
+        ],
+        [
+          55,
+          false,
+          "decl_doc"
+        ],
+        [
+          68,
+          false,
+          "decl_doc"
+        ],
+        [
+          80,
+          false,
+          "decl_doc"
+        ],
+        [
+          110,
+          false,
+          "decl_doc"
+        ],
+        [
+          115,
+          false,
+          "decl_doc"
+        ],
+        [
+          216,
+          false,
+          "decl_doc"
+        ],
+        [
+          285,
+          false,
+          "decl_doc"
+        ],
+        [
+          295,
+          false,
+          "decl_doc"
+        ],
+        [
+          522,
+          false,
+          "decl_doc"
+        ]
+      ],
+      "has_guard_msgs": false,
+      "unclosed_comment": false,
+      "unclosed_string": false
+    },
+    "MaximumMixedUnitaryRankChoiThree/Verify.lean": {
+      "code_sha256": "030352032b09b9d81d44b744494e1a93defd2a979f2846ab57bb930306f73f5f",
+      "code_lines": 158,
+      "doc_slots": [
+        [
+          2,
+          false,
+          "mod_doc"
+        ]
+      ],
+      "has_guard_msgs": false,
+      "unclosed_comment": false,
+      "unclosed_string": false
+    }
+  },
+  "config_sha256": {
+    "lean-toolchain": "ca5f1f601d34c49079e38d7e7041eb0f2a9c227fbc1df0f404820069a052330c",
+    "lake-manifest.json": "6cf5689a019b16b783c8d0ddbb1adac84fa4e8a2a3f7b622e30f47f2487861e9",
+    "lakefile.toml": "08aec9f3dca5792e8237eb35b3e9963608d61037bf03e526e7ff70e3575a74ef"
+  },
+  "allow_native_decide": false,
+  "audit": {
+    "ok": true
+  },
+  "sanity": {
+    "ok": true,
+    "file": "Sanity.lean",
+    "spec_file": "Challenge.lean",
+    "theorems": [
+      "MaximumMixedUnitaryRankChoiThree.Sanity.torus_modulus_locus_covered_by_five_nonvacuous",
+      "MaximumMixedUnitaryRankChoiThree.Sanity.choiRank_pos",
+      "MaximumMixedUnitaryRankChoiThree.Sanity.operatorSystem_neg",
+      "MaximumMixedUnitaryRankChoiThree.Sanity.choiMatrix_pos",
+      "MaximumMixedUnitaryRankChoiThree.Sanity.fenchel_bunt_path_connected_nonvacuous",
+      "MaximumMixedUnitaryRankChoiThree.Sanity.operatorSystemDim_pos",
+      "MaximumMixedUnitaryRankChoiThree.Sanity.isMixedUnitaryChannel_pos",
+      "MaximumMixedUnitaryRankChoiThree.Sanity.isMixedUnitaryRank_pos",
+      "MaximumMixedUnitaryRankChoiThree.Sanity.choi_rank_three_opSys_dim_three_nonvacuous",
+      "MaximumMixedUnitaryRankChoiThree.Sanity.choi_rank_three_opSys_dim_four_le_five_nonvacuous",
+      "MaximumMixedUnitaryRankChoiThree.Sanity.choiRank_neg",
+      "MaximumMixedUnitaryRankChoiThree.Sanity.operatorSystemDim_neg",
+      "MaximumMixedUnitaryRankChoiThree.Sanity.operatorSystem_pos",
+      "MaximumMixedUnitaryRankChoiThree.Sanity.choiMatrix_neg",
+      "MaximumMixedUnitaryRankChoiThree.Sanity.krausSubspace_pos",
+      "MaximumMixedUnitaryRankChoiThree.Sanity.mixed_unitary_rank_le_sq_sub_opSys_add_one_nonvacuous",
+      "MaximumMixedUnitaryRankChoiThree.Sanity.isMixedUnitaryChannel_neg",
+      "MaximumMixedUnitaryRankChoiThree.Sanity.choi_rank_three_mixed_unitary_rank_le_five_nonvacuous",
+      "MaximumMixedUnitaryRankChoiThree.Sanity.isUnitary_pos",
+      "MaximumMixedUnitaryRankChoiThree.Sanity.hasMixedUnitaryDecomp_neg",
+      "MaximumMixedUnitaryRankChoiThree.Sanity.krausSubspace_neg",
+      "MaximumMixedUnitaryRankChoiThree.Sanity.isUnitary_neg",
+      "MaximumMixedUnitaryRankChoiThree.Sanity.hasMixedUnitaryDecomp_pos",
+      "MaximumMixedUnitaryRankChoiThree.Sanity.isMixedUnitaryRank_neg"
+    ],
+    "nonvacuous_witnesses": 6,
+    "positive_tests": 9,
+    "negative_tests": 9,
+    "errors": []
+  },
+  "declarations_verified": 78,
+  "axioms_stdout_sha256": "e64d4575974dd213d267d2cfa3553cda3c3694978ed2604731aebd0ef29ee8a4",
+  "kernel_audit": {
+    "ok": true,
+    "theorem_types": {
+      "MaximumMixedUnitaryRankChoiThree.IsUnitary": "{d : Nat} → Matrix (Fin d) (Fin d) Complex → Prop",
+      "MaximumMixedUnitaryRankChoiThree.choiMatrix": "{d : Nat} →   (Matrix (Fin d) (Fin d) Complex → Matrix (Fin d) (Fin d) Complex) →     Matrix (Prod (Fin d) (Fin d)) (Prod (Fin d) (Fin d)) Complex",
+      "MaximumMixedUnitaryRankChoiThree.choiRank": "{d : Nat} → (Matrix (Fin d) (Fin d) Complex → Matrix (Fin d) (Fin d) Complex) → Nat",
+      "MaximumMixedUnitaryRankChoiThree.HasMixedUnitaryDecomp": "{d : Nat} → (Matrix (Fin d) (Fin d) Complex → Matrix (Fin d) (Fin d) Complex) → Nat → Prop",
+      "MaximumMixedUnitaryRankChoiThree.IsMixedUnitaryChannel": "{d : Nat} → (Matrix (Fin d) (Fin d) Complex → Matrix (Fin d) (Fin d) Complex) → Prop",
+      "MaximumMixedUnitaryRankChoiThree.IsMixedUnitaryRank": "{d : Nat} → (Matrix (Fin d) (Fin d) Complex → Matrix (Fin d) (Fin d) Complex) → Nat → Prop",
+      "MaximumMixedUnitaryRankChoiThree.krausSubspace": "{d : Nat} →   (Matrix (Fin d) (Fin d) Complex → Matrix (Fin d) (Fin d) Complex) → Submodule Complex (Matrix (Fin d) (Fin d) Complex)",
+      "MaximumMixedUnitaryRankChoiThree.operatorSystem": "{d : Nat} →   (Matrix (Fin d) (Fin d) Complex → Matrix (Fin d) (Fin d) Complex) → Submodule Complex (Matrix (Fin d) (Fin d) Complex)",
+      "MaximumMixedUnitaryRankChoiThree.operatorSystemDim": "{d : Nat} → (Matrix (Fin d) (Fin d) Complex → Matrix (Fin d) (Fin d) Complex) → Nat",
+      "MaximumMixedUnitaryRankChoiThree.mixed_unitary_rank_le_sq_sub_opSys_add_one": "∀ {d : Nat} (Φ : Matrix (Fin d) (Fin d) Complex → Matrix (Fin d) (Fin d) Complex),   MaximumMixedUnitaryRankChoiThree.IsMixedUnitaryChannel Φ →     And       (instLENat.le (MaximumMixedUnitaryRankChoiThree.choiRank Φ)         (MaximumMixedUnitaryRankChoiThree.operatorSystemDim Φ))       (And         (instLENat.le (MaximumMixedUnitaryRankChoiThree.operatorSystemDim Φ)           (instHPow.hPow (MaximumMixedUnitaryRankChoiThree.choiRank Φ) 2))         (Exists fun M =>           And             (instLENat.le M               (instHAdd.hAdd                 (instHSub.hSub (instHPow.hPow (MaximumMixedUnitaryRankChoiThree.choiRank Φ) 2)                   (MaximumMixedUnitaryRankChoiThree.operatorSystemDim Φ))                 1))             (MaximumMixedUnitaryRankChoiThree.HasMixedUnitaryDecomp Φ M)))",
+      "MaximumMixedUnitaryRankChoiThree.choi_rank_three_opSys_dim_three": "∀ {d : Nat} (Φ : Matrix (Fin d) (Fin d) Complex → Matrix (Fin d) (Fin d) Complex),   MaximumMixedUnitaryRankChoiThree.IsMixedUnitaryChannel Φ →     Eq (MaximumMixedUnitaryRankChoiThree.choiRank Φ) 3 →       Eq (MaximumMixedUnitaryRankChoiThree.operatorSystemDim Φ) 3 →         MaximumMixedUnitaryRankChoiThree.IsMixedUnitaryRank Φ 3",
+      "MaximumMixedUnitaryRankChoiThree.fenchel_bunt_path_connected": "∀ (n : Nat),   instLENat.le 1 n →     ∀ (A : Set (Fin n → Real)) (m : Nat),       instLENat.le m n →         ∀ (S : Fin m → Set (Fin n → Real)),           (∀ (j : Fin m), Set.instLE.le (S j) A) →             (∀ (j : Fin m), IsPathConnected (S j)) →               Set.instLE.le A (Set.iUnion fun j => S j) →                 ∀ (M : Nat) (w : Fin M → Real) (y : Fin M → Fin n → Real),                   (∀ (i : Fin M), Real.instLT.lt 0 (w i)) →                     Eq (Finset.univ.sum fun i => w i) 1 →                       (∀ (i : Fin M), Set.instMembership.mem A (y i)) →                         Exists fun K =>                           Exists fun w' =>                             Exists fun y' =>                               And (instLENat.le K n)                                 (And (∀ (i : Fin K), Real.instLT.lt 0 (w' i))                                   (And (Eq (Finset.univ.sum fun i => w' i) 1)                                     (And (∀ (i : Fin K), Set.instMembership.mem A (y' i))                                       (Eq (Finset.univ.sum fun i => instHSMul.hSMul (w' i) (y' i))                                         (Finset.univ.sum fun i => instHSMul.hSMul (w i) (y i))))))",
+      "MaximumMixedUnitaryRankChoiThree.torus_modulus_locus_covered_by_five": "∀ (a b c : Real),   Real.instLT.lt 0 a →     Real.instLT.lt 0 b →       Real.instLE.le 0 c →         Exists fun m =>           Exists fun S =>             And (instLENat.le m 5)               (And                 (∀ (j : Fin m),                   Set.instLE.le (S j)                     (Set.ofPred fun p =>                       And (Eq (Complex.instNorm.norm p.fst) 1)                         (And (Eq (Complex.instNorm.norm p.snd) 1)                           (Eq                             (Complex.instNorm.norm                               (instHAdd.hAdd (instHAdd.hAdd (Complex.ofReal a) (instHMul.hMul (Complex.ofReal b) p.fst))                                 (instHMul.hMul (Complex.ofReal c) p.snd)))                             1))))                 (And (∀ (j : Fin m), IsPathConnected (S j))                   (Set.instLE.le                     (Set.ofPred fun p =>                       And (Eq (Complex.instNorm.norm p.fst) 1)                         (And (Eq (Complex.instNorm.norm p.snd) 1)                           (Eq                             (Complex.instNorm.norm                               (instHAdd.hAdd (instHAdd.hAdd (Complex.ofReal a) (instHMul.hMul (Complex.ofReal b) p.fst))                                 (instHMul.hMul (Complex.ofReal c) p.snd)))                             1)))                     (Set.iUnion fun j => S j))))",
+      "MaximumMixedUnitaryRankChoiThree.choi_rank_three_opSys_dim_four_le_five": "∀ {d : Nat} (Φ : Matrix (Fin d) (Fin d) Complex → Matrix (Fin d) (Fin d) Complex),   MaximumMixedUnitaryRankChoiThree.IsMixedUnitaryChannel Φ →     Eq (MaximumMixedUnitaryRankChoiThree.choiRank Φ) 3 →       Eq (MaximumMixedUnitaryRankChoiThree.operatorSystemDim Φ) 4 →         Exists fun M => And (instLENat.le M 5) (MaximumMixedUnitaryRankChoiThree.HasMixedUnitaryDecomp Φ M)",
+      "MaximumMixedUnitaryRankChoiThree.choi_rank_three_mixed_unitary_rank_le_five": "∀ {d : Nat} (Φ : Matrix (Fin d) (Fin d) Complex → Matrix (Fin d) (Fin d) Complex),   MaximumMixedUnitaryRankChoiThree.IsMixedUnitaryChannel Φ →     Eq (MaximumMixedUnitaryRankChoiThree.choiRank Φ) 3 →       Exists fun N =>         And (MaximumMixedUnitaryRankChoiThree.IsMixedUnitaryRank Φ N) (And (instLENat.le 3 N) (instLENat.le N 5))",
+      "MaximumMixedUnitaryRankChoiThree.choi_rank_three_witness_rank_five": "Exists fun Φ =>   And (MaximumMixedUnitaryRankChoiThree.IsMixedUnitaryChannel Φ)     (And (Eq (MaximumMixedUnitaryRankChoiThree.choiRank Φ) 3) (MaximumMixedUnitaryRankChoiThree.IsMixedUnitaryRank Φ 5))",
+      "MaximumMixedUnitaryRankChoiThree.exact_maximum_mixed_unitary_rank_choi_three": "And   (∀ (d : Nat) (Φ : Matrix (Fin d) (Fin d) Complex → Matrix (Fin d) (Fin d) Complex),     MaximumMixedUnitaryRankChoiThree.IsMixedUnitaryChannel Φ →       Eq (MaximumMixedUnitaryRankChoiThree.choiRank Φ) 3 →         Exists fun N =>           And (MaximumMixedUnitaryRankChoiThree.IsMixedUnitaryRank Φ N) (And (instLENat.le 3 N) (instLENat.le N 5)))   (Exists fun d =>     Exists fun Φ =>       And (MaximumMixedUnitaryRankChoiThree.IsMixedUnitaryChannel Φ)         (And (Eq (MaximumMixedUnitaryRankChoiThree.choiRank Φ) 3)           (MaximumMixedUnitaryRankChoiThree.IsMixedUnitaryRank Φ 5)))",
+      "MaximumMixedUnitaryRankChoiThree.mul_star_self_eq_normSq": "∀ (z : Complex),   Eq (instHMul.hMul z (StarRing.toStarAddMonoid.star z))     (Complex.ofReal (MonoidWithZeroHom.funLike.coe Complex.normSq z))",
+      "MaximumMixedUnitaryRankChoiThree.star_mul_self_eq_normSq": "∀ (z : Complex),   Eq (instHMul.hMul (StarRing.toStarAddMonoid.star z) z)     (Complex.ofReal (MonoidWithZeroHom.funLike.coe Complex.normSq z))",
+      "MaximumMixedUnitaryRankChoiThree.real_smul_matrix_eq_complex_smul": "∀ {m n : Nat} (r : Real) (M : Matrix (Fin m) (Fin n) Complex),   Eq (instHSMul.hSMul r M) (instHSMul.hSMul (Complex.ofReal r) M)",
+      "MaximumMixedUnitaryRankChoiThree.isUnitary_one": "∀ {d : Nat}, MaximumMixedUnitaryRankChoiThree.IsUnitary 1",
+      "MaximumMixedUnitaryRankChoiThree.isUnitary_of_conjTranspose_mul_eq_one": "∀ {d : Nat} {U : Matrix (Fin d) (Fin d) Complex},   Eq (Matrix.instHMulOfFintypeOfMulOfAddCommMonoid.hMul U.conjTranspose U) 1 →     MaximumMixedUnitaryRankChoiThree.IsUnitary U",
+      "MaximumMixedUnitaryRankChoiThree.isUnitary_of_mul_conjTranspose_eq_one": "∀ {d : Nat} {U : Matrix (Fin d) (Fin d) Complex},   Eq (Matrix.instHMulOfFintypeOfMulOfAddCommMonoid.hMul U U.conjTranspose) 1 →     MaximumMixedUnitaryRankChoiThree.IsUnitary U",
+      "MaximumMixedUnitaryRankChoiThree.IsUnitary.conjTranspose": "∀ {d : Nat} {U : Matrix (Fin d) (Fin d) Complex},   MaximumMixedUnitaryRankChoiThree.IsUnitary U → MaximumMixedUnitaryRankChoiThree.IsUnitary U.conjTranspose",
+      "MaximumMixedUnitaryRankChoiThree.IsUnitary.mul": "∀ {d : Nat} {U V : Matrix (Fin d) (Fin d) Complex},   MaximumMixedUnitaryRankChoiThree.IsUnitary U →     MaximumMixedUnitaryRankChoiThree.IsUnitary V →       MaximumMixedUnitaryRankChoiThree.IsUnitary (Matrix.instHMulOfFintypeOfMulOfAddCommMonoid.hMul U V)",
+      "MaximumMixedUnitaryRankChoiThree.IsUnitary.smul_phase": "∀ {d : Nat} {α : Complex} {U : Matrix (Fin d) (Fin d) Complex},   Eq (Complex.instNorm.norm α) 1 →     MaximumMixedUnitaryRankChoiThree.IsUnitary U → MaximumMixedUnitaryRankChoiThree.IsUnitary (instHSMul.hSMul α U)",
+      "MaximumMixedUnitaryRankChoiThree.IsUnitary.left_mul_injective": "∀ {d : Nat} {U : Matrix (Fin d) (Fin d) Complex},   MaximumMixedUnitaryRankChoiThree.IsUnitary U →     Function.Injective fun X => Matrix.instHMulOfFintypeOfMulOfAddCommMonoid.hMul U X",
+      "MaximumMixedUnitaryRankChoiThree.IsUnitary.conj_injective": "∀ {d : Nat} {W : Matrix (Fin d) (Fin d) Complex},   MaximumMixedUnitaryRankChoiThree.IsUnitary W →     Function.Injective fun X =>       Matrix.instHMulOfFintypeOfMulOfAddCommMonoid.hMul         (Matrix.instHMulOfFintypeOfMulOfAddCommMonoid.hMul W.conjTranspose X) W",
+      "MaximumMixedUnitaryRankChoiThree.vecOfMatrix": "{d : Nat} → LinearEquiv (RingHom.id Complex) (Matrix (Fin d) (Fin d) Complex) (Prod (Fin d) (Fin d) → Complex)",
+      "MaximumMixedUnitaryRankChoiThree.choiMatrix_unitary_conj": "∀ {d : Nat} (U : Matrix (Fin d) (Fin d) Complex),   Eq     (MaximumMixedUnitaryRankChoiThree.choiMatrix fun X =>       Matrix.instHMulOfFintypeOfMulOfAddCommMonoid.hMul (Matrix.instHMulOfFintypeOfMulOfAddCommMonoid.hMul U X)         U.conjTranspose)     (Matrix.vecMulVec (EquivLike.toFunLike.coe MaximumMixedUnitaryRankChoiThree.vecOfMatrix U)       (Pi.instStarForall.star (EquivLike.toFunLike.coe MaximumMixedUnitaryRankChoiThree.vecOfMatrix U)))",
+      "MaximumMixedUnitaryRankChoiThree.choiMatrix_eq_sum_vecMulVec": "∀ {d N : Nat} {Φ : Matrix (Fin d) (Fin d) Complex → Matrix (Fin d) (Fin d) Complex} {w : Fin N → Real}   {U : Fin N → Matrix (Fin d) (Fin d) Complex},   (∀ (X : Matrix (Fin d) (Fin d) Complex),       Eq (Φ X)         (Finset.univ.sum fun a =>           instHSMul.hSMul (Complex.ofReal (w a))             (Matrix.instHMulOfFintypeOfMulOfAddCommMonoid.hMul               (Matrix.instHMulOfFintypeOfMulOfAddCommMonoid.hMul (U a) X) (U a).conjTranspose))) →     Eq (MaximumMixedUnitaryRankChoiThree.choiMatrix Φ)       (Finset.univ.sum fun a =>         instHSMul.hSMul (Complex.ofReal (w a))           (Matrix.vecMulVec (EquivLike.toFunLike.coe MaximumMixedUnitaryRankChoiThree.vecOfMatrix (U a))             (Pi.instStarForall.star (EquivLike.toFunLike.coe MaximumMixedUnitaryRankChoiThree.vecOfMatrix (U a)))))",
+      "MaximumMixedUnitaryRankChoiThree.krausSubspace_eq_span_range": "∀ {d N : Nat} {Φ : Matrix (Fin d) (Fin d) Complex → Matrix (Fin d) (Fin d) Complex} {w : Fin N → Real}   {U : Fin N → Matrix (Fin d) (Fin d) Complex},   (∀ (a : Fin N), Real.instLT.lt 0 (w a)) →     (∀ (X : Matrix (Fin d) (Fin d) Complex),         Eq (Φ X)           (Finset.univ.sum fun a =>             instHSMul.hSMul (Complex.ofReal (w a))               (Matrix.instHMulOfFintypeOfMulOfAddCommMonoid.hMul                 (Matrix.instHMulOfFintypeOfMulOfAddCommMonoid.hMul (U a) X) (U a).conjTranspose))) →       Eq (MaximumMixedUnitaryRankChoiThree.krausSubspace Φ) (Submodule.span Complex (Set.range U))",
+      "MaximumMixedUnitaryRankChoiThree.choiRank_eq_finrank_krausSubspace": "∀ {d N : Nat} {Φ : Matrix (Fin d) (Fin d) Complex → Matrix (Fin d) (Fin d) Complex},   MaximumMixedUnitaryRankChoiThree.HasMixedUnitaryDecomp Φ N →     Eq (MaximumMixedUnitaryRankChoiThree.choiRank Φ)       (Module.finrank Complex         (Subtype fun x => SetLike.instMembership.mem (MaximumMixedUnitaryRankChoiThree.krausSubspace Φ) x))",
+      "MaximumMixedUnitaryRankChoiThree.choiRank_le_length": "∀ {d N : Nat} {Φ : Matrix (Fin d) (Fin d) Complex → Matrix (Fin d) (Fin d) Complex},   MaximumMixedUnitaryRankChoiThree.HasMixedUnitaryDecomp Φ N →     instLENat.le (MaximumMixedUnitaryRankChoiThree.choiRank Φ) N",
+      "MaximumMixedUnitaryRankChoiThree.pos_length_of_hasMixedUnitaryDecomp": "∀ {d N : Nat} {Φ : Matrix (Fin d) (Fin d) Complex → Matrix (Fin d) (Fin d) Complex},   MaximumMixedUnitaryRankChoiThree.HasMixedUnitaryDecomp Φ N → instLTNat.lt 0 N",
+      "MaximumMixedUnitaryRankChoiThree.exists_isMixedUnitaryRank": "∀ {d : Nat} {Φ : Matrix (Fin d) (Fin d) Complex → Matrix (Fin d) (Fin d) Complex},   MaximumMixedUnitaryRankChoiThree.IsMixedUnitaryChannel Φ →     Exists fun N => MaximumMixedUnitaryRankChoiThree.IsMixedUnitaryRank Φ N",
+      "MaximumMixedUnitaryRankChoiThree.isMixedUnitaryRank_unique": "∀ {d N₁ N₂ : Nat} {Φ : Matrix (Fin d) (Fin d) Complex → Matrix (Fin d) (Fin d) Complex},   MaximumMixedUnitaryRankChoiThree.IsMixedUnitaryRank Φ N₁ →     MaximumMixedUnitaryRankChoiThree.IsMixedUnitaryRank Φ N₂ → Eq N₁ N₂",
+      "MaximumMixedUnitaryRankChoiThree.leftMulChannel": "{d : Nat} →   Matrix (Fin d) (Fin d) Complex →     (Matrix (Fin d) (Fin d) Complex → Matrix (Fin d) (Fin d) Complex) →       Matrix (Fin d) (Fin d) Complex → Matrix (Fin d) (Fin d) Complex",
+      "MaximumMixedUnitaryRankChoiThree.conjChannel": "{d : Nat} →   Matrix (Fin d) (Fin d) Complex →     (Matrix (Fin d) (Fin d) Complex → Matrix (Fin d) (Fin d) Complex) →       Matrix (Fin d) (Fin d) Complex → Matrix (Fin d) (Fin d) Complex",
+      "MaximumMixedUnitaryRankChoiThree.hasMixedUnitaryDecomp_leftMulChannel_iff": "∀ {d N : Nat} {U₀ : Matrix (Fin d) (Fin d) Complex},   MaximumMixedUnitaryRankChoiThree.IsUnitary U₀ →     ∀ {Φ : Matrix (Fin d) (Fin d) Complex → Matrix (Fin d) (Fin d) Complex},       Iff         (MaximumMixedUnitaryRankChoiThree.HasMixedUnitaryDecomp (MaximumMixedUnitaryRankChoiThree.leftMulChannel U₀ Φ)           N)         (MaximumMixedUnitaryRankChoiThree.HasMixedUnitaryDecomp Φ N)",
+      "MaximumMixedUnitaryRankChoiThree.krausSubspace_leftMulChannel": "∀ {d N : Nat} {U₀ : Matrix (Fin d) (Fin d) Complex},   MaximumMixedUnitaryRankChoiThree.IsUnitary U₀ →     ∀ {Φ : Matrix (Fin d) (Fin d) Complex → Matrix (Fin d) (Fin d) Complex},       MaximumMixedUnitaryRankChoiThree.HasMixedUnitaryDecomp Φ N →         Eq (MaximumMixedUnitaryRankChoiThree.krausSubspace (MaximumMixedUnitaryRankChoiThree.leftMulChannel U₀ Φ))           (Submodule.map (LinearMap.mulLeft Complex U₀) (MaximumMixedUnitaryRankChoiThree.krausSubspace Φ))",
+      "MaximumMixedUnitaryRankChoiThree.choiRank_leftMulChannel": "∀ {d : Nat} {U₀ : Matrix (Fin d) (Fin d) Complex},   MaximumMixedUnitaryRankChoiThree.IsUnitary U₀ →     ∀ {Φ : Matrix (Fin d) (Fin d) Complex → Matrix (Fin d) (Fin d) Complex},       MaximumMixedUnitaryRankChoiThree.IsMixedUnitaryChannel Φ →         Eq (MaximumMixedUnitaryRankChoiThree.choiRank (MaximumMixedUnitaryRankChoiThree.leftMulChannel U₀ Φ))           (MaximumMixedUnitaryRankChoiThree.choiRank Φ)",
+      "MaximumMixedUnitaryRankChoiThree.operatorSystem_leftMulChannel": "∀ {d : Nat} {U₀ : Matrix (Fin d) (Fin d) Complex},   MaximumMixedUnitaryRankChoiThree.IsUnitary U₀ →     ∀ {Φ : Matrix (Fin d) (Fin d) Complex → Matrix (Fin d) (Fin d) Complex},       MaximumMixedUnitaryRankChoiThree.IsMixedUnitaryChannel Φ →         Eq (MaximumMixedUnitaryRankChoiThree.operatorSystem (MaximumMixedUnitaryRankChoiThree.leftMulChannel U₀ Φ))           (MaximumMixedUnitaryRankChoiThree.operatorSystem Φ)",
+      "MaximumMixedUnitaryRankChoiThree.operatorSystemDim_leftMulChannel": "∀ {d : Nat} {U₀ : Matrix (Fin d) (Fin d) Complex},   MaximumMixedUnitaryRankChoiThree.IsUnitary U₀ →     ∀ {Φ : Matrix (Fin d) (Fin d) Complex → Matrix (Fin d) (Fin d) Complex},       MaximumMixedUnitaryRankChoiThree.IsMixedUnitaryChannel Φ →         Eq (MaximumMixedUnitaryRankChoiThree.operatorSystemDim (MaximumMixedUnitaryRankChoiThree.leftMulChannel U₀ Φ))           (MaximumMixedUnitaryRankChoiThree.operatorSystemDim Φ)",
+      "MaximumMixedUnitaryRankChoiThree.hasMixedUnitaryDecomp_conjChannel_iff": "∀ {d N : Nat} {W : Matrix (Fin d) (Fin d) Complex},   MaximumMixedUnitaryRankChoiThree.IsUnitary W →     ∀ {Φ : Matrix (Fin d) (Fin d) Complex → Matrix (Fin d) (Fin d) Complex},       Iff (MaximumMixedUnitaryRankChoiThree.HasMixedUnitaryDecomp (MaximumMixedUnitaryRankChoiThree.conjChannel W Φ) N)         (MaximumMixedUnitaryRankChoiThree.HasMixedUnitaryDecomp Φ N)",
+      "MaximumMixedUnitaryRankChoiThree.conjLinEquiv": "{d : Nat} →   (W : Matrix (Fin d) (Fin d) Complex) →     MaximumMixedUnitaryRankChoiThree.IsUnitary W →       LinearEquiv (RingHom.id Complex) (Matrix (Fin d) (Fin d) Complex) (Matrix (Fin d) (Fin d) Complex)",
+      "MaximumMixedUnitaryRankChoiThree.krausSubspace_conjChannel": "∀ {d N : Nat} {W : Matrix (Fin d) (Fin d) Complex} (hW : MaximumMixedUnitaryRankChoiThree.IsUnitary W)   {Φ : Matrix (Fin d) (Fin d) Complex → Matrix (Fin d) (Fin d) Complex},   MaximumMixedUnitaryRankChoiThree.HasMixedUnitaryDecomp Φ N →     Eq (MaximumMixedUnitaryRankChoiThree.krausSubspace (MaximumMixedUnitaryRankChoiThree.conjChannel W Φ))       (Submodule.map (MaximumMixedUnitaryRankChoiThree.conjLinEquiv W hW).toLinearMap         (MaximumMixedUnitaryRankChoiThree.krausSubspace Φ))",
+      "MaximumMixedUnitaryRankChoiThree.choiRank_conjChannel": "∀ {d : Nat} {W : Matrix (Fin d) (Fin d) Complex},   MaximumMixedUnitaryRankChoiThree.IsUnitary W →     ∀ {Φ : Matrix (Fin d) (Fin d) Complex → Matrix (Fin d) (Fin d) Complex},       MaximumMixedUnitaryRankChoiThree.IsMixedUnitaryChannel Φ →         Eq (MaximumMixedUnitaryRankChoiThree.choiRank (MaximumMixedUnitaryRankChoiThree.conjChannel W Φ))           (MaximumMixedUnitaryRankChoiThree.choiRank Φ)",
+      "MaximumMixedUnitaryRankChoiThree.operatorSystem_conjChannel": "∀ {d : Nat} {W : Matrix (Fin d) (Fin d) Complex} (hW : MaximumMixedUnitaryRankChoiThree.IsUnitary W)   {Φ : Matrix (Fin d) (Fin d) Complex → Matrix (Fin d) (Fin d) Complex},   MaximumMixedUnitaryRankChoiThree.IsMixedUnitaryChannel Φ →     Eq (MaximumMixedUnitaryRankChoiThree.operatorSystem (MaximumMixedUnitaryRankChoiThree.conjChannel W Φ))       (Submodule.map (MaximumMixedUnitaryRankChoiThree.conjLinEquiv W hW).toLinearMap         (MaximumMixedUnitaryRankChoiThree.operatorSystem Φ))",
+      "MaximumMixedUnitaryRankChoiThree.operatorSystemDim_conjChannel": "∀ {d : Nat} {W : Matrix (Fin d) (Fin d) Complex},   MaximumMixedUnitaryRankChoiThree.IsUnitary W →     ∀ {Φ : Matrix (Fin d) (Fin d) Complex → Matrix (Fin d) (Fin d) Complex},       MaximumMixedUnitaryRankChoiThree.IsMixedUnitaryChannel Φ →         Eq (MaximumMixedUnitaryRankChoiThree.operatorSystemDim (MaximumMixedUnitaryRankChoiThree.conjChannel W Φ))           (MaximumMixedUnitaryRankChoiThree.operatorSystemDim Φ)",
+      "MaximumMixedUnitaryRankChoiThree.exists_normalized_decomp": "∀ {d : Nat} {Φ : Matrix (Fin d) (Fin d) Complex → Matrix (Fin d) (Fin d) Complex},   MaximumMixedUnitaryRankChoiThree.IsMixedUnitaryChannel Φ →     Exists fun U₀ =>       And (MaximumMixedUnitaryRankChoiThree.IsUnitary U₀)         (have Φ' := MaximumMixedUnitaryRankChoiThree.leftMulChannel U₀ Φ;         And (SetLike.instMembership.mem (MaximumMixedUnitaryRankChoiThree.krausSubspace Φ') 1)           (And (Eq (MaximumMixedUnitaryRankChoiThree.choiRank Φ') (MaximumMixedUnitaryRankChoiThree.choiRank Φ))             (And               (Eq (MaximumMixedUnitaryRankChoiThree.operatorSystemDim Φ')                 (MaximumMixedUnitaryRankChoiThree.operatorSystemDim Φ))               (And                 (∀ (N : Nat),                   Iff (MaximumMixedUnitaryRankChoiThree.HasMixedUnitaryDecomp Φ' N)                     (MaximumMixedUnitaryRankChoiThree.HasMixedUnitaryDecomp Φ N))                 (Exists fun M =>                   Exists fun w =>                     Exists fun U =>                       And (∀ (a : Fin M), Real.instLT.lt 0 (w a))                         (And (Eq (Finset.univ.sum fun a => w a) 1)                           (And (∀ (a : Fin M), MaximumMixedUnitaryRankChoiThree.IsUnitary (U a))                             (And (Exists fun a₀ => Eq (U a₀) 1)                               (∀ (X : Matrix (Fin d) (Fin d) Complex),                                 Eq (Φ' X)                                   (Finset.univ.sum fun a =>                                     instHSMul.hSMul (Complex.ofReal (w a))                                       (Matrix.instHMulOfFintypeOfMulOfAddCommMonoid.hMul                                         (Matrix.instHMulOfFintypeOfMulOfAddCommMonoid.hMul (U a) X)                                         (U a).conjTranspose)))))))))))",
+      "MaximumMixedUnitaryRankChoiThree.exists_unitary_basis_three": "∀ {d M : Nat} {U : Fin M → Matrix (Fin d) (Fin d) Complex},   (∀ (a : Fin M), MaximumMixedUnitaryRankChoiThree.IsUnitary (U a)) →     (Exists fun a₀ => Eq (U a₀) 1) →       Eq (Module.finrank Complex (Subtype fun x => SetLike.instMembership.mem (Submodule.span Complex (Set.range U)) x))           3 →         Exists fun U₁ =>           Exists fun U₂ =>             And (MaximumMixedUnitaryRankChoiThree.IsUnitary U₁)               (And (MaximumMixedUnitaryRankChoiThree.IsUnitary U₂)                 (And                   (LinearIndependent Complex (Matrix.vecCons 1 (Matrix.vecCons U₁ (Matrix.vecCons U₂ Matrix.vecEmpty))))                   (Eq                     (Submodule.span Complex                       (Set.instInsert.insert 1 (Set.instInsert.insert U₁ (Set.instSingletonSet.singleton U₂))))                     (Submodule.span Complex (Set.range U)))))",
+      "MaximumMixedUnitaryRankChoiThree.hermSubmodule": "(r : Nat) → Submodule Real (Matrix (Fin r) (Fin r) Complex)",
+      "MaximumMixedUnitaryRankChoiThree.finrank_hermSubmodule": "∀ (r : Nat),   Eq     (Module.finrank Real       (Subtype fun x => SetLike.instMembership.mem (MaximumMixedUnitaryRankChoiThree.hermSubmodule r) x))     (instHPow.hPow r 2)",
+      "MaximumMixedUnitaryRankChoiThree.finrank_real_herm_image_eq_complex_range": "∀ {r d : Nat} (T : LinearMap (RingHom.id Complex) (Matrix (Fin r) (Fin r) Complex) (Matrix (Fin d) (Fin d) Complex)),   (∀ (H : Matrix (Fin r) (Fin r) Complex),       Eq (LinearMap.instFunLike.coe T H).conjTranspose (LinearMap.instFunLike.coe T H.conjTranspose)) →     Eq       (Module.finrank Real         (Subtype fun x =>           SetLike.instMembership.mem             (Submodule.map (LinearMap.restrictScalars Real T) (MaximumMixedUnitaryRankChoiThree.hermSubmodule r)) x))       (Module.finrank Complex (Subtype fun x => SetLike.instMembership.mem T.range x))",
+      "MaximumMixedUnitaryRankChoiThree.opSysMap": "{d r : Nat} →   (Fin r → Matrix (Fin d) (Fin d) Complex) →     LinearMap (RingHom.id Complex) (Matrix (Fin r) (Fin r) Complex) (Matrix (Fin d) (Fin d) Complex)",
+      "MaximumMixedUnitaryRankChoiThree.opSysMap_conjTranspose": "∀ {d r : Nat} (E : Fin r → Matrix (Fin d) (Fin d) Complex) (H : Matrix (Fin r) (Fin r) Complex),   Eq (LinearMap.instFunLike.coe (MaximumMixedUnitaryRankChoiThree.opSysMap E) H).conjTranspose     (LinearMap.instFunLike.coe (MaximumMixedUnitaryRankChoiThree.opSysMap E) H.conjTranspose)",
+      "MaximumMixedUnitaryRankChoiThree.opSysMap_vecMulVec": "∀ {d r : Nat} (E : Fin r → Matrix (Fin d) (Fin d) Complex) (c : Fin r → Complex),   Eq     (LinearMap.instFunLike.coe (MaximumMixedUnitaryRankChoiThree.opSysMap E)       (Matrix.vecMulVec c (Pi.instStarForall.star c)))     (Matrix.instHMulOfFintypeOfMulOfAddCommMonoid.hMul       (Finset.univ.sum fun i => instHSMul.hSMul (c i) (E i)).conjTranspose       (Finset.univ.sum fun j => instHSMul.hSMul (c j) (E j)))",
+      "MaximumMixedUnitaryRankChoiThree.range_opSysMap_eq_operatorSystem": "∀ {d r : Nat} {Φ : Matrix (Fin d) (Fin d) Complex → Matrix (Fin d) (Fin d) Complex}   {E : Fin r → Matrix (Fin d) (Fin d) Complex},   Eq (Submodule.span Complex (Set.range E)) (MaximumMixedUnitaryRankChoiThree.krausSubspace Φ) →     Eq (MaximumMixedUnitaryRankChoiThree.opSysMap E).range (MaximumMixedUnitaryRankChoiThree.operatorSystem Φ)",
+      "MaximumMixedUnitaryRankChoiThree.caratheodory_subspace_const_map": "∀ {V : Type u_1} {W : Type u_2} [inst : AddCommGroup V] [inst_1 : Module Real V] [inst_2 : AddCommGroup W]   [inst_3 : Module Real W] {K : Nat} (S : Submodule Real V)   [Module.Finite Real (Subtype fun x => SetLike.instMembership.mem S x)],   instLENat.le (Module.finrank Real (Subtype fun x => SetLike.instMembership.mem S x)) K →     ∀ (L : LinearMap (RingHom.id Real) V W) (y₀ : W),       Ne y₀ 0 →         ∀ {M : Nat} (w : Fin M → Real) (v : Fin M → V),           (∀ (a : Fin M), Real.instLT.lt 0 (w a)) →             Eq (Finset.univ.sum fun a => w a) 1 →               (∀ (a : Fin M), SetLike.instMembership.mem S (v a)) →                 (∀ (a : Fin M), Eq (LinearMap.instFunLike.coe L (v a)) y₀) →                   Exists fun N =>                     Exists fun w' =>                       Exists fun f =>                         And (instLENat.le N K)                           (And (∀ (b : Fin N), Real.instLT.lt 0 (w' b))                             (And (Eq (Finset.univ.sum fun b => w' b) 1)                               (Eq (Finset.univ.sum fun b => instHSMul.hSMul (w' b) (v (f b)))                                 (Finset.univ.sum fun a => instHSMul.hSMul (w a) (v a)))))",
+      "MaximumMixedUnitaryRankChoiThree.caratheodory_reduction_step": "∀ {n K : Nat} (A : Set (Fin n → Real)) (w : Fin K → Real) (y : Fin K → Fin n → Real),   (∀ (i : Fin K), Real.instLE.le 0 (w i)) →     Eq (Finset.univ.sum fun i => w i) 1 →       (∀ (i : Fin K), Set.instMembership.mem A (y i)) →         ∀ (γ : Fin K → Real),           Eq (Finset.univ.sum fun i => γ i) 0 →             Eq (Finset.univ.sum fun i => instHSMul.hSMul (γ i) (y i)) 0 →               (Exists fun i => Ne (γ i) 0) →                 Exists fun K' =>                   Exists fun w' =>                     Exists fun y' =>                       And (instLTNat.lt K' K)                         (And (∀ (i : Fin K'), Real.instLT.lt 0 (w' i))                           (And (Eq (Finset.univ.sum fun i => w' i) 1)                             (And (∀ (i : Fin K'), Set.instMembership.mem A (y' i))                               (Eq (Finset.univ.sum fun i => instHSMul.hSMul (w' i) (y' i))                                 (Finset.univ.sum fun i => instHSMul.hSMul (w i) (y i))))))",
+      "MaximumMixedUnitaryRankChoiThree.caratheodory_fin_real": "∀ {n : Nat} (A : Set (Fin n → Real)) (M : Nat) (w : Fin M → Real) (y : Fin M → Fin n → Real),   (∀ (i : Fin M), Real.instLT.lt 0 (w i)) →     Eq (Finset.univ.sum fun i => w i) 1 →       (∀ (i : Fin M), Set.instMembership.mem A (y i)) →         Exists fun K =>           Exists fun w' =>             Exists fun y' =>               And (instLENat.le K (instHAdd.hAdd n 1))                 (And (∀ (i : Fin K), Real.instLT.lt 0 (w' i))                   (And (Eq (Finset.univ.sum fun i => w' i) 1)                     (And (∀ (i : Fin K), Set.instMembership.mem A (y' i))                       (Eq (Finset.univ.sum fun i => instHSMul.hSMul (w' i) (y' i))                         (Finset.univ.sum fun i => instHSMul.hSMul (w i) (y i))))))",
+      "MaximumMixedUnitaryRankChoiThree.opSys_dim_four_noncomm_le_three": "∀ {d : Nat} {Φ : Matrix (Fin d) (Fin d) Complex → Matrix (Fin d) (Fin d) Complex}   {P Q : Matrix (Fin d) (Fin d) Complex},   MaximumMixedUnitaryRankChoiThree.IsMixedUnitaryChannel Φ →     Eq P.conjTranspose P →       Eq (Matrix.instHMulOfFintypeOfMulOfAddCommMonoid.hMul P P) P →         Eq Q.conjTranspose Q →           Eq (Matrix.instHMulOfFintypeOfMulOfAddCommMonoid.hMul Q Q) Q →             Ne (Matrix.instHMulOfFintypeOfMulOfAddCommMonoid.hMul P Q)                 (Matrix.instHMulOfFintypeOfMulOfAddCommMonoid.hMul Q P) →               LinearIndependent Complex (Matrix.vecCons 1 (Matrix.vecCons P (Matrix.vecCons Q Matrix.vecEmpty))) →                 Eq                     (Submodule.span Complex                       (Set.instInsert.insert 1 (Set.instInsert.insert P (Set.instSingletonSet.singleton Q))))                     (MaximumMixedUnitaryRankChoiThree.krausSubspace Φ) →                   Eq (MaximumMixedUnitaryRankChoiThree.operatorSystemDim Φ) 4 →                     Exists fun M => And (instLENat.le M 3) (MaximumMixedUnitaryRankChoiThree.HasMixedUnitaryDecomp Φ M)",
+      "MaximumMixedUnitaryRankChoiThree.exists_unitary_first_col": "∀ {n : Nat} (v : Fin (instHAdd.hAdd n 1) → Complex),   Eq (Finset.univ.sum fun i => instHMul.hMul (StarRing.toStarAddMonoid.star (v i)) (v i)) 1 →     Exists fun V =>       And (MaximumMixedUnitaryRankChoiThree.IsUnitary V) (∀ (i : Fin (instHAdd.hAdd n 1)), Eq (V i 0) (v i))",
+      "MaximumMixedUnitaryRankChoiThree.exists_unitary_zero_diag_of_trace_zero": "∀ {n : Nat} (X : Matrix (Fin n) (Fin n) Complex),   Eq X.trace 0 →     Exists fun W =>       And (MaximumMixedUnitaryRankChoiThree.IsUnitary W)         (∀ (k : Fin n),           Eq             (Matrix.instHMulOfFintypeOfMulOfAddCommMonoid.hMul               (Matrix.instHMulOfFintypeOfMulOfAddCommMonoid.hMul W.conjTranspose X) W k k)             0)",
+      "MaximumMixedUnitaryRankChoiThree.exists_unitary_simul_diag_two": "∀ {d : Nat} (U V : Matrix (Fin d) (Fin d) Complex),   MaximumMixedUnitaryRankChoiThree.IsUnitary U →     MaximumMixedUnitaryRankChoiThree.IsUnitary V →       Eq (Matrix.instHMulOfFintypeOfMulOfAddCommMonoid.hMul U V)           (Matrix.instHMulOfFintypeOfMulOfAddCommMonoid.hMul V U) →         Exists fun W =>           Exists fun μ =>             Exists fun ν =>               And (MaximumMixedUnitaryRankChoiThree.IsUnitary W)                 (And (∀ (i : Fin d), Eq (Complex.instNorm.norm (μ i)) 1)                   (And (∀ (i : Fin d), Eq (Complex.instNorm.norm (ν i)) 1)                     (And                       (Eq                         (Matrix.instHMulOfFintypeOfMulOfAddCommMonoid.hMul                           (Matrix.instHMulOfFintypeOfMulOfAddCommMonoid.hMul W.conjTranspose U) W)                         (Matrix.diagonal μ))                       (Eq                         (Matrix.instHMulOfFintypeOfMulOfAddCommMonoid.hMul                           (Matrix.instHMulOfFintypeOfMulOfAddCommMonoid.hMul W.conjTranspose V) W)                         (Matrix.diagonal ν)))))",
+      "MaximumMixedUnitaryRankChoiThree.exists_unitary_diag_of_isUnitary": "∀ {d : Nat} (U : Matrix (Fin d) (Fin d) Complex),   MaximumMixedUnitaryRankChoiThree.IsUnitary U →     Exists fun W =>       Exists fun μ =>         And (MaximumMixedUnitaryRankChoiThree.IsUnitary W)           (And (∀ (i : Fin d), Eq (Complex.instNorm.norm (μ i)) 1)             (Eq               (Matrix.instHMulOfFintypeOfMulOfAddCommMonoid.hMul                 (Matrix.instHMulOfFintypeOfMulOfAddCommMonoid.hMul W.conjTranspose U) W)               (Matrix.diagonal μ)))",
+      "MaximumMixedUnitaryRankChoiThree.unitaryEigenproj": "{d : Nat} → Matrix (Fin d) (Fin d) Complex → (Fin d → Complex) → Complex → Matrix (Fin d) (Fin d) Complex",
+      "MaximumMixedUnitaryRankChoiThree.unitaryEigenproj_conjTranspose": "∀ {d : Nat} (W : Matrix (Fin d) (Fin d) Complex) (μ : Fin d → Complex) (α : Complex),   Eq (MaximumMixedUnitaryRankChoiThree.unitaryEigenproj W μ α).conjTranspose     (MaximumMixedUnitaryRankChoiThree.unitaryEigenproj W μ α)",
+      "MaximumMixedUnitaryRankChoiThree.unitaryEigenproj_mul_self": "∀ {d : Nat} {W : Matrix (Fin d) (Fin d) Complex},   MaximumMixedUnitaryRankChoiThree.IsUnitary W →     ∀ (μ : Fin d → Complex) (α : Complex),       Eq         (Matrix.instHMulOfFintypeOfMulOfAddCommMonoid.hMul (MaximumMixedUnitaryRankChoiThree.unitaryEigenproj W μ α)           (MaximumMixedUnitaryRankChoiThree.unitaryEigenproj W μ α))         (MaximumMixedUnitaryRankChoiThree.unitaryEigenproj W μ α)",
+      "MaximumMixedUnitaryRankChoiThree.unitaryEigenproj_mul_of_ne": "∀ {d : Nat} {W : Matrix (Fin d) (Fin d) Complex},   MaximumMixedUnitaryRankChoiThree.IsUnitary W →     ∀ (μ : Fin d → Complex) {α β : Complex},       Ne α β →         Eq           (Matrix.instHMulOfFintypeOfMulOfAddCommMonoid.hMul (MaximumMixedUnitaryRankChoiThree.unitaryEigenproj W μ α)             (MaximumMixedUnitaryRankChoiThree.unitaryEigenproj W μ β))           0",
+      "MaximumMixedUnitaryRankChoiThree.mul_unitaryEigenproj": "∀ {d : Nat} {U W : Matrix (Fin d) (Fin d) Complex} {μ : Fin d → Complex},   MaximumMixedUnitaryRankChoiThree.IsUnitary W →     Eq         (Matrix.instHMulOfFintypeOfMulOfAddCommMonoid.hMul           (Matrix.instHMulOfFintypeOfMulOfAddCommMonoid.hMul W.conjTranspose U) W)         (Matrix.diagonal μ) →       ∀ (α : Complex),         Eq           (Matrix.instHMulOfFintypeOfMulOfAddCommMonoid.hMul U             (MaximumMixedUnitaryRankChoiThree.unitaryEigenproj W μ α))           (instHSMul.hSMul α (MaximumMixedUnitaryRankChoiThree.unitaryEigenproj W μ α))",
+      "MaximumMixedUnitaryRankChoiThree.unitaryEigenproj_mul": "∀ {d : Nat} {U W : Matrix (Fin d) (Fin d) Complex} {μ : Fin d → Complex},   MaximumMixedUnitaryRankChoiThree.IsUnitary W →     Eq         (Matrix.instHMulOfFintypeOfMulOfAddCommMonoid.hMul           (Matrix.instHMulOfFintypeOfMulOfAddCommMonoid.hMul W.conjTranspose U) W)         (Matrix.diagonal μ) →       ∀ (α : Complex),         Eq           (Matrix.instHMulOfFintypeOfMulOfAddCommMonoid.hMul (MaximumMixedUnitaryRankChoiThree.unitaryEigenproj W μ α)             U)           (instHSMul.hSMul α (MaximumMixedUnitaryRankChoiThree.unitaryEigenproj W μ α))",
+      "MaximumMixedUnitaryRankChoiThree.conjTranspose_mul_unitaryEigenproj": "∀ {d : Nat} {U W : Matrix (Fin d) (Fin d) Complex} {μ : Fin d → Complex},   MaximumMixedUnitaryRankChoiThree.IsUnitary W →     Eq         (Matrix.instHMulOfFintypeOfMulOfAddCommMonoid.hMul           (Matrix.instHMulOfFintypeOfMulOfAddCommMonoid.hMul W.conjTranspose U) W)         (Matrix.diagonal μ) →       ∀ (α : Complex),         Eq           (Matrix.instHMulOfFintypeOfMulOfAddCommMonoid.hMul U.conjTranspose             (MaximumMixedUnitaryRankChoiThree.unitaryEigenproj W μ α))           (instHSMul.hSMul (StarRing.toStarAddMonoid.star α) (MaximumMixedUnitaryRankChoiThree.unitaryEigenproj W μ α))",
+      "MaximumMixedUnitaryRankChoiThree.unitaryEigenproj_mul_conjTranspose": "∀ {d : Nat} {U W : Matrix (Fin d) (Fin d) Complex} {μ : Fin d → Complex},   MaximumMixedUnitaryRankChoiThree.IsUnitary W →     Eq         (Matrix.instHMulOfFintypeOfMulOfAddCommMonoid.hMul           (Matrix.instHMulOfFintypeOfMulOfAddCommMonoid.hMul W.conjTranspose U) W)         (Matrix.diagonal μ) →       ∀ (α : Complex),         Eq           (Matrix.instHMulOfFintypeOfMulOfAddCommMonoid.hMul (MaximumMixedUnitaryRankChoiThree.unitaryEigenproj W μ α)             U.conjTranspose)           (instHSMul.hSMul (StarRing.toStarAddMonoid.star α) (MaximumMixedUnitaryRankChoiThree.unitaryEigenproj W μ α))",
+      "MaximumMixedUnitaryRankChoiThree.sum_unitaryEigenproj": "∀ {d : Nat} [inst : DecidableEq Complex] {W : Matrix (Fin d) (Fin d) Complex},   MaximumMixedUnitaryRankChoiThree.IsUnitary W →     ∀ (μ : Fin d → Complex),       Eq ((Finset.image μ Finset.univ).sum fun α => MaximumMixedUnitaryRankChoiThree.unitaryEigenproj W μ α) 1",
+      "MaximumMixedUnitaryRankChoiThree.eq_sum_smul_unitaryEigenproj": "∀ {d : Nat} [inst : DecidableEq Complex] {U W : Matrix (Fin d) (Fin d) Complex} {μ : Fin d → Complex},   MaximumMixedUnitaryRankChoiThree.IsUnitary W →     Eq         (Matrix.instHMulOfFintypeOfMulOfAddCommMonoid.hMul           (Matrix.instHMulOfFintypeOfMulOfAddCommMonoid.hMul W.conjTranspose U) W)         (Matrix.diagonal μ) →       Eq U         ((Finset.image μ Finset.univ).sum fun α =>           instHSMul.hSMul α (MaximumMixedUnitaryRankChoiThree.unitaryEigenproj W μ α))",
+      "MaximumMixedUnitaryRankChoiThree.exists_unitary_eigenproj_decomp": "∀ {d : Nat} (U : Matrix (Fin d) (Fin d) Complex),   MaximumMixedUnitaryRankChoiThree.IsUnitary U →     Exists fun S =>       Exists fun P =>         And (∀ (α : Complex), SetLike.instMembership.mem S α → Eq (Complex.instNorm.norm α) 1)           (And (∀ (α : Complex), Eq (P α).conjTranspose (P α))             (And (∀ (α : Complex), Eq (Matrix.instHMulOfFintypeOfMulOfAddCommMonoid.hMul (P α) (P α)) (P α))               (And (∀ (α β : Complex), Ne α β → Eq (Matrix.instHMulOfFintypeOfMulOfAddCommMonoid.hMul (P α) (P β)) 0)                 (And                   (∀ (α : Complex),                     Eq (Matrix.instHMulOfFintypeOfMulOfAddCommMonoid.hMul U (P α)) (instHSMul.hSMul α (P α)))                   (And                     (∀ (α : Complex),                       Eq (Matrix.instHMulOfFintypeOfMulOfAddCommMonoid.hMul (P α) U) (instHSMul.hSMul α (P α)))                     (And                       (∀ (α : Complex),                         Eq (Matrix.instHMulOfFintypeOfMulOfAddCommMonoid.hMul U.conjTranspose (P α))                           (instHSMul.hSMul (StarRing.toStarAddMonoid.star α) (P α)))                       (And                         (∀ (α : Complex),                           Eq (Matrix.instHMulOfFintypeOfMulOfAddCommMonoid.hMul (P α) U.conjTranspose)                             (instHSMul.hSMul (StarRing.toStarAddMonoid.star α) (P α)))                         (And (Eq (S.sum fun α => P α) 1) (Eq U (S.sum fun α => instHSMul.hSMul α (P α)))))))))))"
+    },
+    "verify_axiom_queries_count": 78,
+    "trusted_definition_surface": [],
+    "custom_definition_count": 0,
+    "spec_comparator_checked": 17,
+    "spec_comparator_theorems_checked": 8,
+    "spec_comparator_definitions_checked": 9,
+    "spec_mismatches": []
+  },
+  "kernel_fidelity": {
+    "ok": true,
+    "errors": [],
+    "spec_module": "Challenge",
+    "statements": {
+      "MaximumMixedUnitaryRankChoiThree.mixed_unitary_rank_le_sq_sub_opSys_add_one": "∀ {d : ℕ} (Φ : Matrix (Fin d) (Fin d) ℂ → Matrix (Fin d) (Fin d) ℂ), MaximumMixedUnitaryRankChoiThree.IsMixedUnitaryChannel Φ → MaximumMixedUnitaryRankChoiThree.choiRank Φ ≤ MaximumMixedUnitaryRankChoiThree.operatorSystemDim Φ ∧ MaximumMixedUnitaryRankChoiThree.operatorSystemDim Φ ≤ MaximumMixedUnitaryRankChoiThree.choiRank Φ ^ 2 ∧ ∃ M ≤ MaximumMixedUnitaryRankChoiThree.choiRank Φ ^ 2 - MaximumMixedUnitaryRankChoiThree.operatorSystemDim Φ + 1, MaximumMixedUnitaryRankChoiThree.HasMixedUnitaryDecomp Φ M",
+      "MaximumMixedUnitaryRankChoiThree.choi_rank_three_opSys_dim_three": "∀ {d : ℕ} (Φ : Matrix (Fin d) (Fin d) ℂ → Matrix (Fin d) (Fin d) ℂ), MaximumMixedUnitaryRankChoiThree.IsMixedUnitaryChannel Φ → MaximumMixedUnitaryRankChoiThree.choiRank Φ = 3 → MaximumMixedUnitaryRankChoiThree.operatorSystemDim Φ = 3 → MaximumMixedUnitaryRankChoiThree.IsMixedUnitaryRank Φ 3",
+      "MaximumMixedUnitaryRankChoiThree.fenchel_bunt_path_connected": "∀ (n : ℕ), 1 ≤ n → ∀ (A : Set (Fin n → ℝ)), ∀ m ≤ n, ∀ (S : Fin m → Set (Fin n → ℝ)), (∀ (j : Fin m), S j ⊆ A) → (∀ (j : Fin m), IsPathConnected (S j)) → A ⊆ ⋃ (j : Fin m), S j → ∀ (M : ℕ) (w : Fin M → ℝ) (y : Fin M → Fin n → ℝ), (∀ (i : Fin M), 0 < w i) → ∑ i : Fin M, w i = 1 → (∀ (i : Fin M), y i ∈ A) → ∃ (K : ℕ) (w' : Fin K → ℝ) (y' : Fin K → Fin n → ℝ), K ≤ n ∧ (∀ (i : Fin K), 0 < w' i) ∧ ∑ i : Fin K, w' i = 1 ∧ (∀ (i : Fin K), y' i ∈ A) ∧ ∑ i : Fin K, w' i • y' i = ∑ i : Fin M, w i • y i",
+      "MaximumMixedUnitaryRankChoiThree.torus_modulus_locus_covered_by_five": "∀ (a b c : ℝ), 0 < a → 0 < b → 0 ≤ c → ∃ (m : ℕ) (S : Fin m → Set (ℂ × ℂ)), m ≤ 5 ∧ (∀ (j : Fin m), S j ⊆ {p : ℂ × ℂ | ‖p.1‖ = 1 ∧ ‖p.2‖ = 1 ∧ ‖↑a + ↑b * p.1 + ↑c * p.2‖ = 1}) ∧ (∀ (j : Fin m), IsPathConnected (S j)) ∧ {p : ℂ × ℂ | ‖p.1‖ = 1 ∧ ‖p.2‖ = 1 ∧ ‖↑a + ↑b * p.1 + ↑c * p.2‖ = 1} ⊆ ⋃ (j : Fin m), S j",
+      "MaximumMixedUnitaryRankChoiThree.choi_rank_three_opSys_dim_four_le_five": "∀ {d : ℕ} (Φ : Matrix (Fin d) (Fin d) ℂ → Matrix (Fin d) (Fin d) ℂ), MaximumMixedUnitaryRankChoiThree.IsMixedUnitaryChannel Φ → MaximumMixedUnitaryRankChoiThree.choiRank Φ = 3 → MaximumMixedUnitaryRankChoiThree.operatorSystemDim Φ = 4 → ∃ M ≤ 5, MaximumMixedUnitaryRankChoiThree.HasMixedUnitaryDecomp Φ M",
+      "MaximumMixedUnitaryRankChoiThree.choi_rank_three_mixed_unitary_rank_le_five": "∀ {d : ℕ} (Φ : Matrix (Fin d) (Fin d) ℂ → Matrix (Fin d) (Fin d) ℂ), MaximumMixedUnitaryRankChoiThree.IsMixedUnitaryChannel Φ → MaximumMixedUnitaryRankChoiThree.choiRank Φ = 3 → ∃ (N : ℕ), MaximumMixedUnitaryRankChoiThree.IsMixedUnitaryRank Φ N ∧ 3 ≤ N ∧ N ≤ 5",
+      "MaximumMixedUnitaryRankChoiThree.choi_rank_three_witness_rank_five": "∃ (Φ : Matrix (Fin 6) (Fin 6) ℂ → Matrix (Fin 6) (Fin 6) ℂ), MaximumMixedUnitaryRankChoiThree.IsMixedUnitaryChannel Φ ∧ MaximumMixedUnitaryRankChoiThree.choiRank Φ = 3 ∧ MaximumMixedUnitaryRankChoiThree.IsMixedUnitaryRank Φ 5",
+      "MaximumMixedUnitaryRankChoiThree.exact_maximum_mixed_unitary_rank_choi_three": "(∀ (d : ℕ) (Φ : Matrix (Fin d) (Fin d) ℂ → Matrix (Fin d) (Fin d) ℂ), MaximumMixedUnitaryRankChoiThree.IsMixedUnitaryChannel Φ → MaximumMixedUnitaryRankChoiThree.choiRank Φ = 3 → ∃ (N : ℕ), MaximumMixedUnitaryRankChoiThree.IsMixedUnitaryRank Φ N ∧ 3 ≤ N ∧ N ≤ 5) ∧ ∃ (d : ℕ) (Φ : Matrix (Fin d) (Fin d) ℂ → Matrix (Fin d) (Fin d) ℂ), MaximumMixedUnitaryRankChoiThree.IsMixedUnitaryChannel Φ ∧ MaximumMixedUnitaryRankChoiThree.choiRank Φ = 3 ∧ MaximumMixedUnitaryRankChoiThree.IsMixedUnitaryRank Φ 5"
+    },
+    "statement_sha256": {
+      "MaximumMixedUnitaryRankChoiThree.mixed_unitary_rank_le_sq_sub_opSys_add_one": "0a7671d8a47821962d1941f6c710a441db6be648839f76636c2f3c703e4e163d",
+      "MaximumMixedUnitaryRankChoiThree.choi_rank_three_opSys_dim_three": "49b304cb0b8f0b0afcea75425ac6c6b73cbb0772211923cd00f0bf9bfc06c763",
+      "MaximumMixedUnitaryRankChoiThree.fenchel_bunt_path_connected": "ab0bf4908ca9b08882e62623df5051bf42d07acf294560c89db27f83015e1659",
+      "MaximumMixedUnitaryRankChoiThree.torus_modulus_locus_covered_by_five": "68ef4f4480b7598f2eb299da372531111a229b13122deccc822183b53b1e8284",
+      "MaximumMixedUnitaryRankChoiThree.choi_rank_three_opSys_dim_four_le_five": "bdddc02212f4f450c40b4dc5d45dd9733c5a619ae1b59dbffa7979f9919b3bd2",
+      "MaximumMixedUnitaryRankChoiThree.choi_rank_three_mixed_unitary_rank_le_five": "c2d9d95d454e8065ebe24d7181606088a8424080b119a93d0ff59481d536ac8d",
+      "MaximumMixedUnitaryRankChoiThree.choi_rank_three_witness_rank_five": "cea2bed17a445e81b638136494889028ba3ce042e60a5a0b03358ef202ae04bc",
+      "MaximumMixedUnitaryRankChoiThree.exact_maximum_mixed_unitary_rank_choi_three": "e80dfe04d061caaf4c9237420cadb09a0abf98a4aa76f7940562f0c158c8bc3b"
+    },
+    "binders": {
+      "MaximumMixedUnitaryRankChoiThree.mixed_unitary_rank_le_sq_sub_opSys_add_one": 3,
+      "MaximumMixedUnitaryRankChoiThree.choi_rank_three_opSys_dim_three": 5,
+      "MaximumMixedUnitaryRankChoiThree.fenchel_bunt_path_connected": 15,
+      "MaximumMixedUnitaryRankChoiThree.torus_modulus_locus_covered_by_five": 6,
+      "MaximumMixedUnitaryRankChoiThree.choi_rank_three_opSys_dim_four_le_five": 5,
+      "MaximumMixedUnitaryRankChoiThree.choi_rank_three_mixed_unitary_rank_le_five": 4,
+      "MaximumMixedUnitaryRankChoiThree.choi_rank_three_witness_rank_five": 0,
+      "MaximumMixedUnitaryRankChoiThree.exact_maximum_mixed_unitary_rank_choi_three": 0
+    },
+    "witness_coverage": {
+      "MaximumMixedUnitaryRankChoiThree.mixed_unitary_rank_le_sq_sub_opSys_add_one": "required",
+      "MaximumMixedUnitaryRankChoiThree.choi_rank_three_opSys_dim_three": "required",
+      "MaximumMixedUnitaryRankChoiThree.fenchel_bunt_path_connected": "required",
+      "MaximumMixedUnitaryRankChoiThree.torus_modulus_locus_covered_by_five": "required",
+      "MaximumMixedUnitaryRankChoiThree.choi_rank_three_opSys_dim_four_le_five": "required",
+      "MaximumMixedUnitaryRankChoiThree.choi_rank_three_mixed_unitary_rank_le_five": "required",
+      "MaximumMixedUnitaryRankChoiThree.choi_rank_three_witness_rank_five": "inapplicable",
+      "MaximumMixedUnitaryRankChoiThree.exact_maximum_mixed_unitary_rank_choi_three": "inapplicable"
+    },
+    "nonvacuity": {
+      "MaximumMixedUnitaryRankChoiThree.mixed_unitary_rank_le_sq_sub_opSys_add_one": "∃ (d : ℕ) (Φ : Matrix (Fin d) (Fin d) ℂ → Matrix (Fin d) (Fin d) ℂ) (_ : MaximumMixedUnitaryRankChoiThree.IsMixedUnitaryChannel Φ), True",
+      "MaximumMixedUnitaryRankChoiThree.choi_rank_three_opSys_dim_three": "∃ (d : ℕ) (Φ : Matrix (Fin d) (Fin d) ℂ → Matrix (Fin d) (Fin d) ℂ) (_ : MaximumMixedUnitaryRankChoiThree.IsMixedUnitaryChannel Φ) (_ : MaximumMixedUnitaryRankChoiThree.choiRank Φ = 3) (_ : MaximumMixedUnitaryRankChoiThree.operatorSystemDim Φ = 3), True",
+      "MaximumMixedUnitaryRankChoiThree.fenchel_bunt_path_connected": "∃ (n : ℕ) (_ : 1 ≤ n) (A : Set (Fin n → ℝ)) (m : ℕ) (_ : m ≤ n) (S : Fin m → Set (Fin n → ℝ)) (_ : ∀ (j : Fin m), S j ⊆ A) (_ : ∀ (j : Fin m), IsPathConnected (S j)) (_ : A ⊆ ⋃ (j : Fin m), S j) (M : ℕ) (w : Fin M → ℝ) (y : Fin M → Fin n → ℝ) (_ : ∀ (i : Fin M), 0 < w i) (_ : ∑ i : Fin M, w i = 1) (_ : ∀ (i : Fin M), y i ∈ A), True",
+      "MaximumMixedUnitaryRankChoiThree.torus_modulus_locus_covered_by_five": "∃ (a : ℝ) (b : ℝ) (c : ℝ) (_ : 0 < a) (_ : 0 < b) (_ : 0 ≤ c), True",
+      "MaximumMixedUnitaryRankChoiThree.choi_rank_three_opSys_dim_four_le_five": "∃ (d : ℕ) (Φ : Matrix (Fin d) (Fin d) ℂ → Matrix (Fin d) (Fin d) ℂ) (_ : MaximumMixedUnitaryRankChoiThree.IsMixedUnitaryChannel Φ) (_ : MaximumMixedUnitaryRankChoiThree.choiRank Φ = 3) (_ : MaximumMixedUnitaryRankChoiThree.operatorSystemDim Φ = 4), True",
+      "MaximumMixedUnitaryRankChoiThree.choi_rank_three_mixed_unitary_rank_le_five": "∃ (d : ℕ) (Φ : Matrix (Fin d) (Fin d) ℂ → Matrix (Fin d) (Fin d) ℂ) (_ : MaximumMixedUnitaryRankChoiThree.IsMixedUnitaryChannel Φ) (_ : MaximumMixedUnitaryRankChoiThree.choiRank Φ = 3), True",
+      "MaximumMixedUnitaryRankChoiThree.choi_rank_three_witness_rank_five": "True",
+      "MaximumMixedUnitaryRankChoiThree.exact_maximum_mixed_unitary_rank_choi_three": "True"
+    },
+    "witnesses": {
+      "MaximumMixedUnitaryRankChoiThree.choi_rank_three_mixed_unitary_rank_le_five": [
+        "MaximumMixedUnitaryRankChoiThree.Sanity.choi_rank_three_mixed_unitary_rank_le_five_nonvacuous"
+      ],
+      "MaximumMixedUnitaryRankChoiThree.choi_rank_three_opSys_dim_four_le_five": [
+        "MaximumMixedUnitaryRankChoiThree.Sanity.choi_rank_three_opSys_dim_four_le_five_nonvacuous"
+      ],
+      "MaximumMixedUnitaryRankChoiThree.choi_rank_three_opSys_dim_three": [
+        "MaximumMixedUnitaryRankChoiThree.Sanity.choi_rank_three_opSys_dim_three_nonvacuous"
+      ],
+      "MaximumMixedUnitaryRankChoiThree.choi_rank_three_witness_rank_five": [],
+      "MaximumMixedUnitaryRankChoiThree.exact_maximum_mixed_unitary_rank_choi_three": [],
+      "MaximumMixedUnitaryRankChoiThree.fenchel_bunt_path_connected": [
+        "MaximumMixedUnitaryRankChoiThree.Sanity.fenchel_bunt_path_connected_nonvacuous"
+      ],
+      "MaximumMixedUnitaryRankChoiThree.mixed_unitary_rank_le_sq_sub_opSys_add_one": [
+        "MaximumMixedUnitaryRankChoiThree.Sanity.mixed_unitary_rank_le_sq_sub_opSys_add_one_nonvacuous"
+      ],
+      "MaximumMixedUnitaryRankChoiThree.torus_modulus_locus_covered_by_five": [
+        "MaximumMixedUnitaryRankChoiThree.Sanity.torus_modulus_locus_covered_by_five_nonvacuous"
+      ]
+    },
+    "surface": [
+      "MaximumMixedUnitaryRankChoiThree.HasMixedUnitaryDecomp",
+      "MaximumMixedUnitaryRankChoiThree.IsUnitary",
+      "MaximumMixedUnitaryRankChoiThree.operatorSystemDim",
+      "MaximumMixedUnitaryRankChoiThree.operatorSystem",
+      "MaximumMixedUnitaryRankChoiThree.krausSubspace",
+      "MaximumMixedUnitaryRankChoiThree.choiMatrix",
+      "MaximumMixedUnitaryRankChoiThree.choiRank",
+      "MaximumMixedUnitaryRankChoiThree.IsMixedUnitaryChannel",
+      "MaximumMixedUnitaryRankChoiThree.IsMixedUnitaryRank"
+    ],
+    "domain_model_surface": [
+      "MaximumMixedUnitaryRankChoiThree.HasMixedUnitaryDecomp",
+      "MaximumMixedUnitaryRankChoiThree.IsUnitary",
+      "MaximumMixedUnitaryRankChoiThree.operatorSystemDim",
+      "MaximumMixedUnitaryRankChoiThree.operatorSystem",
+      "MaximumMixedUnitaryRankChoiThree.krausSubspace",
+      "MaximumMixedUnitaryRankChoiThree.choiMatrix",
+      "MaximumMixedUnitaryRankChoiThree.choiRank",
+      "MaximumMixedUnitaryRankChoiThree.IsMixedUnitaryChannel",
+      "MaximumMixedUnitaryRankChoiThree.IsMixedUnitaryRank"
+    ],
+    "footguns": [
+      {
+        "file": "Challenge",
+        "line": null,
+        "kind": "nat_truncating_sub",
+        "declaration": "MaximumMixedUnitaryRankChoiThree.mixed_unitary_rank_le_sq_sub_opSys_add_one",
+        "details": [
+          "HSub.hSub at Nat"
+        ],
+        "source": "kernel"
+      }
+    ],
+    "orphan_instances": [],
+    "sanity_theorems": [
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [],
+        "name": "MaximumMixedUnitaryRankChoiThree.Sanity.torus_modulus_locus_covered_by_five_nonvacuous",
+        "statement": "∃ (a : ℝ) (b : ℝ) (c : ℝ) (_ : 0 < a) (_ : 0 < b) (_ : 0 ≤ c), True"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "MaximumMixedUnitaryRankChoiThree.choiRank"
+        ],
+        "name": "MaximumMixedUnitaryRankChoiThree.Sanity.choiRank_pos",
+        "statement": "MaximumMixedUnitaryRankChoiThree.choiRank id = 1"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "negative",
+        "constants": [
+          "MaximumMixedUnitaryRankChoiThree.operatorSystem"
+        ],
+        "name": "MaximumMixedUnitaryRankChoiThree.Sanity.operatorSystem_neg",
+        "statement": "1 ∉ MaximumMixedUnitaryRankChoiThree.operatorSystem fun (x : Matrix (Fin 1) (Fin 1) ℂ) => 0"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "MaximumMixedUnitaryRankChoiThree.choiMatrix"
+        ],
+        "name": "MaximumMixedUnitaryRankChoiThree.Sanity.choiMatrix_pos",
+        "statement": "MaximumMixedUnitaryRankChoiThree.choiMatrix id (0, 0) (0, 0) = 1"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [],
+        "name": "MaximumMixedUnitaryRankChoiThree.Sanity.fenchel_bunt_path_connected_nonvacuous",
+        "statement": "∃ (n : ℕ) (_ : 1 ≤ n) (A : Set (Fin n → ℝ)) (m : ℕ) (_ : m ≤ n) (S : Fin m → Set (Fin n → ℝ)) (_ : ∀ (j : Fin m), S j ⊆ A) (_ : ∀ (j : Fin m), IsPathConnected (S j)) (_ : A ⊆ ⋃ (j : Fin m), S j) (M : ℕ) (w : Fin M → ℝ) (y : Fin M → Fin n → ℝ) (_ : ∀ (i : Fin M), 0 < w i) (_ : ∑ i : Fin M, w i = 1) (_ : ∀ (i : Fin M), y i ∈ A), True"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "MaximumMixedUnitaryRankChoiThree.operatorSystemDim"
+        ],
+        "name": "MaximumMixedUnitaryRankChoiThree.Sanity.operatorSystemDim_pos",
+        "statement": "MaximumMixedUnitaryRankChoiThree.operatorSystemDim id = 1"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "MaximumMixedUnitaryRankChoiThree.IsMixedUnitaryChannel"
+        ],
+        "name": "MaximumMixedUnitaryRankChoiThree.Sanity.isMixedUnitaryChannel_pos",
+        "statement": "MaximumMixedUnitaryRankChoiThree.IsMixedUnitaryChannel id"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "MaximumMixedUnitaryRankChoiThree.IsMixedUnitaryRank"
+        ],
+        "name": "MaximumMixedUnitaryRankChoiThree.Sanity.isMixedUnitaryRank_pos",
+        "statement": "MaximumMixedUnitaryRankChoiThree.IsMixedUnitaryRank id 1"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "MaximumMixedUnitaryRankChoiThree.IsMixedUnitaryChannel",
+          "MaximumMixedUnitaryRankChoiThree.choiRank",
+          "MaximumMixedUnitaryRankChoiThree.operatorSystemDim"
+        ],
+        "name": "MaximumMixedUnitaryRankChoiThree.Sanity.choi_rank_three_opSys_dim_three_nonvacuous",
+        "statement": "∃ (d : ℕ) (Φ : Matrix (Fin d) (Fin d) ℂ → Matrix (Fin d) (Fin d) ℂ) (_ : MaximumMixedUnitaryRankChoiThree.IsMixedUnitaryChannel Φ) (_ : MaximumMixedUnitaryRankChoiThree.choiRank Φ = 3) (_ : MaximumMixedUnitaryRankChoiThree.operatorSystemDim Φ = 3), True"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "MaximumMixedUnitaryRankChoiThree.IsMixedUnitaryChannel",
+          "MaximumMixedUnitaryRankChoiThree.choiRank",
+          "MaximumMixedUnitaryRankChoiThree.operatorSystemDim"
+        ],
+        "name": "MaximumMixedUnitaryRankChoiThree.Sanity.choi_rank_three_opSys_dim_four_le_five_nonvacuous",
+        "statement": "∃ (d : ℕ) (Φ : Matrix (Fin d) (Fin d) ℂ → Matrix (Fin d) (Fin d) ℂ) (_ : MaximumMixedUnitaryRankChoiThree.IsMixedUnitaryChannel Φ) (_ : MaximumMixedUnitaryRankChoiThree.choiRank Φ = 3) (_ : MaximumMixedUnitaryRankChoiThree.operatorSystemDim Φ = 4), True"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "negative",
+        "constants": [
+          "MaximumMixedUnitaryRankChoiThree.choiRank"
+        ],
+        "name": "MaximumMixedUnitaryRankChoiThree.Sanity.choiRank_neg",
+        "statement": "(MaximumMixedUnitaryRankChoiThree.choiRank fun (x : Matrix (Fin 1) (Fin 1) ℂ) => 0) ≠ 1"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "negative",
+        "constants": [
+          "MaximumMixedUnitaryRankChoiThree.operatorSystemDim"
+        ],
+        "name": "MaximumMixedUnitaryRankChoiThree.Sanity.operatorSystemDim_neg",
+        "statement": "(MaximumMixedUnitaryRankChoiThree.operatorSystemDim fun (x : Matrix (Fin 1) (Fin 1) ℂ) => 0) ≠ 1"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "MaximumMixedUnitaryRankChoiThree.operatorSystem"
+        ],
+        "name": "MaximumMixedUnitaryRankChoiThree.Sanity.operatorSystem_pos",
+        "statement": "1 ∈ MaximumMixedUnitaryRankChoiThree.operatorSystem id"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "negative",
+        "constants": [
+          "MaximumMixedUnitaryRankChoiThree.choiMatrix"
+        ],
+        "name": "MaximumMixedUnitaryRankChoiThree.Sanity.choiMatrix_neg",
+        "statement": "MaximumMixedUnitaryRankChoiThree.choiMatrix (fun (x : Matrix (Fin 1) (Fin 1) ℂ) => 0) (0, 0) (0, 0) ≠ 1"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "MaximumMixedUnitaryRankChoiThree.krausSubspace"
+        ],
+        "name": "MaximumMixedUnitaryRankChoiThree.Sanity.krausSubspace_pos",
+        "statement": "1 ∈ MaximumMixedUnitaryRankChoiThree.krausSubspace id"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "MaximumMixedUnitaryRankChoiThree.IsMixedUnitaryChannel"
+        ],
+        "name": "MaximumMixedUnitaryRankChoiThree.Sanity.mixed_unitary_rank_le_sq_sub_opSys_add_one_nonvacuous",
+        "statement": "∃ (d : ℕ) (Φ : Matrix (Fin d) (Fin d) ℂ → Matrix (Fin d) (Fin d) ℂ) (_ : MaximumMixedUnitaryRankChoiThree.IsMixedUnitaryChannel Φ), True"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "negative",
+        "constants": [
+          "MaximumMixedUnitaryRankChoiThree.IsMixedUnitaryChannel"
+        ],
+        "name": "MaximumMixedUnitaryRankChoiThree.Sanity.isMixedUnitaryChannel_neg",
+        "statement": "¬MaximumMixedUnitaryRankChoiThree.IsMixedUnitaryChannel fun (x : Matrix (Fin 1) (Fin 1) ℂ) => 0"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "MaximumMixedUnitaryRankChoiThree.IsMixedUnitaryChannel",
+          "MaximumMixedUnitaryRankChoiThree.choiRank"
+        ],
+        "name": "MaximumMixedUnitaryRankChoiThree.Sanity.choi_rank_three_mixed_unitary_rank_le_five_nonvacuous",
+        "statement": "∃ (d : ℕ) (Φ : Matrix (Fin d) (Fin d) ℂ → Matrix (Fin d) (Fin d) ℂ) (_ : MaximumMixedUnitaryRankChoiThree.IsMixedUnitaryChannel Φ) (_ : MaximumMixedUnitaryRankChoiThree.choiRank Φ = 3), True"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "MaximumMixedUnitaryRankChoiThree.IsUnitary"
+        ],
+        "name": "MaximumMixedUnitaryRankChoiThree.Sanity.isUnitary_pos",
+        "statement": "MaximumMixedUnitaryRankChoiThree.IsUnitary 1"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "negative",
+        "constants": [
+          "MaximumMixedUnitaryRankChoiThree.HasMixedUnitaryDecomp"
+        ],
+        "name": "MaximumMixedUnitaryRankChoiThree.Sanity.hasMixedUnitaryDecomp_neg",
+        "statement": "¬MaximumMixedUnitaryRankChoiThree.HasMixedUnitaryDecomp id 0"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "negative",
+        "constants": [
+          "MaximumMixedUnitaryRankChoiThree.krausSubspace"
+        ],
+        "name": "MaximumMixedUnitaryRankChoiThree.Sanity.krausSubspace_neg",
+        "statement": "1 ∉ MaximumMixedUnitaryRankChoiThree.krausSubspace fun (x : Matrix (Fin 1) (Fin 1) ℂ) => 0"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "negative",
+        "constants": [
+          "MaximumMixedUnitaryRankChoiThree.IsUnitary"
+        ],
+        "name": "MaximumMixedUnitaryRankChoiThree.Sanity.isUnitary_neg",
+        "statement": "¬MaximumMixedUnitaryRankChoiThree.IsUnitary 0"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "MaximumMixedUnitaryRankChoiThree.HasMixedUnitaryDecomp"
+        ],
+        "name": "MaximumMixedUnitaryRankChoiThree.Sanity.hasMixedUnitaryDecomp_pos",
+        "statement": "MaximumMixedUnitaryRankChoiThree.HasMixedUnitaryDecomp id 1"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "negative",
+        "constants": [
+          "MaximumMixedUnitaryRankChoiThree.IsMixedUnitaryRank"
+        ],
+        "name": "MaximumMixedUnitaryRankChoiThree.Sanity.isMixedUnitaryRank_neg",
+        "statement": "¬MaximumMixedUnitaryRankChoiThree.IsMixedUnitaryRank id 0"
+      }
+    ],
+    "definition_tests": {
+      "affirmative": [
+        "MaximumMixedUnitaryRankChoiThree.Sanity.choiMatrix_pos",
+        "MaximumMixedUnitaryRankChoiThree.Sanity.choiRank_pos",
+        "MaximumMixedUnitaryRankChoiThree.Sanity.hasMixedUnitaryDecomp_pos",
+        "MaximumMixedUnitaryRankChoiThree.Sanity.isMixedUnitaryChannel_pos",
+        "MaximumMixedUnitaryRankChoiThree.Sanity.isMixedUnitaryRank_pos",
+        "MaximumMixedUnitaryRankChoiThree.Sanity.isUnitary_pos",
+        "MaximumMixedUnitaryRankChoiThree.Sanity.krausSubspace_pos",
+        "MaximumMixedUnitaryRankChoiThree.Sanity.operatorSystemDim_pos",
+        "MaximumMixedUnitaryRankChoiThree.Sanity.operatorSystem_pos"
+      ],
+      "negative": [
+        "MaximumMixedUnitaryRankChoiThree.Sanity.choiMatrix_neg",
+        "MaximumMixedUnitaryRankChoiThree.Sanity.choiRank_neg",
+        "MaximumMixedUnitaryRankChoiThree.Sanity.hasMixedUnitaryDecomp_neg",
+        "MaximumMixedUnitaryRankChoiThree.Sanity.isMixedUnitaryChannel_neg",
+        "MaximumMixedUnitaryRankChoiThree.Sanity.isMixedUnitaryRank_neg",
+        "MaximumMixedUnitaryRankChoiThree.Sanity.isUnitary_neg",
+        "MaximumMixedUnitaryRankChoiThree.Sanity.krausSubspace_neg",
+        "MaximumMixedUnitaryRankChoiThree.Sanity.operatorSystemDim_neg",
+        "MaximumMixedUnitaryRankChoiThree.Sanity.operatorSystem_neg"
+      ]
+    }
+  },
+  "reader_copy_rewrites": {
+    "lake-manifest.json": {
+      "source_sha256": "132aae51f967c878edccc61716c0089a3dbbdf8e573777e57c615f7a9b9b2de8",
+      "reader_sha256": "6cf5689a019b16b783c8d0ddbb1adac84fa4e8a2a3f7b622e30f47f2487861e9",
+      "reason": "manifest-name-sync"
+    }
+  }
+}
