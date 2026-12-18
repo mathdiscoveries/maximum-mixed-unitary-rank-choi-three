@@ -9,9 +9,10 @@ public import MaximumMixedUnitaryRankChoiThree
 /-!
 # Verification Entrypoint
 
-Runs `#check` and `#print axioms` on all 9 specification definitions, all 8 compared
-theorems, and all 61 public supporting declarations (78 public declarations total,
-100% public coverage, zero `sorry`, zero `native_decide`, standard axioms only).
+Runs `#check` and `#print axioms` on the 78 explicitly listed declarations imported by
+`Verify.lean` (9 specification definitions, 8 compared theorems, and 61 supporting
+declarations from the library; the 24 public declarations in `Sanity.lean` are checked
+separately; zero `sorry`, zero `native_decide`, standard axioms only).
 -/
 
 -- 9 specification definitions (Defs.lean / Challenge.lean)

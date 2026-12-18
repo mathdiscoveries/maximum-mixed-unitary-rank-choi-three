@@ -2,7 +2,7 @@
   "schema_version": 2,
   "target": "MaximumMixedUnitaryRankChoiThree",
   "spec_module": "Challenge",
-  "sources_sha256": "f4357e1748ab84fda97235c3aeb9772c01778c34f3ee1940301faf616294a9ce",
+  "sources_sha256": "a0ee2d5fdc4cafa3b9360bf42e87f365369c9a0f3dc70a2b5d83b23ba1e316a9",
   "verdict": "PASS",
   "blocking_reds": 0,
   "discipline": "physics",
