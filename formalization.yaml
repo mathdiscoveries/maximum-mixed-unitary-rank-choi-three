@@ -16,9 +16,9 @@ project:
     path-connected covering of the torus modulus locus |a + b z + c w| = 1 on
     T^2, the critical s = 4 upper bound N <= 5 across both noncommuting and
     commuting Kraus subspaces, the universal bound 3 <= N <= 5 across all
-    finite dimensions d, a self-contained d = 6 Schur channel witness of Choi
-    rank 3 with exact mixed-unitary rank 5, and the combined sharp theorem
-    N_max(3) = 5.
+    finite dimensions d, existence of a d = 6 channel of Choi rank 3 with exact
+    mixed-unitary rank 5 (proved by MUB Schur construction in LowerBound.lean),
+    and the sharp theorem N_max(3) = 5.
     https://mathdiscoveries.org/results/maximum-mixed-unitary-rank-choi-three
   authors:
     - "Tyler B. Hughes"
@@ -194,7 +194,7 @@ alignment:
       lean: "MaximumMixedUnitaryRankChoiThree.choi_rank_three_witness_rank_five"
       module: "Challenge"
       status: proved
-      note: "Self-contained unconditional witness on M_6(C): existence of a mixed-unitary channel of Choi rank 3 whose exact mixed-unitary rank is 5."
+      note: "Existence of a mixed-unitary channel on M_6(C) of Choi rank 3 whose exact mixed-unitary rank is 5 (proved in LowerBound.lean via a self-contained MUB Schur-channel construction)."
     - source: "C08 (Challenge.lean)"
       lean: "MaximumMixedUnitaryRankChoiThree.exact_maximum_mixed_unitary_rank_choi_three"
       module: "Challenge"

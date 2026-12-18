@@ -16,7 +16,7 @@ Pure-kernel Lean 4 (`v4.35.0` + Mathlib `v4.35.0`) formalization proving uncondi
 | `C04` | `MaximumMixedUnitaryRankChoiThree.torus_modulus_locus_covered_by_five` | Torus locus `{(z, w) ∈ 𝕋² : \|a + b z + c w\| = 1}` (`a, b > 0`, `c ≥ 0`) is covered by `≤ 5` path-connected subsets. | None |
 | `C05` | `MaximumMixedUnitaryRankChoiThree.choi_rank_three_opSys_dim_four_le_five` | Critical `s = 4` case: every Choi-rank-3 mixed-unitary channel with `s = 4` admits a decomposition of length `≤ 5`. | None |
 | `C06` | `MaximumMixedUnitaryRankChoiThree.choi_rank_three_mixed_unitary_rank_le_five` | Universal bound: every finite-dimensional mixed-unitary channel of Choi rank 3 has exact mixed-unitary rank `N` with `3 ≤ N ≤ 5`. | None |
-| `C07` | `MaximumMixedUnitaryRankChoiThree.choi_rank_three_witness_rank_five` | Self-contained `d = 6` MUB Schur-channel witness of Choi rank 3 with exact mixed-unitary rank 5. | None |
+| `C07` | `MaximumMixedUnitaryRankChoiThree.choi_rank_three_witness_rank_five` | Existence of a mixed-unitary channel on `M_6(ℂ)` (`d = 6`) of Choi rank 3 with exact mixed-unitary rank 5 (proved in `LowerBound.lean` via a self-contained MUB Schur-channel construction). | None |
 | `C08` | `MaximumMixedUnitaryRankChoiThree.exact_maximum_mixed_unitary_rank_choi_three` | Exact maximum `N_max(3) = 5` across all finite dimensions `d : ℕ`. | None |
 
 ## Module Map
@@ -32,7 +32,7 @@ Pure-kernel Lean 4 (`v4.35.0` + Mathlib `v4.35.0`) formalization proving uncondi
 - `MaximumMixedUnitaryRankChoiThree/OpSysDimThree.lean` — `s = 3` operator-system reduction (`C02`).
 - `MaximumMixedUnitaryRankChoiThree/OpSysDimFourNoncomm.lean` — Noncommuting `s = 4` involution analysis (`N ≤ 3`).
 - `MaximumMixedUnitaryRankChoiThree/OpSysDimFour.lean` — Commuting `s = 4` simultaneous-diagonalization + Fenchel–Bunt reduction (`C05`).
-- `MaximumMixedUnitaryRankChoiThree/LowerBound.lean` — Self-contained `d = 6` MUB Schur-channel witness (`C07`).
+- `MaximumMixedUnitaryRankChoiThree/LowerBound.lean` — Self-contained `d = 6` MUB Schur-channel construction proving the existence theorem `C07`.
 - `MaximumMixedUnitaryRankChoiThree/Main.lean` — Assembly of `C06` and `C08`.
 - `MaximumMixedUnitaryRankChoiThree/Verify.lean` — `#check` and `#print axioms` audit for 78 explicitly listed library declarations (9 specification definitions, 8 compared theorems, and 61 supporting declarations outside `Sanity.lean`).
 - `MaximumMixedUnitaryRankChoiThree/Sanity.lean` — 24 affirmative, negative, and non-vacuity witness theorems against `Challenge.lean`.
