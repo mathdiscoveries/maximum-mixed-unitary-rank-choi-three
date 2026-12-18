@@ -20,9 +20,11 @@ abstract: >-
   Quot.sound} only. Covers Girard et al.'s general bound N <= r^2 - s + 1
   (Theorem 3), exact rank N = 3 at s = 3 (Theorem 5 at r = 3), the
   Fenchel-Bunt convex-reduction theorem for at most n path-connected subsets
-  of R^n, a 5-piece path-connected covering of the torus modulus locus
-  |a + b z + c w| = 1 on T^2, the critical s = 4 bound N <= 5 across both
-  noncommuting and commuting Kraus subspaces, the universal bound 3 <= N <= 5
-  for every dimension d, and a self-contained d = 6 Schur channel witness of
-  Choi rank 3 with exact mixed-unitary rank 5. Generated and checked by AI
-  systems. No human mathematician has yet refereed the proof.
+  of R^n, a covering of the torus modulus locus |a + b z + c w| = 1 on T^2 by
+  at most five path-connected subsets, the critical s = 4 bound N <= 5 across
+  both noncommuting and commuting Kraus subspaces, the universal bound
+  3 <= N <= 5 for every dimension d, and existence of a d = 6 mixed-unitary
+  channel of Choi rank 3 with exact mixed-unitary rank 5 (proved in
+  LowerBound.lean via a self-contained MUB Schur-channel construction).
+  Generated and checked by AI systems. No human mathematician has yet refereed
+  the proof.
