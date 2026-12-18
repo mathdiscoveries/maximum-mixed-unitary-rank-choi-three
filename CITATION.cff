@@ -8,6 +8,7 @@ authors:
     orcid: "https://orcid.org/0000-0001-6221-9014"
 license: Apache-2.0
 url: "https://mathdiscoveries.org/results/maximum-mixed-unitary-rank-choi-three"
+repository-code: "https://github.com/mathdiscoveries/maximum-mixed-unitary-rank-choi-three"
 abstract: >-
   Pure-kernel Lean 4 (v4.35.0 + Mathlib v4.35.0) formalization proving
   unconditionally that the exact maximum mixed-unitary rank over all
