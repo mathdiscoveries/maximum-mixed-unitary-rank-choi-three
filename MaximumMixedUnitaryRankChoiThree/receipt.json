@@ -40,7 +40,7 @@
   "spec_file": "Challenge.lean",
   "sanity_file": "MaximumMixedUnitaryRankChoiThree/Sanity.lean",
   "source_files": 13,
-  "sources_sha256": "a0ee2d5fdc4cafa3b9360bf42e87f365369c9a0f3dc70a2b5d83b23ba1e316a9",
+  "sources_sha256": "5654c703f6f475727ea4a6bc317c7a4f105bacff074f62478790cc1dba7b43a3",
   "per_file_sha256": {
     "MaximumMixedUnitaryRankChoiThree.lean": "21e43b107709aaf67ab15fa6225e4cbac1d4f26ddc8902d855a15d8fde2bd41a",
     "MaximumMixedUnitaryRankChoiThree/ChannelBasics.lean": "71b1fc492b43d20b2ab7e7f5e143373b52918e4f2b0d32f9331858c1b4b336d6",
@@ -53,7 +53,7 @@
     "MaximumMixedUnitaryRankChoiThree/OpSysDimThree.lean": "485832a5840743cc08c6dc958fee23c27ae49a3c6fbc1aab60a172f9667d8e58",
     "MaximumMixedUnitaryRankChoiThree/Sanity.lean": "cc0e60cee28bed649d6b931e4436fc4d3f146678a1f09de37d2e52e3c928a41f",
     "MaximumMixedUnitaryRankChoiThree/SpectralTools.lean": "f8e12791072d8fb1b5f00c538a9d5b2bc2d4cd21524007af635da3bc0a5f5d60",
-    "MaximumMixedUnitaryRankChoiThree/TorusLocus.lean": "0844505afa1f9967316c65ad779513ba45820ec48684b46a473e22486ed9a4a2",
+    "MaximumMixedUnitaryRankChoiThree/TorusLocus.lean": "c93d5fb5b36dd7c98dc3dc442194678d999bd45f1c202d31742408f077042608",
     "MaximumMixedUnitaryRankChoiThree/Verify.lean": "c4740fec09cef9388a97a4c852c277ddf8fab87442f2c5d1fd25483e5806374c"
   },
   "inputs_sha256": {
@@ -68,7 +68,7 @@
     "MaximumMixedUnitaryRankChoiThree/OpSysDimFourNoncomm.lean": "d22210c3ec7e50b4ab337fb286411db260791772a68ccca6c07063d61cf9a872",
     "MaximumMixedUnitaryRankChoiThree/OpSysDimThree.lean": "485832a5840743cc08c6dc958fee23c27ae49a3c6fbc1aab60a172f9667d8e58",
     "MaximumMixedUnitaryRankChoiThree/SpectralTools.lean": "f8e12791072d8fb1b5f00c538a9d5b2bc2d4cd21524007af635da3bc0a5f5d60",
-    "MaximumMixedUnitaryRankChoiThree/TorusLocus.lean": "0844505afa1f9967316c65ad779513ba45820ec48684b46a473e22486ed9a4a2",
+    "MaximumMixedUnitaryRankChoiThree/TorusLocus.lean": "c93d5fb5b36dd7c98dc3dc442194678d999bd45f1c202d31742408f077042608",
     "lean-toolchain": "ca5f1f601d34c49079e38d7e7041eb0f2a9c227fbc1df0f404820069a052330c",
     "lake-manifest.json": "6cf5689a019b16b783c8d0ddbb1adac84fa4e8a2a3f7b622e30f47f2487861e9"
   },

@@ -214,6 +214,78 @@
       ]
     },
     {
+      "path": "MaximumMixedUnitaryRankChoiThree/TorusLocus.lean",
+      "source_sha256": "c93d5fb5b36dd7c98dc3dc442194678d999bd45f1c202d31742408f077042608",
+      "source_lines": 610,
+      "reader_sha256": "c93d5fb5b36dd7c98dc3dc442194678d999bd45f1c202d31742408f077042608",
+      "reader_lines": 610,
+      "summary": "Comments edited after the companion dossier was built; Lean code unchanged.",
+      "dossier_sha256": "0844505afa1f9967316c65ad779513ba45820ec48684b46a473e22486ed9a4a2",
+      "dossier_code_sha256": "b4d8d17141834a1e4a1815e686d127a7fe53b2cfe74b44640068ad4b6225265f",
+      "dossier_doc_slots": [
+        [
+          16,
+          false,
+          "mod_doc"
+        ],
+        [
+          21,
+          false,
+          "decl_doc"
+        ],
+        [
+          49,
+          false,
+          "decl_doc"
+        ],
+        [
+          55,
+          false,
+          "decl_doc"
+        ],
+        [
+          68,
+          false,
+          "decl_doc"
+        ],
+        [
+          80,
+          false,
+          "decl_doc"
+        ],
+        [
+          110,
+          false,
+          "decl_doc"
+        ],
+        [
+          115,
+          false,
+          "decl_doc"
+        ],
+        [
+          216,
+          false,
+          "decl_doc"
+        ],
+        [
+          285,
+          false,
+          "decl_doc"
+        ],
+        [
+          295,
+          false,
+          "decl_doc"
+        ],
+        [
+          522,
+          false,
+          "decl_doc"
+        ]
+      ]
+    },
+    {
       "path": "MaximumMixedUnitaryRankChoiThree/Verify.lean",
       "source_sha256": "c4740fec09cef9388a97a4c852c277ddf8fab87442f2c5d1fd25483e5806374c",
       "source_lines": 256,
@@ -234,23 +306,23 @@
       "path": "MaximumMixedUnitaryRankChoiThree/fidelity.json",
       "source_sha256": "a81909cd4f0c109ca60759f09d2a73df7eb906cf1483287fa0560a4c81c8a50a",
       "source_lines": 264,
-      "reader_sha256": "7b289e654cfe63775fb6a8294504295b79cc59ebb1ee2ff0516dff3877960cbd",
+      "reader_sha256": "da1b8a8401ad70152ebf27d9c649e89e313bce0b8640cc0eb8b2bf0a313e9ccc",
       "reader_lines": 205,
       "summary": "standalone reader metadata export; shipped source digests recomputed"
     },
     {
       "path": "MaximumMixedUnitaryRankChoiThree/receipt.json",
-      "source_sha256": "1173b6149f7568413af2b5d2cc1527d4c92f4f7549a3d6d25318016791ce15e0",
-      "source_lines": 1564,
-      "reader_sha256": "7bda4b8c0ee1a992086d0b59643fb83ccac431bc427cd6ee825584821d9b318f",
+      "source_sha256": "a5472a9b1f3624321335eec5c88fea8d0e3713eb6ef215cd7c13bd0c8ca081f6",
+      "source_lines": 1565,
+      "reader_sha256": "92f7e2541ada9d2e1f6562f3c36c0de046cd86c8ff78ee8fb9fb383c6bd05daa",
       "reader_lines": 1431,
       "summary": "standalone reader metadata export; shipped source digests recomputed"
     },
     {
       "path": "README.md",
-      "source_sha256": "6cf6629db4ea45992b2f6f167422db3244c3470cc80c939817789b30614baaa6",
+      "source_sha256": "f0825eb9e90266460f127edbc3cbfed45675bac4674be834d9d3237533769731",
       "source_lines": 56,
-      "reader_sha256": "6f961672113bd4a6c28306ff72e8ce22166f0947915efeeff88be166d62217fd",
+      "reader_sha256": "55a74d54e5235939c759db46cc79d02b76b07219b6a960af7e34b86b2f17f2de",
       "reader_lines": 58,
       "summary": "reader checksum note added"
     },

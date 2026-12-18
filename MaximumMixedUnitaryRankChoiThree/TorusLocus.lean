@@ -26,7 +26,7 @@ public import Mathlib.Topology.Connected.PathConnected
 Proves Theorem 4 (`torus_modulus_locus_covered_by_five`): for all real parameters
 `a > 0`, `b > 0`, `c ≥ 0`, the locus
 `{(z, w) ∈ ℂ × ℂ : ‖z‖ = 1 ∧ ‖w‖ = 1 ∧ ‖a + b z + c w‖ = 1}`
-is covered by at most `5` (in fact at most `4`) path-connected subsets contained in the locus.
+is covered by at most `5` path-connected subsets contained in the locus (constructed internally via a `4`-piece cover inside the proof).
 -/
 
 @[expose] public section

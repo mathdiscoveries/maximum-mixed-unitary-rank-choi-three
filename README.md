@@ -50,7 +50,7 @@ Pure-kernel Lean 4 (`v4.35.0` + Mathlib `v4.35.0`) formalization proving uncondi
 ## Build & Verify
 
 ```sh
-lake build MaximumMixedUnitaryRankChoiThree Solution
+lake build Challenge MaximumMixedUnitaryRankChoiThree Solution
 lake env lean MaximumMixedUnitaryRankChoiThree/Verify.lean
 lake env lean MaximumMixedUnitaryRankChoiThree/Sanity.lean
 ```
