@@ -1,0 +1,122 @@
+{
+  "checks": [
+    {
+      "detail": "",
+      "name": "p3_unimodular_36_entries",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "p3_witness_choi_rank_3",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "p3_witness_opsys_dim_5",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "p3_atom_span_dim_5",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "p3_min_atom_support_on_6_atoms_eq_5",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "edge_cases_all_le_5_pieces",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "random_torus_1500_ok",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "noncomm_s4_50_ok",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "instant_witness_box_ok",
+      "ok": true
+    }
+  ],
+  "input_params": [
+    {
+      "key": "noncommTrials",
+      "note": "input_param: random noncommuting s = 4 involution channel trace checks",
+      "raw": "50"
+    },
+    {
+      "key": "torusRandTrials",
+      "note": "input_param: seeded random (a, b, c) trials passing <= 5-piece cover",
+      "raw": "1500"
+    }
+  ],
+  "schema": "paper-numbers-v1",
+  "tables": {
+    "choiThreeStratRows": "$3$ & $9-3=6$ & $3$ & Exact (Prop.~\\ref{prop:girard5}) \\\\\n$4$ (norm., nc.) & $9-4=5$ & $\\le 3$ & Theorem~\\ref{thm:s4} \\\\\n$4$ (norm., c.) & $9-4=5$ & $\\le 5$ & Theorem~\\ref{thm:s4} \\\\\n$5$ & $9-5=4$ & $\\le 5$ & Sharp (Props.~\\ref{prop:girard3}, \\ref{prop:witness}) \\\\\n$6$ & $9-6=3$ & $\\le 4$ & Prop.~\\ref{prop:girard3} \\\\\n$7$ & $9-7=2$ & $\\le 3$ & Prop.~\\ref{prop:girard3} \\\\\n$8$ & $9-8=1$ & $\\le 2$ & Void ($N \\ge 3$) \\\\\n$9$ & $9-9=0$ & $\\le 1$ & Void ($N \\ge 3$) \\\\",
+    "rankWindowRows": "$1$ & $1$ & --- & $1$ & Trivial (single unitary) \\\\\n$2$ & $3$ & $2$ & $2$ & Girard et al.\\ Cor.~6 \\\\\n$3$ & $7$ & $6$ & $\\mathbf{5}$ & Exact (Theorem~\\ref{thm:main}) \\\\\n$4$ & $13$ & $12$ & $[6,\\, 12]$ & Open (Girard--He) \\\\\n$5$ & $21$ & $20$ & $[8,\\, 20]$ & Open (Girard--He) \\\\"
+  },
+  "values": {
+    "noncommTrials": {
+      "auxiliary": false,
+      "key": "noncommTrials",
+      "note": "input_param: random noncommuting s = 4 involution channel trace checks",
+      "ratio": null,
+      "raw": "50",
+      "tex": "50",
+      "word": "fifty"
+    },
+    "p3AtomEntriesCount": {
+      "auxiliary": false,
+      "key": "p3AtomEntriesCount",
+      "note": "6 MUB atoms x 6 entries verified unimodular in Q(i, omega)",
+      "ratio": null,
+      "raw": "36",
+      "tex": "36",
+      "word": "thirty-six"
+    },
+    "p3FourSubsetCount": {
+      "auxiliary": false,
+      "key": "p3FourSubsetCount",
+      "note": "C(6, 4) four-atom subsets verified infeasible for w*",
+      "ratio": null,
+      "raw": "15",
+      "tex": "15",
+      "word": "fifteen"
+    },
+    "torusEdgeCaseCount": {
+      "auxiliary": false,
+      "key": "torusEdgeCaseCount",
+      "note": "Adversarial boundary/degenerate (a, b, c) regimes checked",
+      "ratio": null,
+      "raw": "17",
+      "tex": "17",
+      "word": "seventeen"
+    },
+    "torusEdgeMaxPieces": {
+      "auxiliary": false,
+      "key": "torusEdgeMaxPieces",
+      "note": "Maximum covering pieces observed across 17 edge cases",
+      "ratio": null,
+      "raw": "5",
+      "tex": "5",
+      "word": "five"
+    },
+    "torusRandTrials": {
+      "auxiliary": false,
+      "key": "torusRandTrials",
+      "note": "input_param: seeded random (a, b, c) trials passing <= 5-piece cover",
+      "ratio": null,
+      "raw": "1500",
+      "tex": "1500",
+      "word": "one thousand five hundred"
+    }
+  }
+}
