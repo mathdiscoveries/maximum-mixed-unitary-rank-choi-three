@@ -61,7 +61,7 @@
   "schema": "paper-numbers-v1",
   "tables": {
     "choiThreeStratRows": "$3$ & $9-3=6$ & $3$ & Exact (Prop.~\\ref{prop:girard5}) \\\\\n$4$ (norm., nc.) & $9-4=5$ & $\\le 3$ & Theorem~\\ref{thm:s4} \\\\\n$4$ (norm., c.) & $9-4=5$ & $\\le 5$ & Theorem~\\ref{thm:s4} \\\\\n$5$ & $9-5=4$ & $\\le 5$ & Sharp (Props.~\\ref{prop:girard3}, \\ref{prop:witness}) \\\\\n$6$ & $9-6=3$ & $\\le 4$ & Prop.~\\ref{prop:girard3} \\\\\n$7$ & $9-7=2$ & $\\le 3$ & Prop.~\\ref{prop:girard3} \\\\\n$8$ & $9-8=1$ & $\\le 2$ & Void ($N \\ge 3$) \\\\\n$9$ & $9-9=0$ & $\\le 1$ & Void ($N \\ge 3$) \\\\",
-    "rankWindowRows": "$1$ & $1$ & --- & $1$ & Trivial (single unitary) \\\\\n$2$ & $3$ & $2$ & $2$ & Girard et al.\\ Cor.~6 \\\\\n$3$ & $7$ & $6$ & $\\mathbf{5}$ & Exact (Theorem~\\ref{thm:main}) \\\\\n$4$ & $13$ & $12$ & $[6,\\, 12]$ & Open (Girard--He) \\\\\n$5$ & $21$ & $20$ & $[8,\\, 20]$ & Open (Girard--He) \\\\"
+    "rankWindowRows": "$1$ & $1$ & --- & $1$ & Trivial (single unitary) \\\\\n$2$ & $3$ & $2$ & $2$ & Girard et al.\\ Cor.~6 \\\\\n$3$ & $7$ & $6$ & $\\mathbf{5}$ & Exact (Theorem~\\ref{thm:main}) \\\\\n$4$ & $13$ & $12$ & $[6,\\, 12]$ & No exact value known to us \\\\\n$5$ & $21$ & $20$ & $[8,\\, 20]$ & No exact value known to us \\\\"
   },
   "values": {
     "noncommTrials": {

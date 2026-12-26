@@ -403,7 +403,7 @@ def main() -> None:
         else:
             lb = 2 * r - 2
             nmax = f"[{lb},\\, {r * r - r}]"
-            status = "Open (Girard--He)"
+            status = "No exact value known to us"
         rank_rows.append(f"${r}$ & ${girard_ub}$ & {he_cell} & ${nmax}$ & {status} \\\\")
     e.emit_table("rankWindowRows", "\n".join(rank_rows))
 
