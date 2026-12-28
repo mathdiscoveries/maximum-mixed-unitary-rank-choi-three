@@ -94,7 +94,7 @@
     "torusEdgeCaseCount": {
       "auxiliary": false,
       "key": "torusEdgeCaseCount",
-      "note": "Adversarial boundary/degenerate (a, b, c) regimes checked",
+      "note": "Fixed (a, b, c) test cases checked, including boundary, degenerate and empty cases",
       "ratio": null,
       "raw": "17",
       "tex": "17",
@@ -103,7 +103,7 @@
     "torusEdgeMaxPieces": {
       "auxiliary": false,
       "key": "torusEdgeMaxPieces",
-      "note": "Maximum covering pieces observed across 17 edge cases",
+      "note": "Maximum covering pieces observed across the 17 fixed test cases",
       "ratio": null,
       "raw": "5",
       "tex": "5",

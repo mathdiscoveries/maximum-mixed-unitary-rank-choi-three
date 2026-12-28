@@ -9,7 +9,7 @@ Runs without reading any manuscript source. Performs two layers of verification:
    - exact equality with the 5-term decomposition (1/5, 3/10, 3/10, 0, 1/10, 1/10),
    - exact non-existence of any 4-term decomposition supported on the 6 MUB atoms.
 2. Sampled numerical consistency checks of the s = 4 proof mechanisms:
-   - 17 adversarial edge cases for the torus locus |a + b z + c w| = 1,
+   - 17 fixed test cases (boundary, degenerate, empty and ordinary) for the torus locus |a + b z + c w| = 1,
    - 1,500 deterministic random (a, b, c) triples verifying the <= 5 path-connected cover,
    - 50 random noncommuting s = 4 real coordinate moments verifying Tr(G M) = 1.
 3. Exact stratification table for Choi rank r = 3 across s in {3, ..., 9} and rank-window
@@ -296,7 +296,7 @@ def main() -> None:
     e.emit("p3AtomEntriesCount", unimod_count, note="6 MUB atoms x 6 entries verified unimodular in Q(i, omega)")
     e.emit("p3FourSubsetCount", four_subset_count, note="C(6, 4) four-atom subsets verified infeasible for w*")
 
-    # 2. Adversarial edge cases for the torus modulus locus
+    # 2. Fixed test cases for the torus modulus locus
     edge_cases = [
         (1.0, 1.0, 1.0),
         (0.5, 0.5, 1.0),
@@ -323,8 +323,8 @@ def main() -> None:
         edge_max_pieces = max(edge_max_pieces, pieces)
         edge_max_err = max(edge_max_err, err)
     e.check("edge_cases_all_le_5_pieces", edge_max_pieces <= 5 and edge_max_err < 1e-11)
-    e.emit("torusEdgeCaseCount", len(edge_cases), note="Adversarial boundary/degenerate (a, b, c) regimes checked")
-    e.emit("torusEdgeMaxPieces", edge_max_pieces, note="Maximum covering pieces observed across 17 edge cases")
+    e.emit("torusEdgeCaseCount", len(edge_cases), note="Fixed (a, b, c) test cases checked, including boundary, degenerate and empty cases")
+    e.emit("torusEdgeMaxPieces", edge_max_pieces, note="Maximum covering pieces observed across the 17 fixed test cases")
 
     # 3. Deterministic random stress test (1,500 trials)
     rng = random.Random(20261217)
