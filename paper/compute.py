@@ -10,7 +10,7 @@ Runs without reading any manuscript source. Performs two layers of verification:
    - exact non-existence of any 4-term decomposition supported on the 6 MUB atoms.
 2. Sampled numerical consistency checks of the s = 4 proof mechanisms:
    - 17 fixed test cases (boundary, degenerate, empty and ordinary) for the torus locus |a + b z + c w| = 1,
-   - 1,500 deterministic random (a, b, c) triples verifying the <= 5 path-connected cover,
+   - 1,500 seeded random (a, b, c) triples checking the reported piece count and sampled forward residuals,
    - 50 random noncommuting s = 4 real coordinate moments verifying Tr(G M) = 1.
 3. Exact stratification table for Choi rank r = 3 across s in {3, ..., 9} and rank-window
    comparison across r in {1, ..., 5}.
