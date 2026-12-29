@@ -144,7 +144,7 @@ private lemma isPathConnected_range_real {X : Type*} [TopologicalSpace X]
   rw [← Set.image_univ]
   exact (convex_univ.isPathConnected Set.univ_nonempty).image hf
 
-/-- Case 1: `c = 0`. The locus is either empty or the union of two circles. -/
+/-- Case 1: `c = 0`. The locus is empty or a union of at most two circles. -/
 private lemma torusLocus_case_c_zero {a b : ℝ} (ha : 0 < a) (hb : 0 < b) :
     ∃ (m : ℕ) (S : Fin m → Set (ℂ × ℂ)),
       m ≤ 5 ∧

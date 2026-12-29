@@ -1,205 +1,226 @@
 {
   "schema_version": 2,
-  "target": "MaximumMixedUnitaryRankChoiThree",
-  "spec_module": "Challenge",
-  "sources_sha256": "5654c703f6f475727ea4a6bc317c7a4f105bacff074f62478790cc1dba7b43a3",
-  "verdict": "PASS",
-  "blocking_reds": 0,
   "discipline": "physics",
+  "sources_sha256": "7a5b41f92c96b76d43dbd9200a9dbb74de85dc7d06ba45e2b548b2799027e7a3",
   "scope": {
     "axiom_reports": 78,
     "specification_definitions": 9,
     "compared_theorems": 8,
     "supporting": 61,
-    "note": "Static query inventory only. Verify.lean contains 78 distinct adjacent pairs. Kernel output and completeness against omitted library files require the full project."
+    "note": "axiom_reports counts the standalone #print axioms queries in Verify.lean, not all declarations. Some helpers have no standalone query."
   },
-  "open_problems": [],
-  "external_hypotheses": [],
   "claims": [
     {
+      "id": "C01",
       "claim_id": "C01",
-      "lean_theorem": "MaximumMixedUnitaryRankChoiThree.mixed_unitary_rank_le_sq_sub_opSys_add_one",
+      "is_main": false,
       "informal_statement": "For every finite dimension `d : ℕ` and every mixed-unitary channel `Φ : M_d(ℂ) → M_d(ℂ)` with Choi rank `r = choiRank Φ` and operator-system dimension `s = operatorSystemDim Φ`, one has `r ≤ s ≤ r^2`, and `Φ` admits a mixed-unitary decomposition of length `M ≤ r^2 - s + 1`.",
+      "lean_theorem": "MaximumMixedUnitaryRankChoiThree.mixed_unitary_rank_le_sq_sub_opSys_add_one",
       "lean_statement_sha256": "0a7671d8a47821962d1941f6c710a441db6be648839f76636c2f3c703e4e163d",
       "fidelity": "exact",
       "counts_as_lean": true,
-      "is_main": true,
+      "justification": "Lean quantifies over every natural d and every mixed-unitary Φ. It proves both r ≤ s and s ≤ r² and supplies a feasible length M ≤ (r² − s) + 1. The proof covers d = 0 separately. Girard et al., Theorem 3, is credited in the docstring and proved here without a citation premise.",
+      "witness_coverage": "required",
       "nonvacuous_witness": "MaximumMixedUnitaryRankChoiThree.Sanity.mixed_unitary_rank_le_sq_sub_opSys_add_one_nonvacuous"
     },
     {
+      "id": "C02",
       "claim_id": "C02",
-      "lean_theorem": "MaximumMixedUnitaryRankChoiThree.choi_rank_three_opSys_dim_three",
+      "is_main": false,
       "informal_statement": "For every finite dimension `d : ℕ` and every mixed-unitary channel `Φ : M_d(ℂ) → M_d(ℂ)` with `choiRank Φ = 3` and `operatorSystemDim Φ = 3`, the exact mixed-unitary rank of `Φ` is `3` (`IsMixedUnitaryRank Φ 3`).",
+      "lean_theorem": "MaximumMixedUnitaryRankChoiThree.choi_rank_three_opSys_dim_three",
       "lean_statement_sha256": "49b304cb0b8f0b0afcea75425ac6c6b73cbb0772211923cd00f0bf9bfc06c763",
       "fidelity": "exact",
       "counts_as_lean": true,
-      "is_main": true,
+      "justification": "The hypotheses impose precisely channel membership, r = 3 and s = 3. IsMixedUnitaryRank Φ 3 gives a decomposition of length three and 3 ≤ M for every feasible M. The proof derives commutation after normalization and proves the stated case of Girard et al., Theorem 5, without a citation premise.",
+      "witness_coverage": "required",
       "nonvacuous_witness": "MaximumMixedUnitaryRankChoiThree.Sanity.choi_rank_three_opSys_dim_three_nonvacuous"
     },
     {
+      "id": "C03",
       "claim_id": "C03",
-      "lean_theorem": "MaximumMixedUnitaryRankChoiThree.fenchel_bunt_path_connected",
+      "is_main": false,
       "informal_statement": "For every `n ≥ 1`, every subset `A ⊆ (Fin n → ℝ)` covered by `m ≤ n` path-connected subsets `S j ⊆ A`, and every finite strictly positive convex combination `∑_{i : Fin M} w_i y_i` of points `y_i ∈ A`, there exist `K ≤ n`, strictly positive weights `w' : Fin K → ℝ` summing to `1`, and points `y' : Fin K → (Fin n → ℝ)` in `A` such that `∑ i, w'_i y'_i = ∑ i, w_i y_i`.",
+      "lean_theorem": "MaximumMixedUnitaryRankChoiThree.fenchel_bunt_path_connected",
       "lean_statement_sha256": "ab0bf4908ca9b08882e62623df5051bf42d07acf294560c89db27f83015e1659",
       "fidelity": "exact",
       "counts_as_lean": true,
-      "is_main": true,
+      "justification": "For n ≥ 1 the pieces lie in A, are path-connected and cover A, with m ≤ n. Lean takes any finite positive normalized combination in A and returns K ≤ n points in A with positive normalized weights and the same vector sum. The new points can be chosen anywhere in A.",
+      "witness_coverage": "required",
       "nonvacuous_witness": "MaximumMixedUnitaryRankChoiThree.Sanity.fenchel_bunt_path_connected_nonvacuous"
     },
     {
+      "id": "C04",
       "claim_id": "C04",
-      "lean_theorem": "MaximumMixedUnitaryRankChoiThree.torus_modulus_locus_covered_by_five",
+      "is_main": false,
       "informal_statement": "For all real parameters `a > 0`, `b > 0`, and `c ≥ 0`, the torus locus `L(a, b, c) = { (z, w) ∈ ℂ × ℂ : ‖z‖ = 1 ∧ ‖w‖ = 1 ∧ ‖a + b z + c w‖ = 1 }` is covered by `m ≤ 5` path-connected subsets `S j ⊆ L(a, b, c)`.",
+      "lean_theorem": "MaximumMixedUnitaryRankChoiThree.torus_modulus_locus_covered_by_five",
       "lean_statement_sha256": "68ef4f4480b7598f2eb299da372531111a229b13122deccc822183b53b1e8284",
       "fidelity": "exact",
       "counts_as_lean": true,
-      "is_main": true,
+      "justification": "Lean imposes a > 0, b > 0 and c ≥ 0 on real parameters and uses all three norm equations in both containments. The family has at most five path-connected members. It may be empty for an empty locus, and the proof includes c = 0.",
+      "witness_coverage": "required",
       "nonvacuous_witness": "MaximumMixedUnitaryRankChoiThree.Sanity.torus_modulus_locus_covered_by_five_nonvacuous"
     },
     {
+      "id": "C05",
       "claim_id": "C05",
-      "lean_theorem": "MaximumMixedUnitaryRankChoiThree.choi_rank_three_opSys_dim_four_le_five",
+      "is_main": false,
       "informal_statement": "For every finite dimension `d : ℕ` and every mixed-unitary channel `Φ : M_d(ℂ) → M_d(ℂ)` with `choiRank Φ = 3` and `operatorSystemDim Φ = 4`, `Φ` admits a mixed-unitary decomposition of length `M ≤ 5`.",
+      "lean_theorem": "MaximumMixedUnitaryRankChoiThree.choi_rank_three_opSys_dim_four_le_five",
       "lean_statement_sha256": "bdddc02212f4f450c40b4dc5d45dd9733c5a619ae1b59dbffa7979f9919b3bd2",
       "fidelity": "exact",
       "counts_as_lean": true,
-      "is_main": true,
+      "justification": "For every mixed-unitary Φ with r = 3 and s = 4, the output is a feasible length M ≤ 5. The proof handles both commuting and noncommuting cases and transports the decomposition back to Φ. It imposes no diagonal or spectral hypothesis on Φ.",
+      "witness_coverage": "required",
       "nonvacuous_witness": "MaximumMixedUnitaryRankChoiThree.Sanity.choi_rank_three_opSys_dim_four_le_five_nonvacuous"
     },
     {
+      "id": "C06",
       "claim_id": "C06",
-      "lean_theorem": "MaximumMixedUnitaryRankChoiThree.choi_rank_three_mixed_unitary_rank_le_five",
+      "is_main": false,
       "informal_statement": "For every finite dimension `d : ℕ` and every mixed-unitary channel `Φ : M_d(ℂ) → M_d(ℂ)` with `choiRank Φ = 3`, there exists `N : ℕ` such that `IsMixedUnitaryRank Φ N`, `3 ≤ N`, and `N ≤ 5`.",
+      "lean_theorem": "MaximumMixedUnitaryRankChoiThree.choi_rank_three_mixed_unitary_rank_le_five",
       "lean_statement_sha256": "c2d9d95d454e8065ebe24d7181606088a8424080b119a93d0ff59481d536ac8d",
       "fidelity": "exact",
       "counts_as_lean": true,
-      "is_main": true,
+      "justification": "For an arbitrary mixed-unitary channel of Choi rank three, Lean obtains a least feasible N. The Choi rank bounds N below, and the split into s = 3, s = 4 and s ≥ 5 bounds it above by five. Both inequalities hold for that same N.",
+      "witness_coverage": "required",
       "nonvacuous_witness": "MaximumMixedUnitaryRankChoiThree.Sanity.choi_rank_three_mixed_unitary_rank_le_five_nonvacuous"
     },
     {
+      "id": "C07",
       "claim_id": "C07",
-      "lean_theorem": "MaximumMixedUnitaryRankChoiThree.choi_rank_three_witness_rank_five",
+      "is_main": false,
       "informal_statement": "There exists a mixed-unitary channel `Φ : M_6(ℂ) → M_6(ℂ)` with `choiRank Φ = 3` and exact mixed-unitary rank `5` (`IsMixedUnitaryRank Φ 5`).",
+      "lean_theorem": "MaximumMixedUnitaryRankChoiThree.choi_rank_three_witness_rank_five",
       "lean_statement_sha256": "cea2bed17a445e81b638136494889028ba3ce042e60a5a0b03358ef202ae04bc",
       "fidelity": "exact",
       "counts_as_lean": true,
-      "is_main": true,
-      "nonvacuous_witness": null
+      "justification": "The witness is the Schur map hadamard witnessB3 on complex 6 × 6 matrices. Its Choi rank is three. The proof gives a five-term mixture and proves 5 ≤ M for every mixed-unitary decomposition of that map, including repetitions.",
+      "witness_coverage": "inapplicable"
     },
     {
+      "id": "C08",
       "claim_id": "C08",
-      "lean_theorem": "MaximumMixedUnitaryRankChoiThree.exact_maximum_mixed_unitary_rank_choi_three",
+      "is_main": true,
       "informal_statement": "Across all finite dimensions `d : ℕ`, every mixed-unitary channel `Φ : M_d(ℂ) → M_d(ℂ)` of Choi rank `3` has exact mixed-unitary rank `N` satisfying `3 ≤ N ≤ 5`, and there exist a finite dimension `d : ℕ` and a mixed-unitary channel `Φ : M_d(ℂ) → M_d(ℂ)` of Choi rank `3` whose exact mixed-unitary rank is `5` (the explicit dimension `d = 6` is fixed in `C07`).",
+      "lean_theorem": "MaximumMixedUnitaryRankChoiThree.exact_maximum_mixed_unitary_rank_choi_three",
       "lean_statement_sha256": "e80dfe04d061caaf4c9237420cadb09a0abf98a4aa76f7940562f0c158c8bc3b",
       "fidelity": "exact",
       "counts_as_lean": true,
-      "is_main": true,
-      "nonvacuous_witness": null
-    }
-  ],
-  "domain_model_checks": [
-    {
-      "decl": "MaximumMixedUnitaryRankChoiThree.IsUnitary",
-      "discipline": "physics",
-      "canonical_reference": "Two-sided unitary criterion in M_d(ℂ), U† = U⁻¹ (Girard et al., arXiv:2003.14405, Commun. Math. Phys. 394 (2022), 919–951)",
-      "restrictions": [],
-      "stated_in": [],
-      "restriction_excerpts": [],
-      "fidelity": "exact",
-      "notes": "Both products equal the matrix identity and † is conjugate transpose. For d = 0 the sole matrix satisfies both equations. Sanity.isUnitary_pos checks I is unitary. Sanity.isUnitary_neg checks 0 fails at d = 1."
-    },
-    {
-      "decl": "MaximumMixedUnitaryRankChoiThree.choiMatrix",
-      "discipline": "physics",
-      "canonical_reference": "Choi representation J(Φ) = ∑ Φ(Eⱼₗ) ⊗ Eⱼₗ, output factor first (Girard et al., arXiv:2003.14405, Commun. Math. Phys. 394 (2022), 919–951)",
-      "restrictions": [],
-      "stated_in": [],
-      "restriction_excerpts": [],
-      "fidelity": "exact",
-      "notes": "Entry ((i,j),(k,l)) reads Φ(Eⱼₗ)ᵢₖ exactly. This convention has no normalization or partial transpose. Sanity.choiMatrix_pos checks identity entry 1. Sanity.choiMatrix_neg checks zero map entry ≠ 1 at d = 1."
-    },
-    {
-      "decl": "MaximumMixedUnitaryRankChoiThree.choiRank",
-      "discipline": "physics",
-      "canonical_reference": "Choi rank as complex matrix rank of J(Φ) (Girard et al., arXiv:2003.14405, Commun. Math. Phys. 394 (2022), 919–951)",
-      "restrictions": [],
-      "stated_in": [],
-      "restriction_excerpts": [],
-      "fidelity": "exact",
-      "notes": "Matrix.rank counts the complex column dimension in [0,d²]. The positive outer-product expansion below identifies it with the Kraus span dimension here. Sanity.choiRank_pos checks identity rank 1. Sanity.choiRank_neg checks zero map rank ≠ 1 at d = 1."
-    },
-    {
-      "decl": "MaximumMixedUnitaryRankChoiThree.HasMixedUnitaryDecomp",
-      "discipline": "physics",
-      "canonical_reference": "Finite random unitary representation by convex combinations of conjugations (Girard et al., arXiv:2003.14405, Commun. Math. Phys. 394 (2022), 919–951)",
-      "restrictions": [],
-      "stated_in": [],
-      "restriction_excerpts": [],
-      "fidelity": "exact",
-      "notes": "One fixed family works for every input. Positive real weights sum to one and are embedded into ℂ only for scaling. Repeated unitaries are allowed. Dropping zero weights preserves the minimum under the nonnegative convention. Sanity.hasMixedUnitaryDecomp_pos checks identity at length 1. Sanity.hasMixedUnitaryDecomp_neg checks identity fails at length 0 at d = 1."
-    },
-    {
-      "decl": "MaximumMixedUnitaryRankChoiThree.IsMixedUnitaryChannel",
-      "discipline": "physics",
-      "canonical_reference": "Mixed-unitary channels as the convex hull of unitary conjugations (Girard et al., arXiv:2003.14405, Commun. Math. Phys. 394 (2022), 919–951)",
-      "restrictions": [],
-      "stated_in": [],
-      "restriction_excerpts": [],
-      "fidelity": "exact",
-      "notes": "Existence of a finite length suffices. Expansion forces complex linearity, complete positivity even after tensoring with any identity, trace preservation and unitality. The zero map fails for d = 1. Sanity.isMixedUnitaryChannel_pos checks identity qualifies. Sanity.isMixedUnitaryChannel_neg checks zero map fails at d = 1."
-    },
-    {
-      "decl": "MaximumMixedUnitaryRankChoiThree.IsMixedUnitaryRank",
-      "discipline": "physics",
-      "canonical_reference": "Mixed-unitary rank as minimum ensemble length (Girard et al., arXiv:2003.14405, Commun. Math. Phys. 394 (2022), 919–951)",
-      "restrictions": [],
-      "stated_in": [],
-      "restriction_excerpts": [],
-      "fidelity": "exact",
-      "notes": "Feasibility at N and N ≤ M for every feasible M give an attained unique minimum. A nonchannel gets no rank. The identity also has a length-two repeated ensemble but cannot have minimum two. Sanity.isMixedUnitaryRank_pos checks identity minimum 1. Sanity.isMixedUnitaryRank_neg checks identity minimum 0 excluded at d = 1."
-    },
-    {
-      "decl": "MaximumMixedUnitaryRankChoiThree.krausSubspace",
-      "discipline": "physics",
-      "canonical_reference": "Kraus space as inverse vectorization of ran J(Φ) (Girard et al., arXiv:2003.14405, Commun. Math. Phys. 394 (2022), 919–951)",
-      "restrictions": [],
-      "stated_in": [],
-      "restriction_excerpts": [],
-      "fidelity": "exact",
-      "notes": "One common vector v produces every entry via Jv. This range is already a complex subspace. The outer span changes nothing. Index order agrees with choiMatrix. Sanity.krausSubspace_pos checks I belongs for identity. Sanity.krausSubspace_neg checks I excluded for zero map at d = 1."
-    },
-    {
-      "decl": "MaximumMixedUnitaryRankChoiThree.operatorSystem",
-      "discipline": "physics",
-      "canonical_reference": "Channel operator system spanℂ{Aᵢ†Aⱼ} (Girard et al., arXiv:2003.14405, Commun. Math. Phys. 394 (2022), 919–951)",
-      "restrictions": [],
-      "stated_in": [],
-      "restriction_excerpts": [],
-      "fidelity": "exact",
-      "notes": "X,Y vary independently in the Kraus space. Sesquilinearity gives exactly the pairwise product span. Adjoints exchange factors and U†U supplies I on channels. There is no algebra closure imposed. Sanity.operatorSystem_pos checks I belongs for identity. Sanity.operatorSystem_neg checks I excluded for zero map at d = 1."
-    },
-    {
-      "decl": "MaximumMixedUnitaryRankChoiThree.operatorSystemDim",
-      "discipline": "physics",
-      "canonical_reference": "Complex dimension of the channel operator system (Girard et al., arXiv:2003.14405, Commun. Math. Phys. 394 (2022), 919–951)",
-      "restrictions": [],
-      "stated_in": [],
-      "restriction_excerpts": [],
-      "fidelity": "exact",
-      "notes": "Module.finrank uses ℂ and the carrier of the submodule. Ambient dimension d² bounds it. This counts neither the real dimension of the whole complex space nor the number of product generators. Sanity.operatorSystemDim_pos checks identity dimension 1. Sanity.operatorSystemDim_neg checks zero map dimension ≠ 1 at d = 1."
+      "justification": "The first conjunct gives a minimum between three and five for every eligible map in every finite dimension. The second independently supplies a channel of Choi rank three attaining minimum five in some dimension. The proof chooses dimension six using C07. Together these give the claimed maximum.",
+      "witness_coverage": "inapplicable"
     }
   ],
   "footgun_signoffs": [
     {
       "declaration": "MaximumMixedUnitaryRankChoiThree.mixed_unitary_rank_le_sq_sub_opSys_add_one",
-      "details": [
-        "HSub.hSub at Nat"
-      ],
       "kind": "nat_truncating_sub",
-      "file": "Challenge.lean",
-      "line": 99,
-      "justification": "Line 98 asserts operatorSystemDim Φ ≤ (choiRank Φ) ^ 2 as the immediately preceding conjunct for the very same Φ. Thus line 99 takes the ordinary nonnegative difference before adding one. If s > r² the conjunction itself fails. Equality gives bound one, including r = s = 0."
+      "justification": "Lean evaluates (r² − s) + 1 in ℕ, truncating the subtraction at zero. C01 proves s ≤ r² for the same Φ, so r² − s agrees with integer subtraction throughout the claimed domain. At d = 0, r = s = 0 and the proof supplies length one."
     }
   ],
-  "shipped_source_files": 13
+  "domain_model_checks": [
+    {
+      "decl": "MaximumMixedUnitaryRankChoiThree.HasMixedUnitaryDecomp",
+      "discipline": "physics",
+      "canonical_reference": "Girard, Leung, Levick, Li, Paulsen, Poon, and Watrous, “On the Mixed-Unitary Rank of Quantum Channels,” Commun. Math. Phys. 394 (2022), 919–951 (arXiv:2003.14405), mixed-unitary representations. This work, “Exact maximum mixed-unitary rank at Choi rank three,” Setting, mixed-unitary decomposition of length N.",
+      "restrictions": [],
+      "stated_in": [
+        "definition"
+      ],
+      "fidelity": "exact",
+      "notes": "For natural N, the predicate requires real weights indexed by Fin N, each strictly positive and together summing to one, and a family of unitary matrices Uₐ. The same data give Φ(X) = ∑ₐ wₐ Uₐ X Uₐᴴ for every X, with wₐ cast to ℂ. The Uₐ may repeat."
+    },
+    {
+      "decl": "MaximumMixedUnitaryRankChoiThree.IsUnitary",
+      "discipline": "physics",
+      "canonical_reference": "Watrous, The Theory of Quantum Information, Cambridge University Press (2018), Chapter 1, unitary operators. This work, “Exact maximum mixed-unitary rank at Choi rank three,” Setting, unitary identities in the opening paragraph.",
+      "restrictions": [],
+      "stated_in": [
+        "definition"
+      ],
+      "fidelity": "exact",
+      "notes": "For a complex d × d matrix U, the predicate requires UUᴴ = I and UᴴU = I. The dimension d is an arbitrary natural number."
+    },
+    {
+      "decl": "MaximumMixedUnitaryRankChoiThree.operatorSystemDim",
+      "discipline": "physics",
+      "canonical_reference": "Girard, Leung, Levick, Li, Paulsen, Poon, and Watrous, “On the Mixed-Unitary Rank of Quantum Channels,” Commun. Math. Phys. 394 (2022), 919–951 (arXiv:2003.14405), operator-system dimension in Theorem 3. This work, “Exact maximum mixed-unitary rank at Choi rank three,” Setting, operator-system dimension s(Φ).",
+      "restrictions": [],
+      "stated_in": [
+        "definition"
+      ],
+      "fidelity": "exact",
+      "notes": "For any Φ, this natural number is the dimension of operatorSystem Φ as a complex vector space."
+    },
+    {
+      "decl": "MaximumMixedUnitaryRankChoiThree.operatorSystem",
+      "discipline": "physics",
+      "canonical_reference": "Girard, Leung, Levick, Li, Paulsen, Poon, and Watrous, “On the Mixed-Unitary Rank of Quantum Channels,” Commun. Math. Phys. 394 (2022), 919–951 (arXiv:2003.14405), operator system associated with a channel. This work, “Exact maximum mixed-unitary rank at Choi rank three,” Setting, operator system S(Φ).",
+      "restrictions": [],
+      "stated_in": [
+        "definition"
+      ],
+      "fidelity": "exact",
+      "notes": "For any Φ, this submodule is the complex span of all products XᴴY with X and Y independently ranging over krausSubspace Φ."
+    },
+    {
+      "decl": "MaximumMixedUnitaryRankChoiThree.krausSubspace",
+      "discipline": "physics",
+      "canonical_reference": "Watrous, The Theory of Quantum Information, Cambridge University Press (2018), Theorem 2.22 and its proof, Choi representation by vectorized Kraus operators. This work, “Exact maximum mixed-unitary rank at Choi rank three,” Setting, Kraus subspace L(Φ).",
+      "restrictions": [],
+      "stated_in": [
+        "definition"
+      ],
+      "fidelity": "exact",
+      "notes": "For any Φ, this is the complex span of matrices A for which the vector (i,j) ↦ Aᵢⱼ equals (choiMatrix Φ) v for some complex vector v indexed by Fin d × Fin d."
+    },
+    {
+      "decl": "MaximumMixedUnitaryRankChoiThree.choiMatrix",
+      "discipline": "physics",
+      "canonical_reference": "Watrous, The Theory of Quantum Information, Cambridge University Press (2018), Chapter 2, Choi representation of maps. This work, “Exact maximum mixed-unitary rank at Choi rank three,” Setting, Choi matrix J(Φ) and its coordinate formula.",
+      "restrictions": [],
+      "stated_in": [
+        "definition"
+      ],
+      "fidelity": "exact",
+      "notes": "For any function Φ on complex d × d matrices, the entry in row (i,j) and column (k,ℓ) is the (i,k) entry of Φ applied to the matrix with a single 1 at (j,ℓ) and zeros elsewhere."
+    },
+    {
+      "decl": "MaximumMixedUnitaryRankChoiThree.choiRank",
+      "discipline": "physics",
+      "canonical_reference": "Girard, Leung, Levick, Li, Paulsen, Poon, and Watrous, “On the Mixed-Unitary Rank of Quantum Channels,” Commun. Math. Phys. 394 (2022), 919–951 (arXiv:2003.14405), Choi rank. This work, “Exact maximum mixed-unitary rank at Choi rank three,” Setting, Choi rank r(Φ).",
+      "restrictions": [],
+      "stated_in": [
+        "definition"
+      ],
+      "fidelity": "exact",
+      "notes": "For any function Φ on complex d × d matrices, choiRank Φ is the matrix rank over ℂ of choiMatrix Φ."
+    },
+    {
+      "decl": "MaximumMixedUnitaryRankChoiThree.IsMixedUnitaryChannel",
+      "discipline": "physics",
+      "canonical_reference": "Girard, Leung, Levick, Li, Paulsen, Poon, and Watrous, “On the Mixed-Unitary Rank of Quantum Channels,” Commun. Math. Phys. 394 (2022), 919–951 (arXiv:2003.14405), definition of a mixed-unitary channel. This work, “Exact maximum mixed-unitary rank at Choi rank three,” Setting, mixed-unitary channel following the displayed decomposition.",
+      "restrictions": [],
+      "stated_in": [
+        "definition"
+      ],
+      "fidelity": "exact",
+      "notes": "For a function Φ from complex d × d matrices to themselves, the predicate asserts the existence of a natural N satisfying HasMixedUnitaryDecomp Φ N. It imposes no separate linearity condition on Φ."
+    },
+    {
+      "decl": "MaximumMixedUnitaryRankChoiThree.IsMixedUnitaryRank",
+      "discipline": "physics",
+      "canonical_reference": "Girard, Leung, Levick, Li, Paulsen, Poon, and Watrous, “On the Mixed-Unitary Rank of Quantum Channels,” Commun. Math. Phys. 394 (2022), 919–951 (arXiv:2003.14405), definition of mixed-unitary rank. This work, “Exact maximum mixed-unitary rank at Choi rank three,” Setting, mixed-unitary rank N(Φ).",
+      "restrictions": [],
+      "stated_in": [
+        "definition"
+      ],
+      "fidelity": "exact",
+      "notes": "The map Φ must admit a decomposition of length N, and N must be at most every natural M for which Φ admits such a decomposition."
+    }
+  ],
+  "external_hypotheses": [],
+  "open_problems": []
 }

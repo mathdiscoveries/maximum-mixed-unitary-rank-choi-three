@@ -13,7 +13,7 @@ project:
     rank N = 3 at s = 3 (Theorem 5 at r = 3), the Fenchel-Bunt convex-reduction
     theorem for at most n path-connected subsets in R^n, a covering of the
     torus modulus locus |a + b z + c w| = 1 on T^2 by at most five
-    path-connected subsets, the critical s = 4 upper bound N <= 5 across both
+    path-connected subsets for real a,b>0 and c>=0, the critical s = 4 upper bound N <= 5 across both
     noncommuting and commuting Kraus subspaces, the universal bound 3 <= N <= 5
     for all finite d, existence of a d = 6 channel of Choi rank 3 with exact
     mixed-unitary rank 5 (proved via MUB Schur construction in
@@ -51,9 +51,9 @@ sources:
     id: "arXiv:2003.14405"
     type: paper
     location: "https://arxiv.org/abs/2003.14405"
-    relationship: background
+    relationship: adapts
     author_endorsement: n/a
-    note: "Commun. Math. Phys. 394 (2022), 919-951, doi:10.1007/s00220-022-04412-y. Establishes N <= r^2 - s + 1 (Theorem 3, formalized unconditionally in C01), N = r for s <= 3 (Theorem 5, formalized unconditionally at r = 3, s = 3 in C02), N <= 6 at r = 3 (Corollary 7), and asks for the sharp rank-only upper bound as a function of Choi rank r. Full PDF checked."
+    note: "Commun. Math. Phys. 394 (2022), 919-951, doi:10.1007/s00220-022-04412-y. C01 formalizes Theorem 3 (N <= r^2 - s + 1), and C02 formalizes Theorem 5 (N = r for s <= 3) in the case r = 3, s = 3, both without external hypotheses. C07 (choi_rank_three_witness_rank_five) adapts, at d = 3, the d + 1 mutually unbiased bases in prime dimension d that this paper quotes from Ivanovic just before Example 17. The paper also proves N <= 6 at r = 3 (Corollary 7). Full PDF checked."
   - title: "Twirling channels have minimal mixed-unitary rank"
     authors:
       - "Mark Girard"
@@ -81,43 +81,53 @@ sources:
     location: "https://doi.org/10.5281/zenodo.25158062"
     relationship: background
     author_endorsement: not-contacted
-    note: "Zenodo preprint (2026-12-13). Proves every 4 x 4 toroidal correlation matrix has toroidal rank <= 4 (Theorem 3), showing that dimension d = 4 Schur channels cannot attain N = 5 at Choi rank 3. Full PDF checked."
+    note: "Zenodo preprint (2026-12-13). Proves every 4 x 4 toroidal correlation matrix has toroidal rank <= 4 (Theorem 3), showing that dimension d = 4 Schur channels cannot attain N = 5 at Choi rank 3. Pages 1-10 of the 12-page PDF checked."
   - title: "Geometrical description of quantal state determination"
     authors:
       - "I. D. Ivonovic" # Crossref/IOP 1981 metadata spelling for I. D. Ivanovic
     id: "doi:10.1088/0305-4470/14/12/019"
     type: paper
     location: "https://doi.org/10.1088/0305-4470/14/12/019"
-    relationship: background
+    relationship: adapts
     author_endorsement: n/a
-    note: "I. D. Ivanovic (indexed in Crossref as I. D. Ivonovic), J. Phys. A: Math. Gen. 14 (1981), 3241-3245. Prime-dimension mutually unbiased basis construction used in the self-contained d = 6 Schur-channel witness of C07 (cited via Girard et al.; Crossref metadata verified, original 1981 journal text unread)."
+    note: "I. D. Ivanovic (indexed in Crossref as I. D. Ivonovic), J. Phys. A: Math. Gen. 14 (1981), 3241-3245. C07 (choi_rank_three_witness_rank_five) adapts this work's p + 1 mutually unbiased bases in prime dimension p, as quoted in Klappenecker and Roetteler, Theorem 2, whose introduction credits the case of prime dimension to this paper. LowerBound.lean writes out the vectors for p = 3, builds the 6 x 6 Schur channel from them and proves the identities it needs. The original 1981 journal text was not read (Crossref metadata verified)."
+  - title: "Constructions of Mutually Unbiased Bases"
+    authors:
+      - "Andreas Klappenecker"
+      - "Martin Roetteler"
+    id: "arXiv:quant-ph/0309120"
+    type: paper
+    location: "https://arxiv.org/abs/quant-ph/0309120"
+    relationship: adapts
+    author_endorsement: n/a
+    note: "arXiv:quant-ph/0309120v1 (2003). Theorem 2 states the quadratic phases of the mutually unbiased bases for powers of odd primes, with a short proof, and credits the first proof to Wootters and Fields. At q = 3, a = t + 1 and b = j its vectors are mubVec3 in LowerBound.lean (C07) times 3^(-1/2). Example 1 lists these bases. Read in full."
   - title: "Uber Krummung und Windung geschlossener Raumkurven"
     authors:
       - "Werner Fenchel"
     id: "doi:10.1007/BF01454836"
     type: paper
     location: "https://doi.org/10.1007/BF01454836"
-    relationship: background
+    relationship: adapts
     author_endorsement: n/a
-    note: "Math. Ann. 101 (1929), 238-252. Classical connectedness refinement of Caratheodory's theorem (Fenchel-Bunt theorem, formalized in C03 for sets covered by at most n path-connected pieces in R^n; Crossref metadata verified, original 1929 text unread)."
+    note: "Math. Ann. 101 (1929), 238-252. Section 2 proves that every point of the convex hull of a bounded closed connected set in three-dimensional space lies in the convex hull of at most three points of the set. C03 (fenchel_bunt_path_connected) adapts this statement to sets in R^n (n >= 1) covered by at most n path-connected subsets of the set. It does not contain Fenchel's theorem, whose sets need not have such a cover. The argument is another one: Lean contracts along paths, and Fenchel turns a half-space of largest volume. Introduction and Sections 1 and 2 (pp. 238-244) read."
   - title: "Bijdrage tot de theorie der convexe puntverzamelingen"
     authors:
       - "Lucas Nicolaas Hendrik Bunt"
     id: "bunt-1934-groningen-thesis"
     type: other
     location: "PhD thesis, University of Groningen (1934)"
-    relationship: background
+    relationship: independently-proves
     author_endorsement: n/a
-    note: "Generalizes Fenchel's Caratheodory refinement to sets in R^n with at most n connected components; cited as historical antecedent for C03 (original 1934 Dutch thesis unread)."
+    note: "Credited with the extension of Fenchel's Caratheodory refinement to sets in R^n with at most n connected components. C03 (fenchel_bunt_path_connected) independently proves it for sets covered by at most n path-connected subsets of the set (n >= 1), a special case because such a set has at most n connected components. The original 1934 Dutch thesis is unread, so nothing is claimed about its proof."
   - title: "Quadratic Mixed-Unitary Rank p^2 - 2p + 2 for Odd-Prime Schur Channels"
     authors:
       - "Tyler B. Hughes"
-    id: "companion-schur-mixed-unitary-rank-odd-prime"
-    type: other
-    location: "Companion manuscript and Lean 4 formalization (December 2026)"
-    relationship: background
+    id: "doi:10.5281/zenodo.25384505"
+    type: paper
+    location: "https://doi.org/10.5281/zenodo.25384505"
+    relationship: adapts
     author_endorsement: participated
-    note: "Prior companion construction (15 December 2026) establishing the odd-prime MUB Schur lower-bound family N = p^2 - 2p + 2 (conditional on Haagerup's cyclic p-root finiteness for p >= 5, unconditional at p = 3), including the d = 6, r = 3, N = 5 witness reproduced self-containedly in LowerBound.lean (C07)."
+    note: "Prior companion construction (15 December 2026) establishing the odd-prime MUB Schur lower-bound family N = p^2 - 2p + 2 (conditional on Haagerup's cyclic p-root finiteness for p >= 5, unconditional at p = 3). C07 uses its construction at p = 3: LowerBound.lean proves the d = 6, r = 3, N = 5 witness again without importing the companion package."
 
 related_formalizations:
   - id: "https://github.com/facebookresearch/atlas-lean/pull/45897"
@@ -138,7 +148,7 @@ automation:
     - method: agent
       models: []
       framework: "AI systems"
-      tool_setup: "Human-directed automated research and Lean 4 formalization workflow using AI systems paired with local Lean 4 kernel checking (lake build on Solution.lean and the implementation library, plus Verify.lean axiom checks on the implementation library, while Challenge.lean holds Palomar Comparator sorry placeholders; independent Palomar Comparator verification runs in the Palomar submission pipeline after submission); individual AI model versions and session logs are unrecorded in this archive."
+      tool_setup: "Human-directed automated research and Lean 4 formalization workflow using AI systems paired with Lean 4 kernel checking (archived lake build and Verify.lean axiom checks on the implementation library, while Challenge.lean holds Palomar Comparator sorry placeholders and verification/Comparator checking of Solution.lean against Challenge.lean runs in the Palomar submission pipeline after submission); individual AI model names, versions, and session logs are not included in this archive."
       cost:
         wall_time: "not tracked"
         spend_usd: "not tracked"

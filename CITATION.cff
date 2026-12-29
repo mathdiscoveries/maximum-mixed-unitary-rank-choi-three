@@ -22,7 +22,8 @@ abstract: >-
   (Theorem 3), exact rank N = 3 at s = 3 (Theorem 5 at r = 3), the
   Fenchel-Bunt convex-reduction theorem for at most n path-connected subsets
   of R^n, a covering of the torus modulus locus |a + b z + c w| = 1 on T^2 by
-  at most five path-connected subsets, the critical s = 4 bound N <= 5 across
+  at most five path-connected subsets for real a > 0, b > 0 and c >= 0,
+  the critical s = 4 bound N <= 5 across
   both noncommuting and commuting Kraus subspaces, the universal bound
   3 <= N <= 5 for every dimension d, and existence of a d = 6 mixed-unitary
   channel of Choi rank 3 with exact mixed-unitary rank 5 (proved in

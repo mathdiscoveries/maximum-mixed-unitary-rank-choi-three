@@ -21,7 +21,8 @@ Proof structure:
 1. Normalize `Φ` via `exists_normalized_decomp` so `1 ∈ L = krausSubspace Φ`, and extract
    a unitary basis `{1, U, V}` of `L`.
 2. **Commutation dichotomy:**
-   - If `U` (or `V`) has `≥ 3` distinct eigenvalues, `{1, U, Uᴴ}` is linearly independent;
+   - If `U` or `V` has `≥ 3` distinct eigenvalues, call that one `U`, exchanging the two if
+     needed. Then `{1, U, Uᴴ}` is linearly independent;
      either `V ∈ span {1, U, Uᴴ}` (immediate commutation) or `{1, U, Uᴴ, V}` spans the
      4D operator system `S`, yielding `(Uᴴ - α • 1) * V = D ∈ span {1, U, Uᴴ}` and hence
      `V` commutes with every eigenprojection `P_λ` of `U`, so `U * V = V * U`.
@@ -35,8 +36,8 @@ Proof structure:
    - Identify the 4D real subspace `W_Q = span_ℝ {Q_i}` orthogonal to `ker Ψ` (`dim_ℝ = 5`)
      inside `hermSubmodule 3`, and pick a 4th independent rank-1 matrix `Q_{i₃}`.
    - Use `1 ∈ L'` to show every `Q_i` is an affine combination of `{Q_{idx 0}, Q_{idx 1}, Q_{idx 2}, Q_{i₃}}`.
-   - Reorder and phase-rotate coordinates to parametrize all unitary correlation matrices
-     in `L'` by the torus locus `|a + b z + c w| = 1` (`a, b > 0, c ≥ 0`).
+   - Reorder and phase-rotate coordinates to parametrize the rank-one coefficient matrices of
+     unitaries in `L'` by the torus locus `|a + b z + c w| = 1` (`a, b > 0, c ≥ 0`).
    - Apply `torus_modulus_locus_covered_by_five` (`≤ 5` path-connected pieces), map
      continuously into the 5D real affine space `ker Ψ ≃ Fin 5 → ℝ`, and invoke
      `fenchel_bunt_path_connected` (`n = 5`) to obtain a decomposition of length `≤ 5`.
@@ -108,8 +109,8 @@ private lemma linearIndependent_one_U_Uh_of_three_eigs {d : ℕ}
   · exact hg1
   · exact hg2
 
-/-- If `U` has `≥ 3` distinct eigenvalues and `{1, U, V}` spans `krausSubspace Φ` with
-`operatorSystemDim Φ = 4`, then `U` and `V` commute. -/
+/-- If `U` and `V` are unitaries, `U` has at least three distinct eigenvalues, `1`, `U` and `V`
+belong to `krausSubspace Φ`, and `operatorSystemDim Φ = 4`, then `U` and `V` commute. -/
 private lemma comm_of_three_distinct_eigs {d : ℕ}
     {Φ : Matrix (Fin d) (Fin d) ℂ → Matrix (Fin d) (Fin d) ℂ}
     {U V W : Matrix (Fin d) (Fin d) ℂ} {μ : Fin d → ℂ}
@@ -1322,8 +1323,8 @@ private lemma fenchel_bunt_reduce_torus_atoms {d M₀ : ℕ}
   have hS_eq : S_lhs = S_rhs := sub_eq_zero.mp (hπ_inj ⟨S_lhs - S_rhs, hdiff_herm⟩ hdiff_ker hπ_diff)
   exact ⟨K, w', p', hK_le, hw'_pos, hw'_sum, hp'_mem, hS_eq⟩
 
-/-- Diagonal commuting `r = 3, s = 4` case: every diagonal normalized channel with
-`choiRank Φ = 3`, `operatorSystemDim Φ = 4`, and `1 ∈ krausSubspace Φ` has a mixed-unitary
+/-- Every mixed-unitary channel whose Kraus subspace consists of diagonal matrices and contains
+the identity, with Choi rank `3` and operator-system dimension `4`, admits a mixed-unitary
 decomposition of length at most `5`. -/
 private lemma opSys_dim_four_diag_le_five {d : ℕ}
     {Φ : Matrix (Fin d) (Fin d) ℂ → Matrix (Fin d) (Fin d) ℂ}

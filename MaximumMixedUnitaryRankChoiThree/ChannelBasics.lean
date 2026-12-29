@@ -590,9 +590,9 @@ lemma operatorSystemDim_conjChannel {d : ℕ}
   rw [operatorSystemDim, operatorSystemDim, operatorSystem_conjChannel hW hmu]
   exact LinearEquiv.finrank_map_eq (conjLinEquiv W hW) (operatorSystem Φ)
 
-/-- Normalize any mixed-unitary channel with `choiRank Φ ≥ 1` by left-multiplying by `U₀ᴴ`,
-obtaining a channel `Φ'` with `1 ∈ krausSubspace Φ'`, identical `choiRank`, `operatorSystemDim`,
-and `HasMixedUnitaryDecomp` equivalence, plus a unitary decomposition whose first term is `1`. -/
+/-- Normalize a mixed-unitary channel by left multiplication by a unitary `U₀` chosen as the
+adjoint of a support unitary. The normalized channel has the same Choi rank, operator-system
+dimension and feasible lengths, and has a decomposition containing the identity. -/
 lemma exists_normalized_decomp {d : ℕ}
     {Φ : Matrix (Fin d) (Fin d) ℂ → Matrix (Fin d) (Fin d) ℂ}
     (hmu : IsMixedUnitaryChannel Φ) :
@@ -762,8 +762,8 @@ def hermSubmodule (r : ℕ) : Submodule ℝ (Matrix (Fin r) (Fin r) ℂ) where
     rw [real_smul_matrix_eq_complex_smul, Matrix.conjTranspose_smul, Complex.star_def,
       Complex.conj_ofReal, hA]
 
-/-- Explicit real linear equivalence between `hermSubmodule r` and
-`(Fin r → ℝ) × ({ p : Fin r × Fin r // p.1 < p.2 } → ℂ)` (hence `finrank_ℝ = r²`). -/
+/-- Compute the real dimension of `hermSubmodule r` by the real-linear isomorphism
+`(A, B) ↦ A + iB` from two copies of the Hermitian subspace onto the complex matrices. -/
 lemma finrank_hermSubmodule (r : ℕ) : Module.finrank ℝ (hermSubmodule r) = r ^ 2 := by
   -- Use the direct sum decomposition M_r(ℂ) = hermSubmodule r ⊕ I • hermSubmodule r
   let f : hermSubmodule r × hermSubmodule r →ₗ[ℝ] Matrix (Fin r) (Fin r) ℂ :=

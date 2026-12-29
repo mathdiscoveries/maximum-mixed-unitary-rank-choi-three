@@ -12,7 +12,7 @@ public import MaximumMixedUnitaryRankChoiThree.LowerBound
 /-!
 # Headline Theorems: `N_max(3) = 5` (Theorems 6 & 8)
 
-Combines all four regimes of the operator-system dimension `s = operatorSystemDim Φ`
+Combines all three regimes of the operator-system dimension `s = operatorSystemDim Φ`
 for a Choi-rank-3 mixed-unitary quantum channel `Φ` on `M_d(ℂ)`:
 - `s = 3`: exact mixed-unitary rank `3` (`choi_rank_three_opSys_dim_three`),
 - `s = 4`: mixed-unitary decomposition of length `≤ 5` (`choi_rank_three_opSys_dim_four_le_five`),
