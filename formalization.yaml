@@ -2,7 +2,7 @@
 version: "v0.4"
 
 project:
-  name: "Exact Maximum Mixed-Unitary Rank at Choi Rank Three"
+  name: "Exact maximum mixed-unitary rank N_max(3) = 5 at Choi rank 3"
   description: >-
     This Lean 4 + Mathlib formalization proves 8 of 8 tracked compared
     theorems unconditionally in pure-kernel Lean 4 with zero external citation
@@ -30,7 +30,7 @@ classification:
   msc2020: ["81P45", "46L07", "52A20", "15B48"]
 
 sources:
-  - title: "Exact Maximum Mixed-Unitary Rank at Choi Rank Three"
+  - title: "Exact maximum mixed-unitary rank N_max(3) = 5 at Choi rank 3"
     authors:
       - "Tyler B. Hughes"
     id: "https://mathdiscoveries.org/results/maximum-mixed-unitary-rank-choi-three"

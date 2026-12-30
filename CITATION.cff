@@ -1,6 +1,6 @@
 cff-version: 1.2.0
 message: "If you use this Lean 4 formalization, please cite it as below."
-title: "MaximumMixedUnitaryRankChoiThree: Exact Maximum Mixed-Unitary Rank at Choi Rank Three"
+title: "Exact maximum mixed-unitary rank N_max(3) = 5 at Choi rank 3"
 type: software
 authors:
   - family-names: Hughes

@@ -1,4 +1,4 @@
-# MaximumMixedUnitaryRankChoiThree
+# Exact maximum mixed-unitary rank N_max(3) = 5 at Choi rank 3
 
 Pure-kernel Lean 4 (`v4.35.0` + Mathlib `v4.35.0`) formalization proving unconditionally that the exact maximum mixed-unitary rank over all finite-dimensional mixed-unitary quantum channels of Choi rank 3 is `N_max(3) = 5`.
 
